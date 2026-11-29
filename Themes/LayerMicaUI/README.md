@@ -551,7 +551,7 @@ controlStyles:
     styles:
       - Height=30
       - // Taskbar Search Bar >  Art container beside search > Button background
-  - target: ContentPresenter > SearchUx.SearchUI.SearchButtonControl > Grid > SearchUx.SearchUI.SearchBoxButton#SearchBox > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Grid > TextBlock#SearchBoxTextBlock, ContentPresenter > SearchUx.SearchUI.SearchButtonControl > Grid > SearchUx.SearchUI.SearchBoxButton#SearchBox > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > TextBlock#SearchBoxTextBlock
+  - target: ContentPresenter > SearchUx.SearchUI.SearchButtonControl > Grid > SearchUx.SearchUI.SearchBoxButton#SearchBox > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Grid > TextBlock#SearchBoxTextBlock, ContentPresenter > SearchUx.SearchUI.SearchButtonControl > Grid > SearchUx.SearchUI.SearchBoxButton#SearchBox > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > TextBlock#SearchBoxTextBlock, ComposerTaskbarUX.SystemComposerEntryButton > * > TextBlock#PlaceholderTextBlock
     styles:
       - FontFamily=$ThFnt
       - FontWeight=$ThFntWt
@@ -583,11 +583,11 @@ controlStyles:
     styles:
       - Background:=$BaseBlur
       - // Taskbar Root > Base Presenter > Base Grid (Usually transparent, Styled by this theme)
-  - target: SearchUx.SearchUI.SearchBoxButton#SearchBox
+  - target: SearchUx.SearchUI.SearchBoxButton#SearchBox, ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid
     styles:
       - Margin=0,-1,0,0
       - // Taskbar Search Bar Button
-  - target: SearchUx.SearchUI.SearchButtonRootGrid@CommonStates > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid@CommonStates > Border#BackgroundElement
+  - target: SearchUx.SearchUI.SearchButtonRootGrid@CommonStates > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid@CommonStates > Border#BackgroundElement, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Border#BackgroundElement
     styles:
       - Background:=$ThemeIsland
       - BorderBrush:=$ThemeOutBorder
@@ -595,6 +595,14 @@ controlStyles:
       - CornerRadius=$InnerRadius
       - Margin=0,-2.5,0,-2.5
       - // Taskbar Search Bar Button > Background
+  - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid > Grid#PillWidthDriver > Border#PillChrome
+    styles:
+      - Background:=$ThemeIsland
+      - BorderBrush:=$ThemeOutBorder
+      - BorderThickness=1
+      - CornerRadius=$InnerRadius
+      - Margin=0,-6.5,0,-6.5
+      - // Taskbar Search Bar (newer search) > Background
   - target: SearchUx.SearchUI.SearchPillButton#SearchPill > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Grid > Border#SearchPillBackgroundElement, SearchUx.SearchUI.SearchPillButton#SearchPill > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Border#SearchPillBackgroundElement
     styles:
       - CornerRadius=$InnerRadius

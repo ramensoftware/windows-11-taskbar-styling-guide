@@ -70,7 +70,7 @@ controlStyles:
   - target: Taskbar.SearchBoxButton#SearchBoxButton[AutomationProperties.AutomationId=SearchButton] > Taskbar.TaskListButtonPanel
     styles:
       - Visibility=Collapsed
-  - target: Taskbar.TaskbarExtensionElement > ContentPresenter > SearchUx.SearchUI.SearchButtonControl
+  - target: Taskbar.TaskbarExtensionElement > ContentPresenter > SearchUx.SearchUI.SearchButtonControl, Taskbar.TaskbarExtensionElement > ContentPresenter > ComposerTaskbarUX.SystemComposerEntryButton
     styles:
       - Visibility=Collapsed
   - target: Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton

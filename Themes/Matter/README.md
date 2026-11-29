@@ -166,7 +166,7 @@ controlStyles:
   - target: Taskbar.SearchBoxButton
     styles:
       - Margin=0,0,2,0
-  - target: SearchUx.SearchUI.SearchButtonControl
+  - target: SearchUx.SearchUI.SearchButtonControl, ComposerTaskbarUX.SystemComposerEntryButton
     styles:
       - Margin=0,0,2,0
   - target: Border#BackgroundElement
@@ -283,7 +283,7 @@ controlStyles:
       - Background := $base
       - Shadow :=
       - CornerRadius = 8
-  - target: SearchUx.SearchUI.SearchButtonRootGrid@CommonStates > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid@CommonStates > Border#BackgroundElement
+  - target: SearchUx.SearchUI.SearchButtonRootGrid@CommonStates > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid@CommonStates > Border#BackgroundElement, ComposerTaskbarUX.SystemComposerEntryButton > Grid@IconChromeStates > * > Grid#RootPanel > Border#BackgroundElement
     styles:
       - Background@InactiveNormal :=$base
       - CornerRadius = $mainRadius
@@ -291,5 +291,12 @@ controlStyles:
       - Background@InactivePointerOver :=$overlay2
       - Background@ActivePointerOver:=$overlay
       - Background@ActiveNormal :=$active
+  - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid@CommonStates > Grid#PillWidthDriver > Border#PillChrome
+    styles:
+      - CornerRadius = $mainRadius
+      - BorderThickness = 0
+      - Margin = 0,-4,0,-4
+      - Background :=$base
+      - Background@PointerOver :=$overlay2
 ```
 </details>
