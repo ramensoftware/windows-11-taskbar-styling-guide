@@ -11,7 +11,7 @@ app shows its state (dim for running, bright for the app in front, orange for at
 
 ## For the best experience
 
-**Install [Notch Liquid Hover](https://windhawk.net/mods/notch-liquid-hover) alongside this theme.**
+**Install [Notch Liquid Hover](https://github.com/Frozt-src/notch-liquid-hover) alongside this theme.**
 It makes the notch's top edge swell up under the hovered icon like a liquid surface and follow the
 pointer, on both notches. The theme works without it; with it, the notches come alive.
 
