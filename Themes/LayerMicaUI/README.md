@@ -575,6 +575,8 @@ controlStyles:
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
       - MaxWidth={{$TrayInFrame?containerGridWidth-16:skip()}}
       - ActualWidth=>DockRepeaterWidth
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the task region background when its width changes. Explorer's slide animation would leave them outside of the resized background for a moment. The transition only takes effect on an element whose size or position changes, as this repeater's does.
   - target: Rectangle#BackgroundStroke
     styles:
       - Visibility=1
