@@ -118,6 +118,8 @@ controlStyles:
       - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - Grid.Column=1
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
       - Margin={{$TrayInFrame?0:10}},2,0,2
@@ -401,6 +403,8 @@ controlStyles:
       - MinWidth={{$TrayInFrame?$DockOffset+20+WGRepeaterWidth-TrayInFrameWidth-3:skip()}}
       - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
       - Margin={{$TrayInFrame?0:10}},2,{{$TrayInFrame?0:3}},2

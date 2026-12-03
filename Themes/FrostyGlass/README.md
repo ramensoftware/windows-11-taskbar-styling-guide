@@ -327,6 +327,8 @@ controlStyles:
       - Padding={{$TrayInFrame?0:`1,0,1,0`}}
       - MinWidth={{$TrayInFrame?$DockOffset+$DockWidth:skip()}}
       - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid
     styles:
       - Visibility=0

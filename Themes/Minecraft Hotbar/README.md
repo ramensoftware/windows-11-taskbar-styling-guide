@@ -104,6 +104,8 @@ controlStyles:
       - HorizontalAlignment={{$TrayInFrame?`Left`:`Center`}}
       - MinWidth={{$TrayInFrame?$HotbarOffset+DockRepeaterWidth-TrayInFrameWidth+20:skip()}}
       - // Makes room for the hotbar background, since the item offset below isn't part of the repeater's width.
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the hotbar when its width changes. Explorer's slide animation would leave them outside of the resized hotbar for a moment.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
       - Transitions:=<TransitionCollection><EntranceThemeTransition HorizontalOffset="0" VerticalOffset="0" /></TransitionCollection>
