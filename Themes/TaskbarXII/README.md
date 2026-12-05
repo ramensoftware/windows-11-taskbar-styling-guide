@@ -68,6 +68,8 @@ controlStyles:
       - MaxWidth={{taskbarDock==`vertical`?skip():$TrayInFrame?skip():containerGridWidth>0?containerGridWidth:skip()}}
       - MinWidth={{$TrayInFrame?$DockOffset+DockRepeaterWidth-TrayInFrameWidth-1:skip()}}
       - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: Taskbar.TaskbarFrame > Grid
     styles:
       - Height=48
@@ -117,10 +119,10 @@ controlStyles:
     styles:
       - MaxHeight=27
       - MaxWidth=27
-  - target: Taskbar.SearchBoxButton > Taskbar.TaskListButtonPanel, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel
+  - target: Taskbar.SearchBoxButton > Taskbar.TaskListButtonPanel, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel, ComposerTaskbarUX.SystemComposerEntryButton > Grid
     styles:
       - Margin=4,0,8,0
-  - target: TextBlock#SearchBoxTextBlock
+  - target: TextBlock#SearchBoxTextBlock, ComposerTaskbarUX.SystemComposerEntryButton > * > TextBlock#PlaceholderTextBlock
     styles:
       - Text=✦ Meow
   - target: SystemTray.SystemTrayFrame

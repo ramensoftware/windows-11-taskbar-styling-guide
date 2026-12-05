@@ -96,6 +96,8 @@ controlStyles:
       - HorizontalAlignment={{$TrayInFrame?`Left`:`Center`}}
       - MinWidth={{$TrayInFrame?$DockOffset+(SurfaceRepeaterWidth-TrayInFrameWidth+20):skip()}}
       - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
       - Visibility=Visible
@@ -123,11 +125,18 @@ controlStyles:
       - CornerRadius=12
       - BorderThickness=2,1,0.5,2
       - BorderBrush:=$TaskItemBorder
-  - target: Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Grid > Border#BackgroundElement, Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Border#BackgroundElement
+  - target: Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Grid > Border#BackgroundElement, Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Border#BackgroundElement, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Border#BackgroundElement
     styles:
       - Background:=$SystemItemBackground
       - CornerRadius=12
       - Margin=-1,5.5,2.5,4
+      - BorderThickness=2,1,0.5,2
+      - BorderBrush:=$SystemItemBorder
+  - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid > Grid#PillWidthDriver > Border#PillChrome
+    styles:
+      - Background:=$SystemItemBackground
+      - CornerRadius=12
+      - Margin=-1,1.5,2.5,0
       - BorderThickness=2,1,0.5,2
       - BorderBrush:=$SystemItemBorder
   - target: Grid#IconPanel@CommonStates > Rectangle#RunningIndicator, Taskbar.TaskListLabeledButtonPanel@CommonStates > Rectangle#RunningIndicator

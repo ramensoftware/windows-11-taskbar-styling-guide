@@ -67,7 +67,7 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.FontIcon#SearchBoxFontIcon
     styles:
       - FontFamily=Segoe Fluent Icons
-  - target: Windows.UI.Xaml.Controls.TextBlock#SearchBoxTextBlock
+  - target: Windows.UI.Xaml.Controls.TextBlock#SearchBoxTextBlock, ComposerTaskbarUX.SystemComposerEntryButton > * > TextBlock#PlaceholderTextBlock
     styles:
       - Text=Type here to search
       - FontSize=14
@@ -265,7 +265,7 @@ controlStyles:
     styles:
       - Height=15
       - Width=15
-  - target: SearchUx.SearchUI.SearchButtonRootGrid > Grid > Border, SearchUx.SearchUI.SearchButtonRootGrid > Border
+  - target: SearchUx.SearchUI.SearchButtonRootGrid > Grid > Border, SearchUx.SearchUI.SearchButtonRootGrid > Border, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Border, ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid > Grid#PillWidthDriver > Border#PillChrome
     styles:
       - CornerRadius=4
   - target: TextBlock#BatteryTextBlock
@@ -282,7 +282,7 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.Button#GleamEntryPointButton > Windows.UI.Xaml.Controls.Border > Windows.UI.Xaml.Controls.ContentPresenter
     styles:
       - CornerRadius=3
-  - target: SearchUx.SearchUI.SearchButtonRootGrid
+  - target: SearchUx.SearchUI.SearchButtonRootGrid, ComposerTaskbarUX.SystemComposerEntryButton > Grid
     styles:
       - Margin=2,0,0,0
   - target: SystemTray.ChevronIconView > Grid > ContentPresenter

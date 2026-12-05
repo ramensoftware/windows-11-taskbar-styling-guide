@@ -274,7 +274,7 @@ controlStyles:
     styles:
       - Height=15
       - Width=15
-  - target: SearchUx.SearchUI.SearchButtonRootGrid > Grid > Border, SearchUx.SearchUI.SearchButtonRootGrid > Border
+  - target: SearchUx.SearchUI.SearchButtonRootGrid > Grid > Border, SearchUx.SearchUI.SearchButtonRootGrid > Border, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Border, ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid > Grid#PillWidthDriver > Border#PillChrome
     styles:
       - CornerRadius=4
   - target: TextBlock#BatteryTextBlock
@@ -291,7 +291,7 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.Button#GleamEntryPointButton > Windows.UI.Xaml.Controls.Border > Windows.UI.Xaml.Controls.ContentPresenter
     styles:
       - CornerRadius=3
-  - target: SearchUx.SearchUI.SearchButtonRootGrid
+  - target: SearchUx.SearchUI.SearchButtonRootGrid, ComposerTaskbarUX.SystemComposerEntryButton > Grid
     styles:
       - Margin=2,0,2,0
   - target: SystemTray.ChevronIconView > Grid > ContentPresenter
@@ -478,7 +478,7 @@ controlStyles:
     styles:
       - Height=17
       - Width=17
-  - target: SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid
+  - target: SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel
     styles:
       - Padding=0,2,2,2
       - Width=48
@@ -539,7 +539,7 @@ controlStyles:
   - target: Taskbar.ExperienceToggleButton > Taskbar.TaskListButtonPanel > Grid > Border, Taskbar.ExperienceToggleButton > Taskbar.TaskListButtonPanel > Border
     styles:
       - Margin=-3,0,-3,0
-  - target: SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid > Grid > Border, SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid > Border
+  - target: SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid > Grid > Border, SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid > Border, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Border
     styles:
       - Margin=-1,0,-1,0
       - Opacity=0.5
@@ -579,5 +579,31 @@ controlStyles:
       - Background@InactivePointerOver_SearchBoxCustomTheme:=<SolidColorBrush Color="White" Opacity="1" />
       - Background@InactiveNormal_SearchBoxCustomTheme:=<SolidColorBrush Color="White" Opacity="0.9" />
       - Background@InactivePressed_SearchBoxCustomTheme:=<SolidColorBrush Color="White" Opacity="0.7" />
+  - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid@CommonStates > Grid#PillWidthDriver > Border#PillChrome
+    styles:
+      - Margin=0,-6,0,-6
+      - BorderThickness=1
+      - BorderThickness@PointerOver=2
+      - BorderThickness@Pressed=2
+      - BorderBrush:=<SolidColorBrush Color="{ThemeResource SystemChromeHighColor}" Opacity="0.7" />
+      - Background:=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" Opacity="0.06" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemChromeHighColor}" Opacity="0.2" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemChromeHighColor}" Opacity="0.05" />
+  - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid > Grid#PillWidthDriver
+    styles:
+      - MinWidth=336
+  - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid > Grid#PillWidthDriver > Grid#PillContentAlignmentRoot
+    styles:
+      - HorizontalAlignment=Left
+      - MinWidth=336
+  - target: ComposerTaskbarUX.SystemComposerEntryButton > * > Microsoft.UI.Xaml.Controls.AnimatedIcon#SearchIcon
+    styles:
+      - Height=18
+      - Width=18
+  - target: ComposerTaskbarUX.SystemComposerEntryButton > * > TextBlock#PlaceholderTextBlock
+    styles:
+      - Text=Type here to search
+      - FontSize=14
+      - FontFamily=Segoe UI Variable Text
 ```
 </details>
