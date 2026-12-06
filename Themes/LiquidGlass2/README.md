@@ -178,6 +178,17 @@ styleConstants:
   - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
   - DockOffset=max((containerGridWidth-RepeaterWidth+TrayInFrameWidth-(WidgetsWidth==``?0:WidgetsWidth))/2,0)
 controlStyles:
+  - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground
+    styles:
+      - // Important target for future changes
+  - target: StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid
+    styles:
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,15
+  - target: Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel
+    styles:
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,15
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement
     styles:
       - RenderTransform:=<TransformGroup><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/></TransformGroup>
@@ -205,15 +216,14 @@ controlStyles:
       - MinWidth={{$TrayInFrame?min($DockOffset+RepeaterWidth+$PillPad+$PillGap,containerGridWidth):100}}
       - MaxWidth={{$TrayInFrame?containerGridWidth:containerGridWidth>0?max(containerGridWidth-2*(trayWidth+50),100):`Infinity`}}
       - Grid.Column=1
-      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
-      - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
       - Padding={{$TrayInFrame?0:`41,0,41,0`}}
-      - Margin=0,0,0,4
+      - Margin=0,0,0,5
       - Background:=Transparent
       - HorizontalAlignment={{$TrayInFrame?`Stretch`:`Center`}}
       - Width=Auto
+      - ActualHeight=>TaskHeight2
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
@@ -224,16 +234,21 @@ controlStyles:
       - Margin={{$TrayInFrame?$DockOffset:skip()}},0,{{$TrayInFrame?-$DockOffset:skip()}},0
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,20
+      - Height={{TaskHeight2}}
+      - CornerRadius={{(TaskHeight2/4)*2}}
       - Margin={{$TrayInFrame?max($DockOffset+$WidgetW-$PillPad,0):skip()}},0,{{$TrayInFrame?max(TrayInFrameWidth+$PillGap,0):skip()}},0
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
     styles:
       - Fill:=<WindhawkBlur BlurAmount="3" TintColor="#14090909" TintSaturation="1.2"/>
-      - RadiusX={{(TaskHeight/4.1)*2}}
-      - RadiusY={{(TaskHeight/4.1)*2}}
+      - RadiusX={{(TaskHeight/4)*2.1}}
+      - RadiusY={{(TaskHeight/4)*2.1}}
       - StrokeThickness=1
       - Canvas.ZIndex=1
       - Margin={{$TrayInFrame?0:`-40,0,-40,0`}}
       - Stroke:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#69E0E0E0" Offset="0.0" /><GradientStop Color="#70707070" Offset="0.1" /><GradientStop Color="#50505050" Offset="0.25" /><GradientStop Color="#70292929" Offset="0.5" /><GradientStop Color="#50505050" Offset="0.75" /><GradientStop Color="#70707070" Offset="0.9" /><GradientStop Color="#65D0D0D0" Offset="1" /></LinearGradientBrush>
+      - // Low blur top layer
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundStroke
     styles:
       - Visibility=Visible
@@ -246,17 +261,18 @@ controlStyles:
       - HorizontalAlignment=Stretch
       - Height=NaN
       - Margin={{$TrayInFrame?0:`-40,0,-40,0`}}
-      - Fill:=<WindhawkBlur BlurAmount="0" TintColor="#00101010"/>
+      - Fill:=Transparent
+      - // Control the liquid glass effect in main pill, because it's thick high blur border also sits beneath my low blur top layer, & also sits inside the boundaries of low blur top layer
   - target: StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid
     styles:
       - Background:=<WindhawkBlur BlurAmount="5" TintColor="#39101010" TintSaturation="1.5"/>
-      - CornerRadius={{(TaskHeight/4)*1.8}}
+      - CornerRadius={{(TaskHeight/4)*1.78}}
       - BorderThickness=1.2,1,1.2,1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50404040" Offset="0.1" /><GradientStop Color="#60404040" Offset="0.25" /><GradientStop Color="#70202020" Offset="0.5" /><GradientStop Color="#90404040" Offset="0.75" /><GradientStop Color="#90404040" Offset="0.9" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
       - Padding=11,0,10,0
-      - Margin=0,1,0,1
+      - Margin=0,1.2,0,1
       - VerticalAlignment=Center
-      - Height={{TaskHeight - 8}}
+      - Height={{TaskHeight2 - 1}}
       - ActualWidth=>trayWidth
   - target: SystemTray.SystemTrayFrame
     styles:
@@ -283,7 +299,7 @@ controlStyles:
   - target: Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel
     styles:
       - Margin={{$TrayInFrame?0:`-400,0,0,0`}}
-      - Height={{TaskHeight - 8}}
+      - Height={{TaskHeight2}}
       - MinWidth=80
       - MaxWidth=200
       - Width=Auto
@@ -323,7 +339,7 @@ controlStyles:
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50454545" Offset="0.16" /><GradientStop Color="#50404040" Offset="0.28" /><GradientStop Color="#70101010" Offset="0.5" /><GradientStop Color="#50404040" Offset="0.72" /><GradientStop Color="#50404040" Offset="0.84" /><GradientStop Color="#70D3D3D3" Offset="1" /></LinearGradientBrush>
       - RenderTransform:=<ScaleTransform ScaleX="1.12" ScaleY="1.15" />
       - RenderTransformOrigin=0.5,0
-      - Margin=7,0,13,155
+      - Margin=7,0,13,140
       - MinHeight=53
       - MinWidth=180
       - Padding={{ max(8, min(10, FlyWid * 0.035)) }},{{ max(0, min(2, FlyHyt * 0.02)) }},{{ max(8, min(10, FlyWid * 0.035)) }},{{ max(0, min(2, FlyHyt * 0.02)) }}
@@ -415,7 +431,7 @@ controlStyles:
       - HorizontalAlignment=Stretch
       - Height=NaN
       - Margin=0,1,0,0
-      - Fill:=<WindhawkBlur BlurAmount="0" TintColor="#00101010"/>
+      - Fill:=Transparent
   - target: Border#HoverFlyoutBackground
     styles:
       - ActualHeight=>HoverFlyHyt
@@ -429,7 +445,6 @@ controlStyles:
       - Padding=5,2,5,7
       - Margin:=1
       - Background:=Transparent
-
   - target: WindowsInternal.ComposableShell.Experiences.Switcher.SwitchItemControl > Windows.UI.Xaml.Controls.Grid#Root
     styles:
       - ActualHeight=>AltCardHyt
@@ -444,6 +459,8 @@ controlStyles:
       - ActualHeight=>AltTabHeight
       - BorderThickness=0
       - Background=Transparent
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,25
   - target: WindowsInternal.ComposableShell.Experiences.Switcher.AltTab > Grid#ModalRootGrid > Border#BackgroundElement > WindowsInternal.ComposableShell.Experiences.Switcher.SwitchItemList
     styles:
       - Background:=<WindhawkBlur BlurAmount="6" TintColor="#20000000" TintSaturation="1.3"/>
@@ -547,14 +564,14 @@ controlStyles:
   - target: WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopElementThemed > Grid#MainGrid > Border#BorderHighlight
     styles:
       - CornerRadius=23
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#65252525"/>
+      - Background:=<SolidColorBrush Color="#65252525"/>
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50C1C1C1" Offset="0.0" /><GradientStop Color="#20696969" Offset="0.5" /><GradientStop Color="#50AFAFAF" Offset="1" /></LinearGradientBrush>
       - // Target for active "Desktop 1" "Desktop 2" background, etc
   - target: WindowsInternal.ComposableShell.Experiences.Switcher.NewVirtualDesktopElementThemed > Grid#MainGrid > Border#BorderHighlight
     styles:
       - CornerRadius=23
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#65252525"/>
+      - Background:=<SolidColorBrush Color="#65252525"/>
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50C1C1C1" Offset="0.0" /><GradientStop Color="#20696969" Offset="0.5" /><GradientStop Color="#50AFAFAF" Offset="1" /></LinearGradientBrush>
       - // Target for "New Desktop" button's background etc
@@ -593,7 +610,8 @@ controlStyles:
       - Visibility=1
   - target: SystemTray.OmniButton#ControlCenterButton > Grid > ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter[2] > SystemTray.IconView > Grid > Grid
     styles:
-      - Visibility=1
+      - Visibility=0
+      - // Controls Volume icon in System Tray
   - target: SystemTray.OmniButton#NotificationCenterButton > Grid > ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter > SystemTray.IconView#SystemTrayIcon > Grid > Grid > SystemTray.TextIconContent
     styles:
       - Visibility=1
@@ -619,15 +637,27 @@ controlStyles:
   - target: SystemTray.OmniButton#ControlCenterButton > Grid > ContentPresenter#ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter > SystemTray.IconView#SystemTrayIcon > Grid#ContainerGrid > Grid#ContentGrid > SystemTray.TextIconContent > Grid#ContainerGrid
     styles:
       - Background=Transparent
-      - Margin=1,0,-2.2,0
-  - target: SystemTray.SystemTrayFrame > StackPanel#SystemTrayFrameGrid > SystemTray.OmniButton#ControlCenterButton > Grid > ContentPresenter#ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter, SystemTray.SystemTrayFrame > Grid#SystemTrayFrameGrid > SystemTray.OmniButton#ControlCenterButton > Grid > ContentPresenter#ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter
+      - ''
+      - // Control some layer behind wifi & volume icon ins system tray
+  - target: SystemTray.OmniButton#ControlCenterButton > Grid@CommonStates > ContentPresenter#ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter[1]
     styles:
       - Background=Transparent
-      - Margin=-2,0,0,0
+      - Margin=0,10,0,10
+      - // Wi-Fi / Network icon background
+  - target: SystemTray.OmniButton#ControlCenterButton > Grid@CommonStates > ContentPresenter#ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter[2]
+    styles:
+      - Background=Transparent
+      - Margin=-3,10,0,10
+      - // Volume icon background
+  - target: SystemTray.OmniButton#ControlCenterButton > Grid@CommonStates > ContentPresenter#ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter[3]
+    styles:
+      - Background=Transparent
+      - Margin=-3,10,0,10
+      - // Battery icon background
   - target: SystemTray.OmniButton#ControlCenterButton > Grid@CommonStates
     styles:
       - RenderTransformOrigin=0.5,0.5
-      - RenderTransform:=<ScaleTransform ScaleX="1.2" ScaleY="1.2" />
+      - RenderTransform:=<ScaleTransform ScaleX="1.17" ScaleY="1.2" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.3" ScaleY="1.3" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
   - target: SystemTray.OmniButton#NotificationCenterButton > Grid@CommonStates
@@ -648,7 +678,7 @@ controlStyles:
       - RenderTransform@CheckedPressed:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
   - target: SystemTray.ChevronIconView > Grid#ContainerGrid > ContentPresenter#ContentPresenter > Grid#ContentGrid > SystemTray.TextIconContent > Grid#ContainerGrid > SystemTray.AdaptiveTextBlock#Base > TextBlock#InnerTextBlock
     styles:
-      - Margin=2,0,3,0
+      - Margin=0,0,4,0
       - Text:=&#xED14;
   - target: SystemTray.OmniButton#NotificationCenterButton@CommonStates > Grid > Border#BackgroundBorder
     styles:
@@ -695,7 +725,7 @@ controlStyles:
       - CornerRadius=16
       - Padding=2.5
       - Margin=0,1,10,0
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#5D101010"/>
+      - Background:=<SolidColorBrush Color="#5D101010"/>
   - target: Windows.UI.Xaml.Controls.FlyoutPresenter
     styles:
       - CornerRadius=33
@@ -709,7 +739,7 @@ controlStyles:
       - Canvas.ZIndex=-5
   - target: Windows.UI.Xaml.Controls.Border#LayoutBorder
     styles:
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#70505050"/>
+      - Background:=<SolidColorBrush Color="#70505050"/>
       - BorderThickness=1
       - BorderBrush:=<SolidColorBrush Color="#50FFFFFF"/>
       - CornerRadius=12
@@ -732,8 +762,8 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.Button#WindowGroupSuggestionButton@CommonStates > Windows.UI.Xaml.Controls.Grid#RootGrid
     styles:
       - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemAccentColorDark2}" Opacity="1" />
-      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemAccentColorDark2}" Opacity="1" />
-  - target: SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemAccentColorDark2}" Opacity="0.75" />
+  - target: SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel
     styles:
       - Visibility=1
   - target: SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Border#BackgroundElement
@@ -756,39 +786,5 @@ controlStyles:
   - target: SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Grid > Border#SearchPillBackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Border#SearchPillBackgroundElement
     styles:
       - Visibility=1
-  - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid > Grid#PillWidthDriver > Border#PillChrome
-    styles:
-      - Background:=<WindhawkBlur BlurAmount="15" TintColor="#30505050"/>
-      - CornerRadius=20
-      - Margin=0,2,0,2
-      - BorderBrush:=<SolidColorBrush Color="#40BBBBBB"/>
-      - BorderThickness=1
-  - target: Taskbar.TaskbarExtensionElement > ContentPresenter > SystemTray.SystemTrayFrame
-    styles:
-      - ActualWidth=>TrayInFrameWidth
-  - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
-    styles:
-      - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
-      - MaxWidth={{$TrayInFrame?max(containerGridWidth-2*(trayWidth+50),100)+TrayInFrameWidth+9:skip()}}
-      - ActualWidth=>DockRepeaterWidth
-  - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement
-    styles:
-      - Margin={{$TrayInFrame?41+$DockOffset:skip()}},0,{{$TrayInFrame?-(41+$DockOffset):skip()}},0
-      - // Moves each item by the dock offset. The negative right margin keeps the item's width, and so the repeater's, independent of the offset. Also replaces the gap Explorer adds before the tray.
-  - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.AugmentedEntryPointButton
-    styles:
-      - Margin={{$TrayInFrame?41+$DockOffset-($LeftAligned?421:0):skip()}},0,{{$TrayInFrame?-(41+$DockOffset-($LeftAligned?421:0)):skip()}},0
-      - // With Left alignment, the widgets button follows the other items. Other builds draw it 421 pixels further left than it ends up where TrayInFrame is set, which keeps it before the dock.
-  - target: Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel
-    styles:
-      - Width=>StartWidth
-  - target: Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Grid > Border#BackgroundElement, Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Border#BackgroundElement
-    styles:
-      - ActualWidth=>StartInnerWidth
-      - // Left alignment is detected from the Start button's native padding, which has extra space on the left.
-  - target: :root > ScrollViewer > ScrollContentPresenter > Border
-    styles:
-      - ActualWidth=>containerGridWidth
-      - ActualHeight=>TaskHeight
 ```
 </details>
