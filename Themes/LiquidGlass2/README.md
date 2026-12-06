@@ -177,18 +177,15 @@ styleConstants:
   - HoverFlyRadius=max(34,min(45,HoverFlyHyt*0.22))
   - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
   - DockOffset=max((containerGridWidth-RepeaterWidth+TrayInFrameWidth-(WidgetsWidth==``?0:WidgetsWidth))/2,0)
+  - OverflowRows=(OverflowGridHyt==``?1:OverflowRowHyt==``?1:OverflowRowHyt>0?OverflowGridHyt/OverflowRowHyt:1)
 controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground
     styles:
       - // Important target for future changes
-  - target: StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid
-    styles:
-      - Shadow:=<ThemeShadow />
-      - Translation=0,0,15
   - target: Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel
     styles:
       - Shadow:=<ThemeShadow />
-      - Translation=0,0,15
+      - Translation=0,0,56
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement
     styles:
       - RenderTransform:=<TransformGroup><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/></TransformGroup>
@@ -219,7 +216,7 @@ controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
       - Padding={{$TrayInFrame?0:`41,0,41,0`}}
-      - Margin=0,0,0,5
+      - Margin=0,0,0,6
       - Background:=Transparent
       - HorizontalAlignment={{$TrayInFrame?`Stretch`:`Center`}}
       - Width=Auto
@@ -235,7 +232,7 @@ controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
       - Shadow:=<ThemeShadow />
-      - Translation=0,0,20
+      - Translation=0,0,56
       - Height={{TaskHeight2}}
       - CornerRadius={{(TaskHeight2/4)*2}}
       - Margin={{$TrayInFrame?max($DockOffset+$WidgetW-$PillPad,0):skip()}},0,{{$TrayInFrame?max(TrayInFrameWidth+$PillGap,0):skip()}},0
@@ -272,13 +269,23 @@ controlStyles:
       - Padding=11,0,10,0
       - Margin=0,1.2,0,1
       - VerticalAlignment=Center
-      - Height={{TaskHeight2 - 1}}
+      - Height={{TaskHeight2 - 1.2}}
       - ActualWidth=>trayWidth
   - target: SystemTray.SystemTrayFrame
     styles:
       - HorizontalAlignment=Left
-      - Margin={{$TrayInFrame?($PillPad+$PillGap):50}},0,{{$TrayInFrame?-($PillPad+$PillGap):0}},{{$TrayInFrame?-4:0}}
+      - Margin={{$TrayInFrame?0:50}},0,0,-3.2
       - Grid.Column=2
+  - target: Taskbar.TaskbarExtensionElement > ContentPresenter
+    styles:
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,56
+      - CornerRadius={{(TaskHeight/4)*1.78}}
+      - Height={{TaskHeight2 - 1}}
+      - VerticalAlignment=Center
+      - Background=Transparent
+      - Margin={{$TrayInFrame?($PillPad+$PillGap):50}},0,{{$TrayInFrame?-($PillPad+$PillGap):0}},{{$TrayInFrame?-4:0}}
+      - // Controls shadow behind system tray & solves it's clicking issues. 
   - target: Border#MultiWindowElement
     styles:
       - Visibility=Collapsed
@@ -383,14 +390,18 @@ controlStyles:
     styles:
       - Background:=<WindhawkBlur BlurAmount="5" TintColor="#15101010" TintSaturation="1.5"/>
       - BorderThickness=1
-      - CornerRadius={{ max(27, min(48, (OverflowHeight / 2) * 1)) }}
+      - CornerRadius={{ max(27, min(50, (OverflowHeight / 2) * 1)) }}
       - ActualHeight=>OverflowHeight
-      - Margin={{ max(-4, min(-14, OverflowHeight * 0.35)) }},{{ max(-4, min(-8.5, OverflowHeight * 0.2)) }},{{ max(-4, min(-14, OverflowHeight * 0.35)) }},{{ max(-4, min(-9, OverflowHeight * 0.2)) }}
+      - Margin={{ max(-8, min(-4, -4 - ($OverflowRows - 1) * 10)) }},{{ max(-8, min(-4, -4 - ($OverflowRows - 1) * 4.5)) }},{{ max(-8, min(-4, -4 - ($OverflowRows - 1) * 10)) }},{{ max(-9, min(-4, -4 - ($OverflowRows - 1) * 5)) }}
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50404040" Offset="0.15" /><GradientStop Color="#45404040" Offset="0.28" /><GradientStop Color="#55252525" Offset="0.5" /><GradientStop Color="#45404040" Offset="0.72" /><GradientStop Color="#50404040" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
   - target: SystemTray.NotificationAreaOverflow > Grid#OverflowRootGrid > ItemsControl#OverflowItemsControl > ItemsPresenter > WrapGrid > ContentPresenter
     styles:
+      - ActualHeight=>OverflowRowHyt
       - RenderTransform:=<ScaleTransform ScaleX="1.2" ScaleY="1.2" />
       - RenderTransformOrigin=0.5,0.5
+  - target: SystemTray.NotificationAreaOverflow > Grid#OverflowRootGrid > ItemsControl#OverflowItemsControl > ItemsPresenter > WrapGrid
+    styles:
+      - ActualHeight=>OverflowGridHyt
   - target: WindowsInternal.ComposableShell.Experiences.TextInput.Common.InputSwitcher > ContentControl > ContentPresenter > Grid
     styles:
       - Background:=<WindhawkBlur BlurAmount="5" TintColor="#1C101010"/>
@@ -460,7 +471,7 @@ controlStyles:
       - BorderThickness=0
       - Background=Transparent
       - Shadow:=<ThemeShadow />
-      - Translation=0,0,25
+      - Translation=0,0,64
   - target: WindowsInternal.ComposableShell.Experiences.Switcher.AltTab > Grid#ModalRootGrid > Border#BackgroundElement > WindowsInternal.ComposableShell.Experiences.Switcher.SwitchItemList
     styles:
       - Background:=<WindhawkBlur BlurAmount="6" TintColor="#20000000" TintSaturation="1.3"/>
@@ -473,6 +484,7 @@ controlStyles:
       - Background:=<WindhawkBlur BlurAmount="18" TintColor="#701F1F1F"/>
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50C0C0C0" Offset="0.0" /><GradientStop Color="#509F9F9F" Offset="0.1" /><GradientStop Color="#50707070" Offset="0.5" /><GradientStop Color="#55505050" Offset="0.9" /><GradientStop Color="#69404040" Offset="1" /></LinearGradientBrush>
+      - // Controls bg, border, etc of layer behind app windows in alt+tab flyout & win+tab page.
   - target: Microsoft.UI.Xaml.Controls.AnimatedIcon#VolumeIcon
     styles:
       - Width=20
@@ -491,19 +503,27 @@ controlStyles:
       - CornerRadius=27
       - Margin=0
       - Padding=-30,0,-30,0
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.SnapAssistList > Grid
+    styles:
+      - Margin=2
+      - CornerRadius={{ max(19.5, min(34.5, SnapAssistHyt * 0.049)) }}
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,64
   - target: WindowsInternal.ComposableShell.Experiences.Switcher.SnapAssistList > Grid > Border#ListBackground
     styles:
       - ActualHeight=>SnapAssistHyt
-      - Background:=<WindhawkBlur BlurAmount="10" TintColor="#30181818"/>
+      - Background:=<WindhawkBlur BlurAmount="7" TintColor="#30181818" TintSaturation="1.5"/>
       - BorderThickness=1.2,1,1.2,1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#4F494949" Offset="0.15" /><GradientStop Color="#50505050" Offset="0.5" /><GradientStop Color="#4F494949" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
       - CornerRadius={{ max(20, min(35, SnapAssistHyt * 0.05)) }}
-      - Margin=8
-      - Padding=8
+      - Margin=0,0,0,2
+      - Padding=0
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,64
       - // Main Background of Snap Assist
   - target: Border#BackgroundDimmingLayer
     styles:
-      - Background:=<WindhawkBlur BlurAmount="8" TintColor="#101F1F1F" TintSaturation="1.5"/>
+      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#191F1F1F" TintSaturation="1.5"/>
       - //Desktop Switcher's main bg layer
   - target: Border#VirtualDesktopSwitcherBackground
     styles:
@@ -532,11 +552,14 @@ controlStyles:
       - Margin={{ max(12, min(18, WinTabTitleHyt * 0.315)) }},{{ max(3, min(5, WinTabTitleHyt * 0.08)) }},{{ max(7, min(11, WinTabTitleHyt * 0.185)) }},{{ max(1, min(2, WinTabTitleHyt * 0.026)) }}
   - target: Border#VirtualDesktopBarBackground
     styles:
-      - Background:=<WindhawkBlur BlurAmount="15" TintColor="#6B242424"/>
+      - Background:=<WindhawkBlur BlurAmount="15" TintColor="#3B242424" TintSaturation="1.5" />
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50DDDDDD" Offset="0.0" /><GradientStop Color="#0C696969" Offset="0.28" /><GradientStop Color="#50C1C1C1" Offset="1" /></LinearGradientBrush>
       - Margin=45,-5,45,-2
       - CornerRadius=45
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,64
+      - // Desktop bar that appears at bottom showing all the different desktops opened
   - target: TextBlock#VirtualDesktopNameBlock
     styles:
       - Margin=15,8,0,5
@@ -637,8 +660,7 @@ controlStyles:
   - target: SystemTray.OmniButton#ControlCenterButton > Grid > ContentPresenter#ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter > SystemTray.IconView#SystemTrayIcon > Grid#ContainerGrid > Grid#ContentGrid > SystemTray.TextIconContent > Grid#ContainerGrid
     styles:
       - Background=Transparent
-      - ''
-      - // Control some layer behind wifi & volume icon ins system tray
+      - // Controls some layer behind wifi & volume icon in system tray
   - target: SystemTray.OmniButton#ControlCenterButton > Grid@CommonStates > ContentPresenter#ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter[1]
     styles:
       - Background=Transparent
