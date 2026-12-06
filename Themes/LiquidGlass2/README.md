@@ -179,6 +179,15 @@ styleConstants:
   - DockOffset=max((containerGridWidth-RepeaterWidth+TrayInFrameWidth-(WidgetsWidth==``?0:WidgetsWidth))/2,0)
   - OverflowRows=(OverflowGridHyt==``?1:OverflowRowHyt==``?1:OverflowRowHyt>0?OverflowGridHyt/OverflowRowHyt:1)
 controlStyles:
+  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid > ScrollContentPresenter > ItemsPresenter > StackPanel
+    styles:
+      - ChildrenTransitions:=<TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="False" FromHorizontalOffset="-40" FromVerticalOffset="0" /></TransitionCollection>
+  - target: Grid#LayoutRoot
+    styles:
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
+  - target: Border#BackgroundBorder
+    styles:
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground
     styles:
       - // Important target for future changes
@@ -267,25 +276,25 @@ controlStyles:
       - BorderThickness=1.2,1,1.2,1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50404040" Offset="0.1" /><GradientStop Color="#60404040" Offset="0.25" /><GradientStop Color="#70202020" Offset="0.5" /><GradientStop Color="#90404040" Offset="0.75" /><GradientStop Color="#90404040" Offset="0.9" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
       - Padding=11,0,10,0
-      - Margin=0,1.2,0,1
+      - Margin=0,1,0,-3
       - VerticalAlignment=Center
-      - Height={{TaskHeight2 - 1.2}}
+      - Height={{TaskHeight2 - 3}}
       - ActualWidth=>trayWidth
   - target: SystemTray.SystemTrayFrame
     styles:
       - HorizontalAlignment=Left
-      - Margin={{$TrayInFrame?0:50}},0,0,-3.2
+      - Margin={{$TrayInFrame?0:50}},0,0,-3
       - Grid.Column=2
   - target: Taskbar.TaskbarExtensionElement > ContentPresenter
     styles:
       - Shadow:=<ThemeShadow />
       - Translation=0,0,56
       - CornerRadius={{(TaskHeight/4)*1.78}}
-      - Height={{TaskHeight2 - 1}}
+      - Height={{TaskHeight2 - 3}}
       - VerticalAlignment=Center
       - Background=Transparent
-      - Margin={{$TrayInFrame?($PillPad+$PillGap):50}},0,{{$TrayInFrame?-($PillPad+$PillGap):0}},{{$TrayInFrame?-4:0}}
-      - // Controls shadow behind system tray & solves it's clicking issues. 
+      - Margin={{$TrayInFrame?($PillPad+$PillGap):50}},0,{{$TrayInFrame?-($PillPad+$PillGap):0}},{{$TrayInFrame?-3:0}}
+      - // Controls shadow behind system tray & solves it's clicking issues.
   - target: Border#MultiWindowElement
     styles:
       - Visibility=Collapsed
@@ -317,10 +326,11 @@ controlStyles:
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50404040" Offset="0.1" /><GradientStop Color="#60404040" Offset="0.25" /><GradientStop Color="#70202020" Offset="0.5" /><GradientStop Color="#90404040" Offset="0.75" /><GradientStop Color="#90404040" Offset="0.9" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
   - target: Grid#IconPanel@RunningIndicatorStates > Rectangle#RunningIndicator, Taskbar.TaskListLabeledButtonPanel@RunningIndicatorStates > Rectangle#RunningIndicator
     styles:
-      - Width={{ max(4.5, min(6.5, TaskHeight * 0.065)) }}
+      - Width={{ max(4.5, min(7, TaskHeight * 0.065)) }}
       - Width@ActiveRunningIndicator={{ max(10, min(14.5, TaskHeight * 0.145)) }}
-      - Height={{ max(4.2, min(6.5, TaskHeight * 0.061)) }}
+      - Height={{ max(4.2, min(7, TaskHeight * 0.061)) }}
       - Fill@Inactive=#50ffffff
+      - RenderTransform:=<TranslateTransform X="0" Y="1.2" />
   - target: Taskbar.Gripper#GripperControl
     styles:
       - MinWidth=24
@@ -418,6 +428,7 @@ controlStyles:
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#59505050" Offset="0.15" /><GradientStop Color="#60404040" Offset="0.28" /><GradientStop Color="#60202020" Offset="0.5" /><GradientStop Color="#60404040" Offset="0.72" /><GradientStop Color="#50595959" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
       - FontSize=14
       - FontWeight=Medium
+      - Transitions:=<TransitionCollection><EntranceThemeTransition FromHorizontalOffset="0" FromVerticalOffset="20" /></TransitionCollection>
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#IconsRepeater > Windows.UI.Xaml.Controls.Image
     styles:
       - RenderTransformOrigin=0.5,0.5
@@ -472,6 +483,7 @@ controlStyles:
       - Background=Transparent
       - Shadow:=<ThemeShadow />
       - Translation=0,0,64
+      - Transitions:=<TransitionCollection><EntranceThemeTransition FromHorizontalOffset="0" FromVerticalOffset="30" /></TransitionCollection>
   - target: WindowsInternal.ComposableShell.Experiences.Switcher.AltTab > Grid#ModalRootGrid > Border#BackgroundElement > WindowsInternal.ComposableShell.Experiences.Switcher.SwitchItemList
     styles:
       - Background:=<WindhawkBlur BlurAmount="6" TintColor="#20000000" TintSaturation="1.3"/>
@@ -535,7 +547,7 @@ controlStyles:
       - // Taskview flyout background
   - target: ScrollViewer > ScrollContentPresenter > Border > WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopBarElement > Grid#GridElement > ScrollViewer#DesktopsListScrollViewer
     styles:
-      - // Background of open desktops inside task view flyout
+      - // A layer containing all open desktops windows inside task view flyout
       - Background:=<WindhawkBlur BlurAmount="3.5" TintColor="#2D101010" TintSaturation="1.3"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#69D3D3D3" Offset="0.0" /><GradientStop Color="#5F303030" Offset="0.1" /><GradientStop Color="#70202020" Offset="0.5" /><GradientStop Color="#5F303030" Offset="0.9" /><GradientStop Color="#69D3D3D3" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
@@ -591,6 +603,22 @@ controlStyles:
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50C1C1C1" Offset="0.0" /><GradientStop Color="#20696969" Offset="0.5" /><GradientStop Color="#50AFAFAF" Offset="1" /></LinearGradientBrush>
       - // Target for active "Desktop 1" "Desktop 2" background, etc
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopElementThemed > Grid#MainGrid > Button#VirtualDesktopElementCloseButton > ContentPresenter#ContentPresenter
+    styles:
+      - BorderThickness:=1
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#70404040" Offset="0.15" /><GradientStop Color="#85404040" Offset="0.28" /><GradientStop Color="#85252525" Offset="0.5" /><GradientStop Color="#85404040" Offset="0.72" /><GradientStop Color="#70404040" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopElementThemed > Grid#MainGrid > Button#VirtualDesktopElementCloseButton
+    styles:
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
+      - Margin=0,6,15,0
+      - CornerRadius=13
+      - Padding=-2
+      - Background:=<WindhawkBlur BlurAmount="15" TintColor="#2F101010"/>
+      - // Virtual Desktop close button container (size, alignment, margin, corner radius; keeps default background)
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopElementThemed > Grid#MainGrid > Button#VirtualDesktopElementCloseButton > ContentPresenter#ContentPresenter > TextBlock
+    styles:
+      - // Virtual Desktop (Desktop 1, desktop 2, etc) close button "x" glyph (icon color and size)
   - target: WindowsInternal.ComposableShell.Experiences.Switcher.NewVirtualDesktopElementThemed > Grid#MainGrid > Border#BorderHighlight
     styles:
       - CornerRadius=23
@@ -606,7 +634,7 @@ controlStyles:
     styles:
       - CornerRadius=14
       - Margin=0,4,4,0
-      - Background:=<WindhawkBlur BlurAmount="15" TintColor="#2D101010"/>
+      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#2D101010"/>
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#60404040" Offset="0.15" /><GradientStop Color="#55404040" Offset="0.28" /><GradientStop Color="#65252525" Offset="0.5" /><GradientStop Color="#55404040" Offset="0.72" /><GradientStop Color="#60404040" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
       - // Close button inside each Virtual Desktop card
