@@ -1,6 +1,6 @@
 # LiquidMinimal theme for Windows 11 Taskbar Styler
 
-A floating obsidian liquid-glass dock theme that dynamically adapts to your Windows 11 accent color (SystemAccentColor -> Obsidian gradient). Designed as part of the unified **LiquidMinimal** suite alongside the companion [Start Menu](https://github.com/ramensoftware/windows-11-start-menu-styling-guide) and [Notification Center](https://github.com/ramensoftware/windows-11-notification-center-styling-guide) themes.
+A floating obsidian liquid-glass dock theme that dynamically adapts to your Windows 11 accent color (SystemAccentColor -> Obsidian gradient). Designed as part of the unified **LiquidMinimal** suite alongside the companion [Start Menu](https://github.com/ramensoftware/windows-11-start-menu-styling-guide/pull/488) and [Notification Center](https://github.com/ramensoftware/windows-11-notification-center-styling-guide/pull/155) themes.
 
 **Author**: [nyaa666](https://github.com/nyaa666)
 
