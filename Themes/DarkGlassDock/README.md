@@ -16,7 +16,7 @@ A dark Liquid Glass floating dock and separated system tray theme for Windows 11
 * **Dark Liquid Glass Blur:** Uses `WindhawkBlur` (`BlurAmount="24"`, `TintColor="#30000000"`) with Windows' default opaque background fill and top border line removed.
 * **Muted Specular Gradient Borders:** Uses a toned-down angled gradient border (`$DockBorder`) across the dock, tray, and flyouts for crisp edge shading without excessive brightness.
 * **Proper Show Desktop Corner Button:** Cleanly removes excess right-side tray padding and aligns the **Show Desktop (`|`)** button snugly inside the far-right rounded corner, keeping it easily accessible without breaking the rounded pill aesthetic.
-* **Dock Hover Zoom Animation:** Smooth `1.12x` scale-up animation on taskbar app icons with transparent hover plates.
+* **Dock Hover Zoom:** Taskbar app icons scale up to `1.12x` on hover, with transparent hover plates.
 * **Fully Styled Taskbar Popups:**
   * **Tray Overflow Menu (Hidden Icons)** & rounded chevron button (`^`)
   * **Hardware Volume Popup (OSD)** with rounded track bars
@@ -212,13 +212,19 @@ controlStyles:
   - target: Taskbar.SearchBoxButton
     styles:
       - CornerRadius=0
-  - target: Taskbar.TaskListButtonPanel > Border#BackgroundElement@CommonStates
+  - target: Taskbar.TaskListButton > Grid#IconPanel@CommonStates > Border#BackgroundElement, Taskbar.TaskListButton > Taskbar.TaskListLabeledButtonPanel@CommonStates > Border#BackgroundElement
     styles:
-      - Background@PointerOver=Transparent
-      - Background@Pressed=Transparent
-  - target: Taskbar.TaskListButton@CommonStates
+      - Background@InactivePointerOver=Transparent
+      - Background@InactivePressed=Transparent
+      - BorderBrush@InactivePointerOver=Transparent
+      - BorderBrush@InactivePressed=Transparent
+  - target: Taskbar.TaskListButton > Grid#IconPanel@CommonStates > Image#Icon, Taskbar.TaskListButton > Taskbar.TaskListLabeledButtonPanel@CommonStates > Image#Icon
     styles:
-      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.12" ScaleY="1.12" />
       - RenderTransformOrigin=0.5,1
+      - RenderTransform@InactivePointerOver:=<ScaleTransform ScaleX="1.12" ScaleY="1.12" />
+      - RenderTransform@ActivePointerOver:=<ScaleTransform ScaleX="1.12" ScaleY="1.12" />
+      - RenderTransform@MultiWindowPointerOver:=<ScaleTransform ScaleX="1.12" ScaleY="1.12" />
+      - RenderTransform@RequestingAttentionPointerOver:=<ScaleTransform ScaleX="1.12" ScaleY="1.12" />
+      - RenderTransform@RequestingAttentionMultiPointerOver:=<ScaleTransform ScaleX="1.12" ScaleY="1.12" />
 ```
 </details>
