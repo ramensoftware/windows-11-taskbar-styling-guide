@@ -97,11 +97,8 @@ controlStyles:
       - // The glass is dark in light mode too, so its icons and text use the dark theme colors.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
-      - Background:={{$TrayInFrame?`Transparent`:`$DockBackground`}}
+      - Background={{$TrayInFrame?`Transparent`:skip()}}
       - // Together with the frame's full width, keeps an auto-hidden taskbar shown while the pointer is beside the dock.
-      - BorderBrush:={{$TrayInFrame?skip():`$DockBorder`}}
-      - BorderThickness={{$TrayInFrame?0:1}}
-      - CornerRadius={{$TrayInFrame?0:14}}
       - Height={{taskbarDock==`vertical`?skip():48}}
       - Margin=0,0,0,0
       - Padding={{taskbarDock==`vertical`?skip():$TrayInFrame?0:`6,0,6,0`}}
@@ -115,13 +112,13 @@ controlStyles:
       - Visibility=Collapsed
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground
     styles:
-      - Margin={{$TrayInFrame?$DockOffset:0}},0,{{$TrayInFrame?max(containerGridWidth-$DockOffset-$DockWidth,0):0}},0
+      - Margin={{$TrayInFrame?$DockOffset:taskbarDock==`vertical`?0:-6}},0,{{$TrayInFrame?max(containerGridWidth-$DockOffset-$DockWidth,0):taskbarDock==`vertical`?0:-6}},0
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
-      - Background:={{$TrayInFrame?`$DockBackground`:skip()}}
-      - BorderBrush:={{$TrayInFrame?`$DockBorder`:skip()}}
-      - BorderThickness={{$TrayInFrame?1:skip()}}
-      - CornerRadius={{$TrayInFrame?14:skip()}}
+      - Background:=$DockBackground
+      - BorderBrush:=$DockBorder
+      - BorderThickness=1
+      - CornerRadius=14
       - Height={{taskbarDock==`vertical`?skip():48}}
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
