@@ -295,7 +295,7 @@ controlStyles:
       - Height={{taskbarDock==`vertical`?skip():TaskHeight2-2.5}}
       - VerticalAlignment=Center
       - Background=Transparent
-      - Margin={{$TrayInFrame?($PillPad+$PillGap):50}},0,{{$TrayInFrame?-($PillPad+$PillGap):0}},{{$TrayInFrame?-3:0}}
+      - Margin={{$TrayInFrame?$PillPad+$PillGap:skip()}},0,{{-($PillPad+$PillGap)}},-3
       - // Controls shadow behind system tray & solves it's clicking issues.
   - target: Border#MultiWindowElement
     styles:
