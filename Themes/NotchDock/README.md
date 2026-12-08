@@ -98,6 +98,8 @@ controlStyles:
       - Grid.ColumnSpan={{taskbarDock==`vertical`?skip():$NestedTray?skip():2}}
       - HorizontalAlignment={{taskbarDock==`vertical`?skip():$NestedTray?`Left`:`Center`}}
       - MinWidth={{$NestedTray?$DockLeft+$DockSpan:skip()}}
+      - RequestedTheme={{taskbarDock==`vertical`?skip():`Dark`}}
+      - // The notches are black in light mode too, so their icons and text use the dark theme colors.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
       - ActualWidth=>RepeaterSpan
@@ -115,6 +117,7 @@ controlStyles:
       - Grid.Column={{taskbarDock==`vertical`?skip():$NestedTray?skip():1}}
       - Width={{taskbarDock==`vertical`?skip():$NestedTray?skip():`Auto`}}
       - HorizontalAlignment={{taskbarDock==`vertical`?skip():$NestedTray?skip():`Right`}}
+      - RequestedTheme={{taskbarDock==`vertical`?skip():`Dark`}}
       - Margin={{taskbarDock==`vertical`?skip():$NestedTray?$TrayShift:0}},$Headroom,{{$NestedTray?$NativeTraySpacing-$TrayShift:$TrayGap}},0
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
