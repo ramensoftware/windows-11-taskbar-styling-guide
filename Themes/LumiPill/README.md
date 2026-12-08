@@ -62,11 +62,12 @@ styleConstants:
   - FadeSpeed=0:0:0.200
   - lumiBackground=<WindhawkBlur BlurAmount="30" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.55" TintLuminosityOpacity="0.40" NoiseOpacity="0.02" FallbackColor="{ThemeResource SystemChromeMediumColor}" />
   - lumiAccentColor=<SolidColorBrush Color="{ThemeResource LumiAccent}" />
+  - lumiDockBorder=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource LumiDockRimTop}" Offset="0.0" /><GradientStop Color="{ThemeResource LumiDockRimMiddle}" Offset="0.45" /><GradientStop Color="{ThemeResource LumiDockRimBottom}" Offset="1.0" /></LinearGradientBrush>
   - wcr=20
   - mcr=15
   - bcr=10
   - t=Transparent
-  - bb={ThemeResource LumiBorderBrush}
+  - bb=<SolidColorBrush Color="{ThemeResource LumiBorderColor}" />
   - bt=1
   - bbb=<LinearGradientBrush x:Key="ShellTaskbarItemGradientStrokeColorSecondaryBrush" MappingMode="Absolute" StartPoint="0,0" EndPoint="0,3"><LinearGradientBrush.GradientStops><GradientStop Offset="0.33" Color="#1AFFFFFF" /><GradientStop Offset="1" Color="#0FFFFFFF" /></LinearGradientBrush.GradientStops></LinearGradientBrush>
   - bbt=2
@@ -167,7 +168,7 @@ controlStyles:
       - Background:=$lumiBackground
       - CornerRadius=$mcr
       - BorderThickness=$bt
-      - BorderBrush=$bb
+      - BorderBrush:=$bb
       - Shadow:=
   - target: Taskbar.TaskItemThumbnailView > Grid@CommonStates > Border#BackgroundBorder
     styles:
@@ -261,14 +262,14 @@ controlStyles:
       - Background:=$lumiBackground
       - CornerRadius:=$wcr
       - BorderThickness=$bt
-      - BorderBrush=$bb
+      - BorderBrush:=$bb
       - Shadow:=
   - target: Grid#ConfirmatorMainGrid
     styles:
       - Background:=$lumiBackground
       - CornerRadius=$wcr
       - BorderThickness=$bt
-      - BorderBrush=$bb
+      - BorderBrush:=$bb
       - Shadow:=
   - target: Windows.UI.Xaml.Shapes.Rectangle#HorizontalTrackRect
     styles:
@@ -278,7 +279,7 @@ controlStyles:
       - Background:=$lumiBackground
       - CornerRadius=$wcr
       - BorderThickness=$bt
-      - BorderBrush=$bb
+      - BorderBrush:=$bb
       - Shadow:=
   - target: WindowsInternal.ComposableShell.Experiences.TextInput.Common.InputSwitcher > ContentControl > ContentPresenter > Grid > Grid
     styles:
@@ -292,7 +293,7 @@ controlStyles:
     styles:
       - CornerRadius=$wcr
       - BorderThickness=$bt
-      - BorderBrush=$bb
+      - BorderBrush:=$bb
       - Margin=-2,1,-1,1
   - target: Border#BackgroundDimmingLayer
     styles:
@@ -301,7 +302,7 @@ controlStyles:
     styles:
       - CornerRadius=$wcr
       - BorderThickness=$bt
-      - BorderBrush=$bb
+      - BorderBrush:=$bb
       - Margin=-1,2,1,-2
   - target: WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopBarElement#VirtualDesktopBar
     styles:
@@ -375,7 +376,7 @@ controlStyles:
       - Background:=$lumiBackground
       - CornerRadius=$wcr
       - BorderThickness=$bt
-      - BorderBrush=$bb
+      - BorderBrush:=$bb
   - target: WindowsInternal.ComposableShell.Experiences.Switcher.AltTab
     styles:
       - Transitions:=<TransitionCollection><AddDeleteThemeTransition /><EntranceThemeTransition FromHorizontalOffset="0" FromVerticalOffset="0" /></TransitionCollection>
@@ -406,7 +407,7 @@ controlStyles:
       - Background:=$lumiBackground
       - CornerRadius=$mcr
       - BorderThickness=$bt
-      - BorderBrush=$bb
+      - BorderBrush:=$bb
       - Shadow:=
       - Transitions:=<TransitionCollection><AddDeleteThemeTransition /><EntranceThemeTransition FromHorizontalOffset="0" FromVerticalOffset="0" /></TransitionCollection>
   - target: FlyoutPresenter > Border
@@ -417,7 +418,7 @@ controlStyles:
       - Background:=$lumiBackground
       - CornerRadius=$mcr
       - BorderThickness=$bt
-      - BorderBrush=$bb
+      - BorderBrush:=$bb
       - Shadow:=
       - Transitions:=<TransitionCollection><AddDeleteThemeTransition /><EntranceThemeTransition FromHorizontalOffset="0" FromVerticalOffset="0" /></TransitionCollection>
   - target: WindowsInternal.ComposableShell.Experiences.Switcher.SnapAssistList > Grid > Border
@@ -425,7 +426,7 @@ controlStyles:
       - Background:=$lumiBackground
       - CornerRadius=$mcr
       - BorderThickness=$bt
-      - BorderBrush=$bb
+      - BorderBrush:=$bb
       - Shadow:=
   - target: Windows.UI.Xaml.Controls.Primitives.ScrollBar#VerticalScrollBar > Grid#Root > Grid#VerticalRoot > Rectangle#VerticalTrackRect
     styles:
@@ -439,7 +440,7 @@ controlStyles:
       - Background:=$lumiBackground
       - CornerRadius=$mcr
       - BorderThickness=$bt
-      - BorderBrush=$bb
+      - BorderBrush:=$bb
       - Transitions:=<TransitionCollection><EntranceThemeTransition FromHorizontalOffset="0" FromVerticalOffset="50" /></TransitionCollection>
   - target: MenuFlyoutItem > Grid@CommonStates
     styles:
@@ -454,7 +455,7 @@ controlStyles:
       - Background:=$lumiBackground
       - CornerRadius=$mcr
       - BorderThickness=$bt
-      - BorderBrush=$bb
+      - BorderBrush:=$bb
       - Shadow:=
   - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid > ScrollContentPresenter > ItemsPresenter > StackPanel
     styles:
@@ -488,7 +489,7 @@ controlStyles:
       - Margin={{$TrayInFrame?$DockReady?$DockSideMargin:skip():skip()}},0,{{$TrayInFrame?$DockReady?$DockSideMargin:skip():skip()}},0
       - Background:=$lumiBackground
       - BorderThickness=$bt
-      - BorderBrush={ThemeResource LumiDockBorderBrush}
+      - BorderBrush:=$lumiDockBorder
       - CornerRadius=$mcr
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
@@ -562,9 +563,13 @@ themeResourceVariables:
   - TrackRect@Light=#30202020
   - SolidBg@Dark=#10FFFFFF
   - SolidBg@Light=#90FFFFFF
-  - LumiBorderBrush@Light:=<SolidColorBrush Color="#24000000" />
-  - LumiBorderBrush@Dark:=<SolidColorBrush Color="#24FFFFFF" />
-  - LumiDockBorderBrush@Light:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#55FFFFFF" Offset="0.0" /><GradientStop Color="#14000000" Offset="0.45" /><GradientStop Color="#2B000000" Offset="1.0" /></LinearGradientBrush>
-  - LumiDockBorderBrush@Dark:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#38FFFFFF" Offset="0.0" /><GradientStop Color="#14FFFFFF" Offset="0.45" /><GradientStop Color="#22000000" Offset="1.0" /></LinearGradientBrush>
+  - LumiBorderColor@Light=#24000000
+  - LumiBorderColor@Dark=#24FFFFFF
+  - LumiDockRimTop@Light=#55FFFFFF
+  - LumiDockRimTop@Dark=#38FFFFFF
+  - LumiDockRimMiddle@Light=#14000000
+  - LumiDockRimMiddle@Dark=#14FFFFFF
+  - LumiDockRimBottom@Light=#2B000000
+  - LumiDockRimBottom@Dark=#22000000
 ```
 </details>
