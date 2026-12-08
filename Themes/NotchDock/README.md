@@ -157,7 +157,7 @@ controlStyles:
   - target: SystemTray.ChevronIconView
     styles:
       - Padding=0
-  - target: SystemTray.NotifyIconView#NotifyItemIcon
+  - target: SystemTray.SystemTrayFrame > * > SystemTray.NotifyIconView#NotifyItemIcon
     styles:
       - Padding=0
   - target: SystemTray.OmniButton
@@ -176,7 +176,7 @@ controlStyles:
     styles:
       - Background=Transparent
       - BorderBrush=Transparent
-  - target: 'SystemTray.IconView > Grid#ContainerGrid > Border#BackgroundBorder, SystemTray.ChevronIconView > Grid#ContainerGrid > Border#BackgroundBorder, SystemTray.NotifyIconView > Grid#ContainerGrid > Border#BackgroundBorder'
+  - target: 'SystemTray.IconView > Grid#ContainerGrid > Border#BackgroundBorder, SystemTray.ChevronIconView > Grid#ContainerGrid > Border#BackgroundBorder, SystemTray.SystemTrayFrame > * > SystemTray.NotifyIconView > Grid#ContainerGrid > Border#BackgroundBorder'
     styles:
       - Background=Transparent
       - BorderBrush=Transparent
