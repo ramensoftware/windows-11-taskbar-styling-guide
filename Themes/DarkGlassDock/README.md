@@ -4,10 +4,9 @@
 
 A dark Liquid Glass floating dock and separated system tray theme for Windows 11 Taskbar Styler, with muted gradient glass borders and matching styling for the hidden icons menu, volume and brightness OSD, hover thumbnails, and language switcher.
 
-
-![Screenshot](screenshot.png)
-![Screenshot2](screenshot2.png)
-![Screenshot3](screenshot3.png)
+![Screenshot](screenshot.png) \
+![Screenshot](screenshot2.png) \
+![Screenshot](screenshot3.png) \
 ![Screenshot](screenshot4.png)
 
 ## Features
@@ -39,20 +38,38 @@ A dark Liquid Glass floating dock and separated system tray theme for Windows 11
 * **Windows 11 Taskbar Styler v1.11.2+** (required for `TrayInFrame` expression captures).
 * Set Windows Taskbar alignment to **Center** (*Settings > Personalization > Taskbar > Taskbar behaviors > Taskbar alignment*).
 
+## Customization
+
+To apply the customizations below, set the corresponding style constants in the mod settings under "Style constants".
+
+* **Blur & Tint (`DockBackground`):** Adjust `BlurAmount` or `TintColor` in `styleConstants` to make the glass lighter or darker.
+* **Border Brightness (`DockBorder`):** Adjust the alpha hex values (`#45` / `#25` / `#2D`) in `styleConstants` if you want a stronger or softer glass edge.
+* **Flush Screen-Corner "Show Desktop" Button:** If you want the Show Desktop button flush against the absolute bottom-right pixel with zero right rounding, update `StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid` to:
+  * `CornerRadius=14,0,0,14`
+  * `BorderThickness=1,1,0,1`
+  * `Padding=8,0,0,0`
+
+## Theme selection
+
+The theme is integrated into the mod and can be selected directly from the mod's
+settings:
+
+* Open the Windows 11 Taskbar Styler mod in Windhawk.
+* Go to the "Settings" tab.
+* Select the theme and save the settings.
+
 ## Manual installation
 
-To import the theme styles manually, follow these steps:
+The theme styles can also be imported manually. To do that, follow these steps:
 
-* Open the **Windows 11 Taskbar Styler** mod in Windhawk.
-* Go to the **Settings** tab and select **Textual mode**.
-* Copy the content below into the text box and click **Save settings**.
-* If the layout does not snap immediately after saving, restart **Windows Explorer** in Task Manager.
+* Open the Windows 11 Taskbar Styler mod in Windhawk.
+* Go to the "Settings" tab and select "Textual mode".
+* Copy the content below to the text box and click "Save settings".
 
 <details>
 <summary>Content to import (click to expand)</summary>
 
 ```yaml
-theme: ''
 styleConstants:
   - DockBackground=<WindhawkBlur BlurAmount="24" TintColor="#30000000" />
   - DockBorder=<LinearGradientBrush EndPoint="1.04,1.11" StartPoint="-0.02,-0.12"><GradientStop Color="#45878787" Offset="0.13"/><GradientStop Color="#251C1C1C" Offset="0.3"/><GradientStop Color="#2D1C1C1C" Offset="0.67"/><GradientStop Color="#45878787" Offset="0.9"/></LinearGradientBrush>
@@ -200,20 +217,5 @@ controlStyles:
     styles:
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.12" ScaleY="1.12" />
       - RenderTransformOrigin=0.5,1
-themeResourceVariables:
-  - ''
-clickThroughTaskbar: 0
-xamlDiagnosticsHandling: ''
-
 ```
-
 </details>
-
-## Customizing
-
-* **Blur & Tint (`DockBackground`):** Adjust `BlurAmount` or `TintColor` in `styleConstants` to make the glass lighter or darker.
-* **Border Brightness (`DockBorder`):** Adjust the alpha hex values (`#45` / `#25` / `#2D`) in `styleConstants` if you want a stronger or softer glass edge.
-* **Flush Screen-Corner "Show Desktop" Button:** If you want the Show Desktop button flush against the absolute bottom-right pixel with zero right rounding, update `StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid` to:
-  * `CornerRadius=14,0,0,14`
-  * `BorderThickness=1,1,0,1`
-  * `Padding=8,0,0,0`
