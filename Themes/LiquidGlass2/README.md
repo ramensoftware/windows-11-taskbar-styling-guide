@@ -247,8 +247,8 @@ controlStyles:
     styles:
       - Shadow:=<ThemeShadow />
       - Translation=0,0,56
-      - Height={{TaskHeight2}}
-      - CornerRadius={{(TaskHeight2/4)*2}}
+      - Height={{taskbarDock==`vertical`?skip():TaskHeight2}}
+      - CornerRadius={{taskbarDock==`vertical`?skip():(TaskHeight2/4)*2}}
       - Margin={{$TrayInFrame?max($DockOffset+$WidgetW-$PillPad,0):skip()}},0,{{$TrayInFrame?max(TrayInFrameWidth+$PillGap,0):skip()}},0
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
     styles:
@@ -283,7 +283,7 @@ controlStyles:
       - Padding=11,0,10,0
       - Margin=0,1,0,-2.1
       - VerticalAlignment=Center
-      - Height={{TaskHeight2 - 3}}
+      - Height={{taskbarDock==`vertical`?skip():TaskHeight2-3}}
       - ActualWidth=>trayWidth
   - target: SystemTray.SystemTrayFrame
     styles:
@@ -295,7 +295,7 @@ controlStyles:
       - Shadow:=<ThemeShadow />
       - Translation=0,0,56
       - CornerRadius={{(TaskHeight/4)*1.78}}
-      - Height={{TaskHeight2 - 2.5}}
+      - Height={{taskbarDock==`vertical`?skip():TaskHeight2-2.5}}
       - VerticalAlignment=Center
       - Background=Transparent
       - Margin={{$TrayInFrame?($PillPad+$PillGap):50}},0,{{$TrayInFrame?-($PillPad+$PillGap):0}},{{$TrayInFrame?-3:0}}
@@ -322,7 +322,7 @@ controlStyles:
       - Shadow:=<ThemeShadow />
       - Translation=0,0,56
       - Margin={{$TrayInFrame?0:`-400,0,0,0`}}
-      - Height={{TaskHeight2}}
+      - Height={{taskbarDock==`vertical`?skip():TaskHeight2}}
       - MinWidth=80
       - MaxWidth=200
       - Width=Auto
