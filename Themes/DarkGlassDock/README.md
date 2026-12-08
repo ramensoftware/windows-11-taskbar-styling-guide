@@ -12,7 +12,7 @@ A dark Liquid Glass floating dock and separated system tray theme for Windows 11
 ## Features
 
 * **Floating Center Dock & Separated System Tray:** Cleanly splits the app dock and system tray into matching floating glass islands.
-* **Windows 11 Update-Proof (`TrayInFrame` Support):** Automatically handles both classic Windows 11 taskbars and newer 25H2/26H2 builds where the system tray is merged inside `TaskbarFrameRepeater`.
+* **Windows 11 Update-Proof (`TrayInFrame` Support):** Automatically handles both classic Windows 11 taskbars and newer builds where the system tray is merged inside `TaskbarFrameRepeater`.
 * **Dark Liquid Glass Blur:** Uses `WindhawkBlur` (`BlurAmount="24"`, `TintColor="#30000000"`) with Windows' default opaque background fill and top border line removed.
 * **Muted Specular Gradient Borders:** Uses a toned-down angled gradient border (`$DockBorder`) across the dock, tray, and flyouts for crisp edge shading without excessive brightness.
 * **Proper Show Desktop Corner Button:** Cleanly removes excess right-side tray padding and aligns the **Show Desktop (`|`)** button snugly inside the far-right rounded corner, keeping it easily accessible without breaking the rounded pill aesthetic.
@@ -192,15 +192,9 @@ controlStyles:
       - BorderBrush:=$DockBorder
       - BorderThickness=1
       - CornerRadius=14
-  - target: Windows.UI.Xaml.Controls.Grid#HoverFlyoutGrid > Windows.UI.Xaml.Controls.Border#HoverFlyoutBackground
-    styles:
-      - Background:=$DockBackground
-      - BorderBrush:=$DockBorder
-      - BorderThickness=1
-      - CornerRadius=14
   - target: Taskbar.TaskbarBackground#HoverFlyoutBackgroundControl > Grid > Rectangle#BackgroundFill
     styles:
-      - Fill:=Transparent
+      - Fill=Transparent
   - target: WindowsInternal.ComposableShell.Experiences.TextInput.Common.InputSwitcher > ContentControl > ContentPresenter > Grid
     styles:
       - RequestedTheme=Dark
@@ -210,7 +204,7 @@ controlStyles:
       - CornerRadius=14
   - target: WindowsInternal.ComposableShell.Experiences.TextInput.Common.InputSwitcher > ContentControl > ContentPresenter > Grid > Grid
     styles:
-      - Background:=Transparent
+      - Background=Transparent
   - target: Taskbar.TaskListButton
     styles:
       - CornerRadius=10
