@@ -194,7 +194,7 @@ controlStyles:
       - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground
     styles:
-      - // Important target for future changes
+      - Margin={{$TrayInFrame?max($DockOffset+$WidgetW-$PillPad,0):-40}},0,{{$TrayInFrame?max(TrayInFrameWidth+$PillGap,0):-40}},0
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement
     styles:
       - RenderTransform:=<TransformGroup><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/></TransformGroup>
@@ -249,7 +249,6 @@ controlStyles:
       - Translation=0,0,56
       - Height={{taskbarDock==`vertical`?skip():TaskHeight2}}
       - CornerRadius={{taskbarDock==`vertical`?skip():(TaskHeight2/4)*2}}
-      - Margin={{$TrayInFrame?max($DockOffset+$WidgetW-$PillPad,0):skip()}},0,{{$TrayInFrame?max(TrayInFrameWidth+$PillGap,0):skip()}},0
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
     styles:
       - Fill:=<WindhawkBlur BlurAmount="3" TintColor="#14090909" TintSaturation="1.2"/>
@@ -257,7 +256,6 @@ controlStyles:
       - RadiusY={{(TaskHeight/4)*2.1}}
       - StrokeThickness=1
       - Canvas.ZIndex=1
-      - Margin={{$TrayInFrame?0:`-40,0,-40,0`}}
       - Stroke:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#69E0E0E0" Offset="0.0" /><GradientStop Color="#70707070" Offset="0.1" /><GradientStop Color="#50505050" Offset="0.25" /><GradientStop Color="#70292929" Offset="0.5" /><GradientStop Color="#50505050" Offset="0.75" /><GradientStop Color="#70707070" Offset="0.9" /><GradientStop Color="#65D0D0D0" Offset="1" /></LinearGradientBrush>
       - // Low blur top layer
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundStroke
@@ -271,7 +269,6 @@ controlStyles:
       - VerticalAlignment=Stretch
       - HorizontalAlignment=Stretch
       - Height=NaN
-      - Margin={{$TrayInFrame?0:`-40,0,-40,0`}}
       - Fill:=Transparent
       - // Control the liquid glass effect in main pill, because it's thick high blur border also sits beneath my low blur top layer, & also sits inside the boundaries of low blur top layer
   - target: StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid
