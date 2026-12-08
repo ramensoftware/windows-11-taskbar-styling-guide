@@ -175,7 +175,9 @@ styleConstants:
   - PillGap=max(46,min(80,TaskHeight*0.725))
   - WidgetW=(WidgetsWidth==``?0:WidgetsWidth)
   - HoverFlyRadius=max(34,min(45,HoverFlyHyt*0.22))
+  - // Builds where the tray is an item of the taskbar frame, with a horizontal taskbar. The frame stays at the taskbar's left edge and the repeater at the frame's top left corner there, since Explorer places the tray, its flyouts and the jump lists as if the repeater started there.
   - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
+  - // Where TrayInFrame is set, the offset that centers the dock's items, which follow the widgets button. The tray moves by it too.
   - DockOffset=max((containerGridWidth-RepeaterWidth+TrayInFrameWidth-(WidgetsWidth==``?0:WidgetsWidth))/2,0)
   - // 1 with Left taskbar alignment, see the Start button width captures below.
   - LeftAligned=(StartWidth==``?0:StartInnerWidth==``?0:StartInnerWidth<=0?0:StartWidth-StartInnerWidth>8)
@@ -217,6 +219,7 @@ controlStyles:
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:`Center`}}
       - MinWidth={{$TrayInFrame?min($DockOffset+RepeaterWidth+$PillPad+$PillGap,containerGridWidth):skip()}}
+      - // Makes room for the dock background and the tray, since the item offsets below aren't part of the repeater's width.
       - MaxWidth={{$TrayInFrame?containerGridWidth:containerGridWidth>0?max(containerGridWidth-2*(trayWidth+50),100):`Infinity`}}
       - Grid.Column=1
       - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
@@ -227,6 +230,7 @@ controlStyles:
       - Margin=0,0,0,6
       - Background:=Transparent
       - HorizontalAlignment={{taskbarDock==`vertical`?skip():$TrayInFrame?`Stretch`:`Center`}}
+      - // Where TrayInFrame is set, spans the frame, which leaves room for the dock background.
       - Width=Auto
       - ActualHeight=>TaskHeight2
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
@@ -237,9 +241,11 @@ controlStyles:
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton
     styles:
       - Margin={{$TrayInFrame?$DockItemOffset:skip()}},0,{{$TrayInFrame?-$DockItemOffset:skip()}},0
+      - // Moves each item by its offset. The negative right margin keeps the item's width, and so the repeater's, independent of the offset.
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement
     styles:
       - Margin={{$TrayInFrame?$DockOffset:skip()}},0,{{$TrayInFrame?-$DockOffset:skip()}},0
+      - // Also replaces the gap Explorer adds before the tray.
       - RenderTransform:=<TransformGroup><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/></TransformGroup>
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
@@ -654,6 +660,7 @@ controlStyles:
     styles:
       - MinWidth=60
       - Margin={{$TrayInFrame?5+$DockItemOffset:5}},0,{{$TrayInFrame?5-$DockItemOffset:5}},0
+      - // Where TrayInFrame is set, also moves the button with the dock's items, see DockItemOffset.
   - target: Grid#IconPanel@CommonStates > Border#BackgroundElement, Taskbar.TaskListLabeledButtonPanel@CommonStates > Border#BackgroundElement
     styles:
       - Background=Transparent
