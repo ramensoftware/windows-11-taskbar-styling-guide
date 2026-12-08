@@ -408,7 +408,7 @@ controlStyles:
     styles:
       - FontSize=14
       - FontWeight=Medium
-  - target: Taskbar.TaskbarFrame#TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton#OverflowButton
+  - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton#OverflowButton
     styles:
       - Background:=Transparent
   - target: Border#OverflowFlyoutBackgroundBorder
