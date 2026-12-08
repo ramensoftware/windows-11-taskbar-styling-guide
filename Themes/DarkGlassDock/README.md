@@ -92,10 +92,11 @@ controlStyles:
       - Margin=0,0,0,0
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:`Center`}}
-      - MinWidth={{$TrayInFrame?$DockOffset+$DockWidth:skip()}}
+      - MinWidth={{$TrayInFrame?containerGridWidth:skip()}}
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
       - Background:={{$TrayInFrame?`Transparent`:`$DockBackground`}}
+      - // Together with the frame's full width, keeps an auto-hidden taskbar shown while the pointer is beside the dock.
       - BorderBrush:={{$TrayInFrame?skip():`$DockBorder`}}
       - BorderThickness={{$TrayInFrame?0:1}}
       - CornerRadius={{$TrayInFrame?0:14}}
@@ -112,7 +113,7 @@ controlStyles:
       - Visibility=Collapsed
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground
     styles:
-      - Margin={{$TrayInFrame?$DockOffset:0}},0,{{$TrayInFrame?max(DockRepeaterWidth-$DockOffset-$DockWidth,0):0}},0
+      - Margin={{$TrayInFrame?$DockOffset:0}},0,{{$TrayInFrame?max(containerGridWidth-$DockOffset-$DockWidth,0):0}},0
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
       - Background:={{$TrayInFrame?`$DockBackground`:skip()}}
