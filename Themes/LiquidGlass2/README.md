@@ -195,9 +195,6 @@ controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground
     styles:
       - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?max($DockOffset+$WidgetW-$PillPad,0):-40}},0,{{$TrayInFrame?max(TrayInFrameWidth+$PillGap,0):-40}},0
-  - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement
-    styles:
-      - RenderTransform:=<TransformGroup><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/></TransformGroup>
   - target: ':root > ScrollViewer > ScrollContentPresenter > Border'
     styles:
       - ActualWidth=>containerGridWidth
@@ -243,6 +240,7 @@ controlStyles:
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement
     styles:
       - Margin={{$TrayInFrame?$DockOffset:skip()}},0,{{$TrayInFrame?-$DockOffset:skip()}},0
+      - RenderTransform:=<TransformGroup><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/></TransformGroup>
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
       - Shadow:=<ThemeShadow />
