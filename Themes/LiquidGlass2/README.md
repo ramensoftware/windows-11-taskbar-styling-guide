@@ -177,6 +177,12 @@ styleConstants:
   - HoverFlyRadius=max(34,min(45,HoverFlyHyt*0.22))
   - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
   - DockOffset=max((containerGridWidth-RepeaterWidth+TrayInFrameWidth-(WidgetsWidth==``?0:WidgetsWidth))/2,0)
+  - // 1 with Left taskbar alignment, see the Start button width captures below.
+  - LeftAligned=(StartWidth==``?0:StartInnerWidth==``?0:StartInnerWidth<=0?0:StartWidth-StartInnerWidth>8)
+  - // Where TrayInFrame is set, how far Start, Task View, the app buttons and the overflow button move. With Left alignment, the widgets button follows them, so they also move past it.
+  - DockItemOffset=($DockOffset+($LeftAligned?$WidgetW:0))
+  - // Where TrayInFrame is set, how far the widgets button moves, which keeps it before the dock with Left alignment too.
+  - WidgetsOffset=(max($DockOffset-$PillPad-$PillGap,0)-($LeftAligned?RepeaterWidth-TrayInFrameWidth-$WidgetW:0))
   - OverflowRows=(OverflowGridHyt==``?1:OverflowRowHyt==``?1:OverflowRowHyt>0?OverflowGridHyt/OverflowRowHyt:1)
   - FlyoutRadius=(FlyoutHyt==``?35:FlyoutHyt>500?max(33,min(36,FlyoutHyt*0.058)):FlyoutHyt>300?max(36,min(39,FlyoutHyt*0.0925)):max(39,min(48,FlyoutHyt*0.31)))
 controlStyles:
@@ -231,7 +237,10 @@ controlStyles:
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
       - MaxWidth={{$TrayInFrame?max(containerGridWidth-2*(trayWidth+$PillPad+$PillGap),100)+TrayInFrameWidth+$WidgetW:skip()}}
       - ActualWidth=>RepeaterWidth
-  - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement
+  - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton
+    styles:
+      - Margin={{$TrayInFrame?$DockItemOffset:skip()}},0,{{$TrayInFrame?-$DockItemOffset:skip()}},0
+  - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement
     styles:
       - Margin={{$TrayInFrame?$DockOffset:skip()}},0,{{$TrayInFrame?-$DockOffset:skip()}},0
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
@@ -305,7 +314,7 @@ controlStyles:
   - target: Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton
     styles:
       - ActualWidth=>WidgetsWidth
-      - Margin={{$TrayInFrame?max($DockOffset-$PillPad-$PillGap,0):0}},0,{{$TrayInFrame?-max($DockOffset-$PillPad-$PillGap,0):0}},0
+      - Margin={{$TrayInFrame?$WidgetsOffset:0}},0,{{$TrayInFrame?-$WidgetsOffset:0}},0
       - Visibility={{clickThroughTaskbar}}
       - RenderTransform:=<TransformGroup><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/></TransformGroup>
   - target: Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel
@@ -649,7 +658,7 @@ controlStyles:
   - target: Taskbar.OverflowToggleButton
     styles:
       - MinWidth=60
-      - Margin={{$TrayInFrame?5+$DockOffset:5}},0,{{$TrayInFrame?5-$DockOffset:5}},0
+      - Margin={{$TrayInFrame?5+$DockItemOffset:5}},0,{{$TrayInFrame?5-$DockItemOffset:5}},0
   - target: Grid#IconPanel@CommonStates > Border#BackgroundElement, Taskbar.TaskListLabeledButtonPanel@CommonStates > Border#BackgroundElement
     styles:
       - Background=Transparent
@@ -851,5 +860,12 @@ controlStyles:
       - Margin=0,2,0,2
       - BorderBrush:=<SolidColorBrush Color="#40BBBBBB"/>
       - BorderThickness=1
+  - target: Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel
+    styles:
+      - Width=>StartWidth
+  - target: Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Grid > Border#BackgroundElement, Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Border#BackgroundElement
+    styles:
+      - ActualWidth=>StartInnerWidth
+      - // Left alignment is detected from the Start button's native padding, which has extra space on the left.
 ```
 </details>
