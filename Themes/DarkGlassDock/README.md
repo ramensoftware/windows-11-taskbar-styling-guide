@@ -91,7 +91,7 @@ controlStyles:
     styles:
       - Margin=0,0,0,0
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
-      - HorizontalAlignment={{$TrayInFrame?`Left`:`Center`}}
+      - HorizontalAlignment={{taskbarDock==`vertical`?skip():$TrayInFrame?`Left`:`Center`}}
       - MinWidth={{$TrayInFrame?containerGridWidth:skip()}}
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
@@ -100,10 +100,10 @@ controlStyles:
       - BorderBrush:={{$TrayInFrame?skip():`$DockBorder`}}
       - BorderThickness={{$TrayInFrame?0:1}}
       - CornerRadius={{$TrayInFrame?0:14}}
-      - Height=48
+      - Height={{taskbarDock==`vertical`?skip():48}}
       - Margin=0,0,0,0
-      - Padding={{$TrayInFrame?0:`6,0,6,0`}}
-      - HorizontalAlignment={{$TrayInFrame?`Stretch`:`Center`}}
+      - Padding={{taskbarDock==`vertical`?skip():$TrayInFrame?0:`6,0,6,0`}}
+      - HorizontalAlignment={{taskbarDock==`vertical`?skip():$TrayInFrame?`Stretch`:`Center`}}
       - Width=Auto
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
     styles:
@@ -120,7 +120,7 @@ controlStyles:
       - BorderBrush:={{$TrayInFrame?`$DockBorder`:skip()}}
       - BorderThickness={{$TrayInFrame?1:skip()}}
       - CornerRadius={{$TrayInFrame?14:skip()}}
-      - Height=48
+      - Height={{taskbarDock==`vertical`?skip():48}}
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
@@ -143,9 +143,9 @@ controlStyles:
       - CornerRadius=14
       - BorderBrush:=$DockBorder
       - BorderThickness=1
-      - Height=48
+      - Height={{taskbarDock==`vertical`?skip():48}}
       - Margin=0,0,0,0
-      - Padding=8,0,-2,0
+      - Padding={{taskbarDock==`vertical`?skip():`8,0,-2,0`}}
   - target: Border#OverflowFlyoutBackgroundBorder
     styles:
       - Background:=$DockBackground
