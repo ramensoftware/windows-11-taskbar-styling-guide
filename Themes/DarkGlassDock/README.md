@@ -47,7 +47,7 @@ To apply the customizations below, set the corresponding style constants in the 
 * **Flush Screen-Corner "Show Desktop" Button:** If you want the Show Desktop button flush against the absolute bottom-right pixel with zero right rounding, update `StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid` to:
   * `CornerRadius=14,0,0,14`
   * `BorderThickness=1,1,0,1`
-  * `Padding=8,0,0,0`
+  * `Padding=8,-1,0,-1`
 
 ## Theme selection
 
