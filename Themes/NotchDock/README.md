@@ -72,9 +72,10 @@ styleConstants:
   - DockInset=(dockH*2.1875)
   - AppSpan=max(RepeaterSpan-EmbeddedWidth-$NativeTraySpacing,0)
   - DockSpan=($AppSpan+2*$DockInset)
-  - DockLeft=max(min((IslandSpan-$DockSpan)/2,IslandSpan-$TrayGap-EmbeddedWidth-$DockSpan-$MinimumNotchGap),0)
-  - ItemShift=($DockLeft+$DockInset)
-  - TrayShift=(IslandSpan-RepeaterSpan+$NativeTraySpacing-$TrayGap-$ItemShift)
+  - // TrayGap is used in styles only. A constant that refers to it keeps the theme's value when TrayGap is set in the mod settings.
+  - DockCenter=((IslandSpan-$DockSpan)/2)
+  - DockRoom=(IslandSpan-EmbeddedWidth-$DockSpan-$MinimumNotchGap)
+  - TrayRoom=(IslandSpan-RepeaterSpan+$NativeTraySpacing-$DockInset)
 controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid@DockingStates
     styles:
@@ -97,7 +98,7 @@ controlStyles:
       - Grid.Column={{taskbarDock==`vertical`?skip():$NestedTray?skip():0}}
       - Grid.ColumnSpan={{taskbarDock==`vertical`?skip():$NestedTray?skip():2}}
       - HorizontalAlignment={{taskbarDock==`vertical`?skip():$NestedTray?`Left`:`Center`}}
-      - MinWidth={{$NestedTray?$DockLeft+$DockSpan:skip()}}
+      - MinWidth={{$NestedTray?max(min($DockCenter,$DockRoom-$TrayGap),0)+$DockSpan:skip()}}
       - RequestedTheme={{taskbarDock==`vertical`?skip():`Dark`}}
       - // The notches are black in light mode too, so their icons and text use the dark theme colors.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
@@ -108,7 +109,7 @@ controlStyles:
       - MaxWidth={{$NestedTray?max(EmbeddedWidth+$NativeTraySpacing,IslandSpan-2*$DockInset-$TrayGap-$MinimumNotchGap):skip()}}
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement
     styles:
-      - Margin={{$NestedTray?$ItemShift:skip()}},0,{{-$ItemShift}},0
+      - Margin={{$NestedTray?max(min($DockCenter,$DockRoom-$TrayGap),0)+$DockInset:skip()}},0,{{-max(min($DockCenter,$DockRoom-$TrayGap),0)-$DockInset}},0
   - target: Taskbar.TaskbarFrame > * > Taskbar.TaskbarExtensionElement > ContentPresenter > SystemTray.SystemTrayFrame
     styles:
       - ActualWidth=>EmbeddedWidth
@@ -118,7 +119,7 @@ controlStyles:
       - Width={{taskbarDock==`vertical`?skip():$NestedTray?skip():`Auto`}}
       - HorizontalAlignment={{taskbarDock==`vertical`?skip():$NestedTray?skip():`Right`}}
       - RequestedTheme={{taskbarDock==`vertical`?skip():`Dark`}}
-      - Margin={{taskbarDock==`vertical`?skip():$NestedTray?$TrayShift:0}},$Headroom,{{$NestedTray?$NativeTraySpacing-$TrayShift:$TrayGap}},0
+      - Margin={{taskbarDock==`vertical`?skip():$NestedTray?$TrayRoom-$TrayGap-max(min($DockCenter,$DockRoom-$TrayGap),0):0}},$Headroom,{{$NestedTray?$NativeTraySpacing-$TrayRoom+$TrayGap+max(min($DockCenter,$DockRoom-$TrayGap),0):$TrayGap}},0
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
       - Padding={{taskbarDock==`vertical`?skip():$NestedTray?0:$DockInset}},$Headroom,{{$NestedTray?0:$DockInset}},0
@@ -128,7 +129,7 @@ controlStyles:
       - BorderThickness=0
       - HorizontalAlignment={{$NestedTray?`Left`:skip()}}
       - Width={{$NestedTray?max($DockSpan-5*dockH,0):skip()}}
-      - Margin={{taskbarDock==`vertical`?skip():$NestedTray?$DockLeft+2.5*dockH:dockH*0.3125}},0,{{$NestedTray?0:dockH*0.3125}},0
+      - Margin={{taskbarDock==`vertical`?skip():$NestedTray?max(min($DockCenter,$DockRoom-$TrayGap),0)+2.5*dockH:dockH*0.3125}},0,{{$NestedTray?0:dockH*0.3125}},0
       - Background={{taskbarDock==`vertical`?skip():`$DockFill`}}
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
     styles:
