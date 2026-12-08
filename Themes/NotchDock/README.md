@@ -1,8 +1,8 @@
-# NotchDock
+# NotchDock theme for Windows 11 Taskbar Styler
 
 **Author**: [frozt](https://github.com/frozt-src)
 
-![NotchDock](screenshot.png)
+![Screenshot](screenshot.png)
 
 A black, Apple-style notch for the Windows 11 taskbar. The app icons sit in a centred notch whose
 ends run down to the screen edge in a smooth S-curve, and the clock and system icons get a matching
@@ -29,9 +29,9 @@ magnification on hover.
 - The notch colour is set by the `DockFill` constant, but the notch's curved ends are images drawn
   in black, so changing the colour needs matching images.
 
-## Customizing
+## Customization
 
-Set these under **Style constants** in the mod's settings, keeping the theme selected:
+To apply the customizations below, set the corresponding style constants in the mod settings under "Style constants".
 
 - `AttentionPlate=Transparent` (default) hides Windows' red plate on an app that wants attention;
   the orange dot still shows it. To bring the plate back, set a colour as `#AARRGGBB`, for example
@@ -40,13 +40,23 @@ Set these under **Style constants** in the mod's settings, keeping the theme sel
 
 ## Theme selection
 
-Select **NotchDock** in the mod's theme list once it is available there; until then, install it
-manually as shown below.
+The theme is integrated into the mod and can be selected directly from the mod's
+settings:
+
+* Open the Windows 11 Taskbar Styler mod in Windhawk.
+* Go to the "Settings" tab.
+* Select the theme and save the settings.
 
 ## Manual installation
 
+The theme styles can also be imported manually. To do that, follow these steps:
+
+* Open the Windows 11 Taskbar Styler mod in Windhawk.
+* Go to the "Settings" tab and select "Textual mode".
+* Copy the content below to the text box and click "Save settings".
+
 <details>
-<summary>Theme YAML (paste into Windows 11 Taskbar Styler > Settings > Textual mode)</summary>
+<summary>Content to import (click to expand)</summary>
 
 ```yaml
 styleConstants:
@@ -231,5 +241,4 @@ controlStyles:
       - BorderThickness=0
       - BorderBrush=Transparent
 ```
-
 </details>
