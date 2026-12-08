@@ -88,7 +88,6 @@ styleConstants:
   - DockWidth=min(max($DockNaturalWidth,$MinDockWidth),DockContainerWidth-2*$DockEdgeGap)
   - DockSideMargin=max((DockContainerWidth-$DockWidth)/2,$DockEdgeGap)
   - MainIconBalance=($ClockOnlyDock?0:($DockMiddleGap-$DockLeftPad+max($DockWidth-$DockNaturalWidth,0)+9.5)/2)
-  - TrayExtraShift=($DockMiddleGap+max($DockWidth-$DockNaturalWidth,0)-$MainIconBalance)
   - DockRepeaterMaxWidth=(DockContainerWidth==``?skip():max(DockContainerWidth-2*$DockEdgeGap-$DockLeftPad-$DockMiddleGap-$DockRightPad,200))
   - IconsShift=($DockSideMargin+$DockLeftPad+$MainIconBalance)
 controlStyles:
@@ -486,7 +485,7 @@ controlStyles:
       - Margin=0,$DockTopGap,0,$DockBottomGap
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
-      - Margin={{$TrayInFrame?$DockReady?$DockSideMargin:skip():skip()}},0,{{$TrayInFrame?$DockReady?$DockSideMargin:skip():skip()}},0
+      - Margin={{$TrayInFrame?$DockReady?max((DockContainerWidth-max($DockNaturalWidth,($ClockOnlyDock?0:$MinDockWidth)))/2,$DockEdgeGap):skip():skip()}},0,{{$TrayInFrame?$DockReady?max((DockContainerWidth-max($DockNaturalWidth,($ClockOnlyDock?0:$MinDockWidth)))/2,$DockEdgeGap):skip():skip()}},0
       - Background:=$lumiBackground
       - BorderThickness=$bt
       - BorderBrush:=$lumiDockBorder
@@ -525,7 +524,7 @@ controlStyles:
   - target: Taskbar.TaskbarExtensionElement > ContentPresenter > SystemTray.SystemTrayFrame
     styles:
       - ActualWidth=>TrayInFrameWidth
-      - Margin={{$TrayInFrame?$DockReady?$TrayExtraShift:skip():skip()}},{{$TrayInFrame?$DockTopGap:0}},{{$TrayInFrame?$DockReady?-($TrayExtraShift):skip():skip()}},{{$TrayInFrame?$DockBottomGap:0}}
+      - Margin={{$TrayInFrame?$DockReady?($ClockOnlyDock?$DockMiddleGap:($DockMiddleGap+$DockLeftPad+max(min($MinDockWidth,DockContainerWidth-2*$DockEdgeGap)-$DockNaturalWidth,0)-9.5)/2):skip():skip()}},{{$TrayInFrame?$DockTopGap:0}},{{$TrayInFrame?$DockReady?-($ClockOnlyDock?$DockMiddleGap:($DockMiddleGap+$DockLeftPad+max(min($MinDockWidth,DockContainerWidth-2*$DockEdgeGap)-$DockNaturalWidth,0)-9.5)/2):skip():skip()}},{{$TrayInFrame?$DockBottomGap:0}}
       - Transitions:=<TransitionCollection />
   - target: Grid#HoverFlyoutGrid
     styles:
