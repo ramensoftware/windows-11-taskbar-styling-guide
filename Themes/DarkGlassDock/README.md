@@ -75,7 +75,8 @@ styleConstants:
   - DockBorder=<LinearGradientBrush EndPoint="1.04,1.11" StartPoint="-0.02,-0.12"><GradientStop Color="#45878787" Offset="0.13"/><GradientStop Color="#251C1C1C" Offset="0.3"/><GradientStop Color="#2D1C1C1C" Offset="0.67"/><GradientStop Color="#45878787" Offset="0.9"/></LinearGradientBrush>
   - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
   - DockWidth=(DockRepeaterWidth-TrayInFrameWidth+16)
-  - DockOffset=max((containerGridWidth-$DockWidth)/2,0)
+  - // The dock is centered on the screen, and moves left where it would reach the tray.
+  - DockOffset=max(min((containerGridWidth-$DockWidth)/2,containerGridWidth-TrayInFrameWidth-$DockWidth-8),0)
 controlStyles:
   - target: ':root > ScrollViewer > ScrollContentPresenter > Border'
     styles:
@@ -122,7 +123,8 @@ controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
-      - MaxWidth={{$TrayInFrame?containerGridWidth-16:skip()}}
+      - MaxWidth={{$TrayInFrame?containerGridWidth-24:skip()}}
+      - // Leaves 8 px between the widest dock and the tray. Buttons that don't fit go to the overflow flyout.
       - ActualWidth=>DockRepeaterWidth
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.SearchBoxButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > SearchUx.SearchUI.SearchButtonControl, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.AugmentedEntryPointButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
     styles:
