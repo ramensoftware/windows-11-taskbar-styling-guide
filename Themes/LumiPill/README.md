@@ -482,17 +482,16 @@ controlStyles:
       - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?0:`$DockMargin,0,$DockMargin,0`}}
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
-      - Margin=0,$DockTopGap,0,$DockBottomGap
+      - Margin=0,{{$TrayInFrame?0:$DockTopGap}},0,{{$TrayInFrame?0:$DockBottomGap}}
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
-      - Margin={{$TrayInFrame?$DockReady?max((DockContainerWidth-max($DockNaturalWidth,($ClockOnlyDock?0:$MinDockWidth)))/2,$DockEdgeGap):skip():skip()}},0,{{$TrayInFrame?$DockReady?max((DockContainerWidth-max($DockNaturalWidth,($ClockOnlyDock?0:$MinDockWidth)))/2,$DockEdgeGap):skip():skip()}},0
+      - Margin={{$TrayInFrame?$DockReady?max((DockContainerWidth-max($DockNaturalWidth,($ClockOnlyDock?0:$MinDockWidth)))/2,$DockEdgeGap):0:skip()}},$DockTopGap,{{$TrayInFrame?$DockReady?max((DockContainerWidth-max($DockNaturalWidth,($ClockOnlyDock?0:$MinDockWidth)))/2,$DockEdgeGap):0:skip()}},$DockBottomGap
       - Background:=$lumiBackground
       - BorderThickness=$bt
       - BorderBrush:=$lumiDockBorder
       - CornerRadius=$mcr
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
-      - Margin={{$TrayInFrame?0:skip()}},{{-($DockTopGap)}},0,{{-($DockBottomGap)}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
       - MaxWidth={{$TrayInFrame?$DockRepeaterMaxWidth:skip()}}
       - ActualWidth=>DockRepeaterWidth
