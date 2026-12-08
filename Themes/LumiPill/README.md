@@ -11,7 +11,7 @@ pills on secondary monitors, and Windows 11 26H2 Search button alignment.
 [Luminosity](https://github.com/ramensoftware/windows-11-taskbar-styling-guide/tree/main/Themes/Luminosity)
 by [mendes.image](https://github.com/mendesimage).
 
-![LumiPill taskbar](screenshot.png)
+![Screenshot](screenshot.png)
 
 ## Notes
 
@@ -27,17 +27,17 @@ by [mendes.image](https://github.com/mendesimage).
   Animation** and **Taskbar height and icon size** (`TaskbarHeight: 78`), set
   `DockHeight=78` and `DockTopGap=25` under **Style constants** to give magnified
   icons transparent headroom above the pill.
-* Companion theme: designed to match **LumiPill** for Windows 11 Start Menu Styler.
+* Companion theme: designed to match the
+  [LumiPill theme for Windows 11 Start Menu Styler](https://github.com/ramensoftware/windows-11-start-menu-styling-guide/blob/main/Themes/LumiPill/README.md).
 
 ## Theme selection
 
-The theme is integrated into the mod and can be selected directly from the
-mod's settings:
+The theme is integrated into the mod and can be selected directly from the mod's
+settings:
 
 * Open the Windows 11 Taskbar Styler mod in Windhawk.
 * Go to the "Settings" tab.
-* Select **LumiPill** as the theme, enable **Click-through taskbar**, and save
-  the settings.
+* Select the theme and save the settings.
 
 ## Manual installation
 
@@ -45,8 +45,7 @@ The theme styles can also be imported manually. To do that, follow these steps:
 
 * Open the Windows 11 Taskbar Styler mod in Windhawk.
 * Go to the "Settings" tab and select "Textual mode".
-* Copy the content below to the text box, enable **Click-through taskbar**, and
-  click "Save settings".
+* Copy the content below to the text box and click "Save settings".
 
 <details>
 <summary>Content to import (click to expand)</summary>
