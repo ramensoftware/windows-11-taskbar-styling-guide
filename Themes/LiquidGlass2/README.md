@@ -724,7 +724,7 @@ controlStyles:
       - RenderTransform:=<ScaleTransform ScaleX="1.05" ScaleY="1.05" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.15" ScaleY="1.15" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.9" ScaleY="0.9" />
-  - target: SystemTray.ChevronIconView > Grid#ContainerGrid@CommonStates
+  - target: SystemTray.ChevronIconView > Grid#ContainerGrid@
     styles:
       - RenderTransformOrigin=0.5,0.5
       - RenderTransform:=<ScaleTransform ScaleX="1.27" ScaleY="1.27" />
