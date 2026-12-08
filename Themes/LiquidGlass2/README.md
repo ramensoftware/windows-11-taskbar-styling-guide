@@ -213,7 +213,7 @@ controlStyles:
     styles:
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:`Center`}}
-      - MinWidth={{$TrayInFrame?min($DockOffset+RepeaterWidth+$PillPad+$PillGap,containerGridWidth):100}}
+      - MinWidth={{$TrayInFrame?min($DockOffset+RepeaterWidth+$PillPad+$PillGap,containerGridWidth):skip()}}
       - MaxWidth={{$TrayInFrame?containerGridWidth:containerGridWidth>0?max(containerGridWidth-2*(trayWidth+50),100):`Infinity`}}
       - Grid.Column=1
       - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
