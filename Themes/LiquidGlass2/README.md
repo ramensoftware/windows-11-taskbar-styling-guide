@@ -281,7 +281,7 @@ controlStyles:
       - CornerRadius={{(TaskHeight/4)*1.78}}
       - BorderThickness=1.2,1,1.2,1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50404040" Offset="0.1" /><GradientStop Color="#60404040" Offset="0.25" /><GradientStop Color="#70202020" Offset="0.5" /><GradientStop Color="#90404040" Offset="0.75" /><GradientStop Color="#90404040" Offset="0.9" /><GradientStop Color="#70D3D3D3" Offset="1" /></LinearGradientBrush>
-      - Padding=11,0,10,0
+      - Padding={{taskbarDock==`vertical`?skip():`11,0,10,0`}}
       - Margin=0,1,0,-2.1
       - VerticalAlignment=Center
       - Height={{taskbarDock==`vertical`?skip():TaskHeight2-3}}
