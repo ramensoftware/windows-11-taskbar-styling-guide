@@ -194,7 +194,7 @@ controlStyles:
       - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground
     styles:
-      - Margin={{$TrayInFrame?max($DockOffset+$WidgetW-$PillPad,0):-40}},0,{{$TrayInFrame?max(TrayInFrameWidth+$PillGap,0):-40}},0
+      - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?max($DockOffset+$WidgetW-$PillPad,0):-40}},0,{{$TrayInFrame?max(TrayInFrameWidth+$PillGap,0):-40}},0
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement
     styles:
       - RenderTransform:=<TransformGroup><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/></TransformGroup>
@@ -226,10 +226,10 @@ controlStyles:
       - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
-      - Padding={{$TrayInFrame?0:`41,0,41,0`}}
+      - Padding={{taskbarDock==`vertical`?skip():$TrayInFrame?0:`41,0,41,0`}}
       - Margin=0,0,0,6
       - Background:=Transparent
-      - HorizontalAlignment={{$TrayInFrame?`Stretch`:`Center`}}
+      - HorizontalAlignment={{taskbarDock==`vertical`?skip():$TrayInFrame?`Stretch`:`Center`}}
       - Width=Auto
       - ActualHeight=>TaskHeight2
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
@@ -285,7 +285,7 @@ controlStyles:
   - target: SystemTray.SystemTrayFrame
     styles:
       - HorizontalAlignment=Left
-      - Margin={{$TrayInFrame?0:50}},0,0,-3
+      - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?0:50}},0,0,-3
       - Grid.Column=2
   - target: Taskbar.TaskbarExtensionElement > ContentPresenter
     styles:
@@ -318,9 +318,9 @@ controlStyles:
     styles:
       - Shadow:=<ThemeShadow />
       - Translation=0,0,56
-      - Margin={{$TrayInFrame?0:`-400,0,0,0`}}
+      - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?0:`-400,0,0,0`}}
       - Height={{taskbarDock==`vertical`?skip():TaskHeight2}}
-      - MinWidth=80
+      - MinWidth={{taskbarDock==`vertical`?skip():80}}
       - MaxWidth=200
       - Width=Auto
       - Padding=0
