@@ -93,6 +93,8 @@ controlStyles:
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - HorizontalAlignment={{taskbarDock==`vertical`?skip():$TrayInFrame?`Left`:`Center`}}
       - MinWidth={{$TrayInFrame?containerGridWidth:skip()}}
+      - RequestedTheme=Dark
+      - // The glass is dark in light mode too, so its icons and text use the dark theme colors.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
       - Background:={{$TrayInFrame?`Transparent`:`$DockBackground`}}
@@ -137,6 +139,7 @@ controlStyles:
   - target: SystemTray.SystemTrayFrame
     styles:
       - Background=Transparent
+      - RequestedTheme=Dark
   - target: StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid
     styles:
       - Background:=$DockBackground
@@ -161,6 +164,7 @@ controlStyles:
       - Margin=2,4,2,4
   - target: Windows.UI.Xaml.Controls.Grid#ConfirmatorMainGrid
     styles:
+      - RequestedTheme=Dark
       - Background:=$DockBackground
       - BorderBrush:=$DockBorder
       - BorderThickness=1
@@ -179,6 +183,9 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.TextBlock#volumeLevelText
     styles:
       - Foreground=White
+  - target: Grid#HoverFlyoutGrid
+    styles:
+      - RequestedTheme=Dark
   - target: Border#HoverFlyoutBackground
     styles:
       - Background:=$DockBackground
@@ -196,6 +203,7 @@ controlStyles:
       - Fill:=Transparent
   - target: WindowsInternal.ComposableShell.Experiences.TextInput.Common.InputSwitcher > ContentControl > ContentPresenter > Grid
     styles:
+      - RequestedTheme=Dark
       - Background:=$DockBackground
       - BorderBrush:=$DockBorder
       - BorderThickness=1
