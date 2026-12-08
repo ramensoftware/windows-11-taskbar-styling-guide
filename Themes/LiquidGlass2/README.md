@@ -646,14 +646,6 @@ controlStyles:
     styles:
       - Margin=0,0,0,2.5
       - Width=60
-  - target: WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopElementThemed Windows.UI.Xaml.Controls.Button
-    styles:
-      - CornerRadius=14
-      - Margin=0,4,4,0
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#2D101010"/>
-      - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#60404040" Offset="0.15" /><GradientStop Color="#55404040" Offset="0.28" /><GradientStop Color="#65252525" Offset="0.5" /><GradientStop Color="#55404040" Offset="0.72" /><GradientStop Color="#60404040" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
-      - // Close button inside each Virtual Desktop card
   - target: Taskbar.OverflowToggleButton
     styles:
       - MinWidth=60
@@ -812,9 +804,6 @@ controlStyles:
       - BorderThickness=1
       - BorderBrush:=<SolidColorBrush Color="#50FFFFFF"/>
       - CornerRadius=12
-  - target: SnapLayout.SnapLayoutControl#SuggestionSnapLayout Windows.UI.Xaml.Controls.Border#LayoutBorder
-    styles:
-      - Background:=Transparent
   - target: Windows.UI.Xaml.Controls.Grid#LayoutGrid > Windows.UI.Xaml.Controls.Button
     styles:
       - BorderBrush:=<SolidColorBrush Color="#70BBBBBB"/>
