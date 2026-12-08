@@ -480,7 +480,7 @@ controlStyles:
     styles:
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - HorizontalAlignment=Stretch
-      - Margin={{$TrayInFrame?0:`$DockMargin,0,$DockMargin,0`}}
+      - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?0:`$DockMargin,0,$DockMargin,0`}}
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
       - Margin=0,$DockTopGap,0,$DockBottomGap
@@ -521,7 +521,7 @@ controlStyles:
       - ActualWidth=>LumiStartInnerWidth
   - target: SystemTray.SystemTrayFrame
     styles:
-      - Margin=0,$DockTopGap,$DockMargin,$DockBottomGap
+      - Margin={{taskbarDock==`vertical`?skip():`0,$DockTopGap,$DockMargin,$DockBottomGap`}}
   - target: Taskbar.TaskbarExtensionElement > ContentPresenter > SystemTray.SystemTrayFrame
     styles:
       - ActualWidth=>TrayInFrameWidth
