@@ -136,8 +136,8 @@ controlStyles:
       - BorderThickness=1
       - CornerRadius=18
       - BackgroundSizing=InnerBorderEdge
-      - 'Margin=0,2,8,4'
-      - 'Padding=6,0,4,0'
+      - 'Margin={{taskbarDock==`vertical`?`2,4,2,4`:`0,2,8,4`}}'
+      - 'Padding={{taskbarDock==`vertical`?0:`6,0,4,0`}}'
   - target: SystemTray.ChevronIconView
     styles:
       - Padding=0
