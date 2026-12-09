@@ -37,7 +37,7 @@ The theme styles can also be imported manually. To do that, follow these steps:
 styleConstants:
   - DockTopGap=2
   - DockBottomGap=4
-  - 'LGMain=<WindhawkBlur BlurAmount="22" TintColor="#200B0C10" TintSaturation="1.60" TintLuminosityOpacity="0.30"/>'
+  - 'LGMain=<WindhawkBlur BlurAmount="22" TintColor="#800B0C10" TintSaturation="1.60" TintLuminosityOpacity="0.65" FallbackColor="#FF0D0E12"/>'
   - 'LGRim=<LinearGradientBrush Opacity="0.52" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#FFFFFFFF" Offset="0.0"/><GradientStop Color="{ThemeResource SystemAccentColor}" Offset="0.22"/><GradientStop Color="#22FFFFFF" Offset="0.52"/><GradientStop Color="#1C0A0B0E" Offset="0.78"/><GradientStop Color="{ThemeResource SystemAccentColorLight1}" Offset="1.0"/></LinearGradientBrush>'
   - 'LGRimSoft=<LinearGradientBrush Opacity="0.38" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#FFFFFFFF" Offset="0.0"/><GradientStop Color="{ThemeResource SystemAccentColor}" Offset="0.34"/><GradientStop Color="#200A0B0E" Offset="0.70"/><GradientStop Color="{ThemeResource SystemAccentColorLight1}" Offset="1.0"/></LinearGradientBrush>'
   - 'LGHover=<SolidColorBrush Color="#24FFFFFF"/>'
