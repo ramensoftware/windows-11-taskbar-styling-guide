@@ -253,6 +253,7 @@ Taskbar Styler mod. The following themes are available:
 | [NotchDock](Themes/NotchDock/README.md) | [![NotchDock](Themes/NotchDock/screenshot.png)](Themes/NotchDock/screenshot.png)
 | [LumiPill](Themes/LumiPill/README.md) | [![LumiPill](Themes/LumiPill/screenshot.png)](Themes/LumiPill/screenshot.png)
 | [DarkGlassDock](Themes/DarkGlassDock/README.md) | [![DarkGlassDock](Themes/DarkGlassDock/screenshot.png)](Themes/DarkGlassDock/screenshot.png)
+| [LiquidMinimal](Themes/LiquidMinimal/README.md) | [![LiquidMinimal](Themes/LiquidMinimal/screenshot.png)](Themes/LiquidMinimal/screenshot.png)
 
 ### Customizing a theme
 

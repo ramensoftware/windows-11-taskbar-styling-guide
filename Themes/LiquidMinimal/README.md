@@ -4,7 +4,7 @@ A floating obsidian liquid-glass dock theme that dynamically adapts to your Wind
 
 **Author**: [nyaa666](https://github.com/nyaa666)
 
-![LiquidMinimal preview](preview.png)
+![LiquidMinimal preview](screenshot.png)
 
 ![LiquidMinimal Suite Showcase](showcase.png)
 
@@ -13,13 +13,22 @@ A floating obsidian liquid-glass dock theme that dynamically adapts to your Wind
 > - Accent highlights, glass rim reflections, active window contours, and the running indicator pill automatically adapt to your Windows accent color (**Settings -> Personalization -> Colors**).
 > - Tested on Windows 11 24H2 / 25H2 (including Build 26300 TrayInFrame taskbar layout).
 
+## Theme selection
+
+The theme is integrated into the mod and can be selected directly from the mod's
+settings:
+
+* Open the Windows 11 Taskbar Styler mod in Windhawk.
+* Go to the "Settings" tab.
+* Select the theme and save the settings.
+
 ## Manual installation
 
-To import the theme manually, follow these steps:
+The theme styles can also be imported manually. To do that, follow these steps:
 
-* Open the **Windows 11 Taskbar Styler** mod in Windhawk.
-* Go to the **Settings** tab and select **Textual mode**.
-* Copy the content below into the text box and click **Save settings**.
+* Open the Windows 11 Taskbar Styler mod in Windhawk.
+* Go to the "Settings" tab and select "Textual mode".
+* Copy the content below to the text box and click "Save settings".
 
 <details>
 <summary>Content to import (click to expand)</summary>
