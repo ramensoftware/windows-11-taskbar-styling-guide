@@ -87,7 +87,7 @@ styleConstants:
   - DockWidth=min(max($DockNaturalWidth,$MinDockWidth),DockContainerWidth-2*$DockEdgeGap)
   - DockSideMargin=max((DockContainerWidth-$DockWidth)/2,$DockEdgeGap)
   - MainIconBalance=($ClockOnlyDock?0:($DockMiddleGap-$DockLeftPad+max($DockWidth-$DockNaturalWidth,0)+9.5)/2)
-  - DockRepeaterMaxWidth=(DockContainerWidth==``?skip():max(DockContainerWidth-2*$DockEdgeGap-$DockLeftPad-$DockMiddleGap-$DockRightPad,200))
+  - DockRepeaterMaxWidth=(DockContainerWidth==``?skip():DockContainerWidth>0?max(DockContainerWidth-2*$DockEdgeGap-$DockLeftPad-$DockMiddleGap-$DockRightPad,200):skip())
   - IconsShift=($DockSideMargin+$DockLeftPad+$MainIconBalance)
 controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
