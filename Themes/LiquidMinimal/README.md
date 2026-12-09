@@ -63,7 +63,8 @@ controlStyles:
       - 'Width={{taskbarDock==`vertical`?skip():`Auto`}}'
       - 'HorizontalAlignment={{taskbarDock==`vertical`?skip():$TrayInFrame?`Left`:DockNativeAlignment==`Left`?`Left`:`Center`}}'
       - 'Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?0:DockNativeAlignment==`Left`?0:250}},0,{{$TrayInFrame?0:250}},0'
-      - 'MinWidth={{$TrayInFrame?(DockNativeAlignment==`Left`?0:$DockOffset+DockRepeaterWidth-TrayInFrameWidth+6):skip()}}'
+      - 'MinWidth={{$TrayInFrame?DockContainerWidth:skip()}}'
+      - // Spans the taskbar, so that an auto-hidden taskbar comes back wherever the pointer reaches the screen edge.
       - 'ActualWidth=>DockFrameWidth'
       - 'Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>'
       - RequestedTheme=Dark
@@ -74,7 +75,7 @@ controlStyles:
   - target: 'Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton'
     styles:
       - 'Margin={{DockNativeAlignment==`Left`?-DockWidgetsWidth:$TrayInFrame?6+$DockOffset:skip()}},{{$TrayInFrame?$DockTopGap:0}},{{DockNativeAlignment==`Left`?0:$TrayInFrame?-(6+$DockOffset):skip()}},{{$TrayInFrame?$DockBottomGap:0}}'
-      - 'RenderTransform:=<TranslateTransform X="{{DockNativeAlignment==`Left`?DockContainerWidth-DockFrameWidth:skip()}}" />'
+      - 'RenderTransform:=<TranslateTransform X="{{DockNativeAlignment==`Left`?DockContainerWidth-($TrayInFrame?DockRepeaterWidth:DockFrameWidth):skip()}}" />'
   - target: 'Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel'
     styles:
       - 'ActualWidth=>DockWidgetsWidth'
@@ -114,7 +115,7 @@ controlStyles:
       - BorderThickness=1
       - CornerRadius=18
       - BackgroundSizing=InnerBorderEdge
-      - 'Margin={{$TrayInFrame?$DockOffset:-6}},{{$TrayInFrame?$DockTopGap:0}},{{$TrayInFrame?max(TrayInFrameWidth-6-$DockOffset,0):-6}},{{$TrayInFrame?$DockBottomGap:0}}'
+      - 'Margin={{$TrayInFrame?$DockOffset:-6}},{{$TrayInFrame?$DockTopGap:0}},{{$TrayInFrame?max(DockContainerWidth-$DockOffset-DockRepeaterWidth+TrayInFrameWidth-6,0):-6}},{{$TrayInFrame?$DockBottomGap:0}}'
   - target: 'Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill'
     styles:
       - Visibility=Collapsed
