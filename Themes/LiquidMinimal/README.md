@@ -66,6 +66,8 @@ controlStyles:
       - 'MinWidth={{$TrayInFrame?(DockNativeAlignment==`Left`?0:$DockOffset+DockRepeaterWidth-TrayInFrameWidth+6):skip()}}'
       - 'ActualWidth=>DockFrameWidth'
       - 'Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>'
+      - RequestedTheme=Dark
+      - // The glass is dark in light mode too, so the taskbar, the tray and the tray overflow use the dark theme colors.
   - target: ':root > ScrollViewer > ScrollContentPresenter > Border'
     styles:
       - 'ActualWidth=>DockContainerWidth'
@@ -128,6 +130,7 @@ controlStyles:
       - 'Margin={{$TrayInFrame?6+$DockOffset:skip()}},0,{{$TrayInFrame?-(6+$DockOffset):skip()}},0'
   - target: 'StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid'
     styles:
+      - RequestedTheme=Dark
       - 'Background:=$LGMain'
       - 'BorderBrush:=$LGRim'
       - BorderThickness=1
@@ -144,6 +147,9 @@ controlStyles:
   - target: SystemTray.OmniButton
     styles:
       - Padding=0
+  - target: 'SystemTray.NotificationAreaOverflow > Grid#OverflowRootGrid'
+    styles:
+      - RequestedTheme=Dark
   - target: 'Border#OverflowFlyoutBackgroundBorder'
     styles:
       - 'Background:=$LGMain'
