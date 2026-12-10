@@ -178,10 +178,8 @@ styleConstants:
   - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
   - DockOffset=max((containerGridWidth-RepeaterWidth+TrayInFrameWidth-(WidgetsWidth==``?0:WidgetsWidth))/2,0)
   - OverflowRows=(OverflowGridHyt==``?1:OverflowRowHyt==``?1:OverflowRowHyt>0?OverflowGridHyt/OverflowRowHyt:1)
+  - FlyoutRadius=(FlyoutHyt==``?35:FlyoutHyt>500?max(33,min(36,FlyoutHyt*0.058)):FlyoutHyt>300?max(36,min(39,FlyoutHyt*0.0925)):max(39,min(48,FlyoutHyt*0.31)))
 controlStyles:
-  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid > ScrollContentPresenter > ItemsPresenter > StackPanel
-    styles:
-      - ChildrenTransitions:=<TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="False" FromHorizontalOffset="-40" FromVerticalOffset="0" /></TransitionCollection>
   - target: Grid#LayoutRoot
     styles:
       - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
@@ -191,10 +189,6 @@ controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground
     styles:
       - // Important target for future changes
-  - target: Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel
-    styles:
-      - Shadow:=<ThemeShadow />
-      - Translation=0,0,56
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement
     styles:
       - RenderTransform:=<TransformGroup><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/></TransformGroup>
@@ -274,9 +268,9 @@ controlStyles:
       - Background:=<WindhawkBlur BlurAmount="5" TintColor="#39101010" TintSaturation="1.5"/>
       - CornerRadius={{(TaskHeight/4)*1.78}}
       - BorderThickness=1.2,1,1.2,1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50404040" Offset="0.1" /><GradientStop Color="#60404040" Offset="0.25" /><GradientStop Color="#70202020" Offset="0.5" /><GradientStop Color="#90404040" Offset="0.75" /><GradientStop Color="#90404040" Offset="0.9" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50404040" Offset="0.1" /><GradientStop Color="#60404040" Offset="0.25" /><GradientStop Color="#70202020" Offset="0.5" /><GradientStop Color="#90404040" Offset="0.75" /><GradientStop Color="#90404040" Offset="0.9" /><GradientStop Color="#70D3D3D3" Offset="1" /></LinearGradientBrush>
       - Padding=11,0,10,0
-      - Margin=0,1,0,-3
+      - Margin=0,1,0,-2.1
       - VerticalAlignment=Center
       - Height={{TaskHeight2 - 3}}
       - ActualWidth=>trayWidth
@@ -290,7 +284,7 @@ controlStyles:
       - Shadow:=<ThemeShadow />
       - Translation=0,0,56
       - CornerRadius={{(TaskHeight/4)*1.78}}
-      - Height={{TaskHeight2 - 3}}
+      - Height={{TaskHeight2 - 2.5}}
       - VerticalAlignment=Center
       - Background=Transparent
       - Margin={{$TrayInFrame?($PillPad+$PillGap):50}},0,{{$TrayInFrame?-($PillPad+$PillGap):0}},{{$TrayInFrame?-3:0}}
@@ -314,6 +308,8 @@ controlStyles:
       - RenderTransform:=<TransformGroup><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/></TransformGroup>
   - target: Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel
     styles:
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,56
       - Margin={{$TrayInFrame?0:`-400,0,0,0`}}
       - Height={{TaskHeight2}}
       - MinWidth=80
@@ -336,16 +332,33 @@ controlStyles:
       - MinWidth=24
   - target: MenuFlyoutPresenter
     styles:
-      - CornerRadius=30
+      - CornerRadius={{$FlyoutRadius}}
+      - ActualHeight=>FlyoutHyt
       - // Bottom Shadow layer for Win+X flyout
   - target: MenuFlyoutPresenter > Border
     styles:
       - Background:=<WindhawkBlur BlurAmount="5" TintColor="#2F131313"/>
       - BorderThickness=1,1,1,1
-      - CornerRadius=32,32,30,30
+      - CornerRadius={{$FlyoutRadius}}
       - Padding=5,9,6,9
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#59D3D3D3" Offset="0.0" /><GradientStop Color="#45494949" Offset="0.1" /><GradientStop Color="#50505050" Offset="0.5" /><GradientStop Color="#45494949" Offset="0.9" /><GradientStop Color="#50D3D3D3" Offset="1" /></LinearGradientBrush>
-      - // Win+X flyout
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#59D3D3D3" Offset="0.0" /><GradientStop Color="#45494949" Offset="0.1" /><GradientStop Color="#50202020" Offset="0.25" /><GradientStop Color="#50101010" Offset="0.5" /><GradientStop Color="#50202020" Offset="0.75" /><GradientStop Color="#45494949" Offset="0.9" /><GradientStop Color="#50D3D3D3" Offset="1" /></LinearGradientBrush>
+      - // Win+X flyout + subflyouts
+  - target: MenuFlyoutPresenter[1] > Border
+    styles:
+      - Transitions:=<TransitionCollection><EntranceThemeTransition FromHorizontalOffset="-30" FromVerticalOffset="100" /></TransitionCollection>
+      - // Win+X main flyout animation (no subflyouts)
+  - target: MenuFlyoutPresenter > Border > ScrollViewer#MenuFlyoutPresenterScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > StackPanel > MenuFlyoutItem > Grid#LayoutRoot
+    styles:
+      - CornerRadius=14.5
+      - // Background of each element/option in win+x flyouts, right click taskbar flyout, etc (including the whitish highlight).
+  - target: MenuFlyoutPresenter > Border > ScrollViewer#MenuFlyoutPresenterScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > StackPanel > MenuFlyoutSubItem > Grid#LayoutRoot
+    styles:
+      - CornerRadius=14.5
+      - // Background of sub elements/options in win+x flyouts, right click taskbar flyout, etc (including the whitish highlight). Example -"Shut down or Sign out" option inside win+x flyout.
+  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid > ScrollContentPresenter > ItemsPresenter > StackPanel
+    styles:
+      - ChildrenTransitions:=<TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="False" FromHorizontalOffset="-30" FromVerticalOffset="20" /></TransitionCollection>
+      - // Applies animation to some stuff, one I know is Win+X flyout & secondary flyout from win+x flyout
   - target: Grid#ConfirmatorMainGrid
     styles:
       - Background:=<WindhawkBlur BlurAmount="5" TintColor="#1C101010" TintSaturation="1.3"/>
@@ -412,6 +425,7 @@ controlStyles:
   - target: SystemTray.NotificationAreaOverflow > Grid#OverflowRootGrid > ItemsControl#OverflowItemsControl > ItemsPresenter > WrapGrid
     styles:
       - ActualHeight=>OverflowGridHyt
+      - ChildrenTransitions:=<TransitionCollection><RepositionThemeTransition /></TransitionCollection>
   - target: WindowsInternal.ComposableShell.Experiences.TextInput.Common.InputSwitcher > ContentControl > ContentPresenter > Grid
     styles:
       - Background:=<WindhawkBlur BlurAmount="5" TintColor="#1C101010"/>
@@ -779,14 +793,17 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.FlyoutPresenter
     styles:
       - CornerRadius=33
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,35
   - target: Windows.UI.Xaml.Controls.Border#SnapPickerBorder
     styles:
       - Background:=<WindhawkBlur BlurAmount="5" TintColor="#2D101010" TintSaturation="1.5"/>
-      - BorderBrush:=<WindhawkBlur BlurAmount="40" TintColor="#3D404040"/>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#69C1C1C1" Offset="0.0" /><GradientStop Color="#59505050" Offset="0.15" /><GradientStop Color="#60404040" Offset="0.28" /><GradientStop Color="#60202020" Offset="0.5" /><GradientStop Color="#60404040" Offset="0.72" /><GradientStop Color="#50595959" Offset="0.85" /><GradientStop Color="#69C1C1C1" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - Padding=2,3,2,3
       - CornerRadius=33
       - Canvas.ZIndex=-5
+      - Transitions:=<TransitionCollection><EntranceThemeTransition FromHorizontalOffset="25" FromVerticalOffset="-150" /></TransitionCollection>
   - target: Windows.UI.Xaml.Controls.Border#LayoutBorder
     styles:
       - Background:=<SolidColorBrush Color="#70505050"/>
