@@ -196,7 +196,7 @@ controlStyles:
       - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground
     styles:
-      - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?max($DockOffset+$WidgetW-$PillPad,0):-40}},0,{{$TrayInFrame?max(TrayInFrameWidth+$PillGap,0):-40}},0
+      - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?0:-40}},0,{{$TrayInFrame?0:-40}},0
   - target: ':root > ScrollViewer > ScrollContentPresenter > Border'
     styles:
       - ActualWidth=>containerGridWidth
@@ -253,6 +253,8 @@ controlStyles:
       - Translation=0,0,56
       - Height={{taskbarDock==`vertical`?skip():TaskHeight2}}
       - CornerRadius={{taskbarDock==`vertical`?skip():(TaskHeight2/4)*2}}
+      - Margin={{$TrayInFrame?max($DockOffset+$WidgetW-$PillPad,0):skip()}},0,{{$TrayInFrame?max(TrayInFrameWidth+$PillGap,0):skip()}},0
+      - // Where TrayInFrame is set, the dock's margins are here and not on the background element, which clips this grid's shadow to its bounds.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
     styles:
       - Fill:=<WindhawkBlur BlurAmount="3" TintColor="#14090909" TintSaturation="1.2"/>
