@@ -711,17 +711,17 @@ controlStyles:
   - target: SystemTray.OmniButton#ControlCenterButton > Grid@CommonStates > ContentPresenter#ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter[1]
     styles:
       - Background=Transparent
-      - Margin=0,10,0,10
+      - Margin=0
       - // Wi-Fi / Network icon background
   - target: SystemTray.OmniButton#ControlCenterButton > Grid@CommonStates > ContentPresenter#ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter[2]
     styles:
       - Background=Transparent
-      - Margin=-3,10,0,10
+      - Margin=-3,0,0,0
       - // Volume icon background
   - target: SystemTray.OmniButton#ControlCenterButton > Grid@CommonStates > ContentPresenter#ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter[3]
     styles:
       - Background=Transparent
-      - Margin=-3,10,0,10
+      - Margin=-3,0,0,0
       - // Battery icon background
   - target: SystemTray.OmniButton#ControlCenterButton > Grid@CommonStates
     styles:
