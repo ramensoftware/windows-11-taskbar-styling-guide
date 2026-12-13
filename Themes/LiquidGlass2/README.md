@@ -296,8 +296,9 @@ controlStyles:
   - target: Taskbar.TaskbarExtensionElement > ContentPresenter
     styles:
       - Shadow:=<ThemeShadow />
-      - Translation=0,0,24
-      - // Lower than the other pills' 56, which leaves an unshadowed strip under the tray.
+      - ActualWidth=>PresW
+      - Translation={{PresW>0?`0,0,24`:`0,0,0`}}
+      - // Lower than the other pills' 56, which leaves an unshadowed strip under the tray. Zero for the empty item of the hidden search button, which matches this target too and would cast a ring behind the dock.
       - CornerRadius={{(TaskHeight/4)*1.78}}
       - Height={{taskbarDock==`vertical`?skip():TaskHeight2-2.5}}
       - VerticalAlignment=Center
