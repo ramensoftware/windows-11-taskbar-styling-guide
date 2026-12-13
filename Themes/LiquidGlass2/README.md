@@ -294,7 +294,8 @@ controlStyles:
   - target: Taskbar.TaskbarExtensionElement > ContentPresenter
     styles:
       - Shadow:=<ThemeShadow />
-      - Translation=0,0,56
+      - Translation=0,0,24
+      - // Lower than the other pills' 56, which leaves an unshadowed strip under the tray.
       - CornerRadius={{(TaskHeight/4)*1.78}}
       - Height={{taskbarDock==`vertical`?skip():TaskHeight2-2.5}}
       - VerticalAlignment=Center
