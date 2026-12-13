@@ -39,9 +39,15 @@ The theme styles can also be imported manually. To do that, follow these steps:
 
 ```yaml
 controlStyles:
+  - target: Taskbar.TaskbarFrame > Grid#RootGrid@DockingStates
+    styles:
+      - Tag=horizontal
+      - Tag@DockedLeft=left
+      - Tag@DockedRight=right
+      - Tag=>taskbarDock
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
     styles:
-      - Fill:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#00000000" Offset="0.3" /><GradientStop Color="#AA000000" Offset="0.9" /></LinearGradientBrush>
+      - Fill:=<LinearGradientBrush StartPoint="{{taskbarDock==`left`?`1,0`:`0,0`}}" EndPoint="{{taskbarDock==`left`?`0,0`:taskbarDock==`right`?`1,0`:`0,1`}}"><GradientStop Color="#00000000" Offset="0.3" /><GradientStop Color="#AA000000" Offset="0.9" /></LinearGradientBrush>
   - target: Taskbar.TaskbarBackground#HoverFlyoutBackgroundControl > Grid > Rectangle#BackgroundFill
     styles:
       - Fill:=<LinearGradientBrush StartPoint="0,0.5" EndPoint="0,1"><GradientStop Color="#ee000000" Offset="0.1" /><GradientStop Color="{ThemeResource SystemAccentColorDark2}" Offset="0.9" /><GradientStop Color="#AAFFFFFF" Offset="1.0" /></LinearGradientBrush>
@@ -53,7 +59,7 @@ controlStyles:
       - Visibility=Collapsed
   - target: Grid#IconPanel@RunningIndicatorStates > Border#BackgroundElement, Taskbar.TaskListLabeledButtonPanel@RunningIndicatorStates > Border#BackgroundElement
     styles:
-      - Background@InactiveRunningIndicator:=<LinearGradientBrush StartPoint="0,0.5" EndPoint="0,1"><GradientStop Color="#3300290c" Offset="0.1" /><GradientStop Color="{ThemeResource SystemAccentColorDark2}" Offset="0.9" /><GradientStop Color="#AAFFFFFF" Offset="1.0" /></LinearGradientBrush>
+      - Background@InactiveRunningIndicator:=<LinearGradientBrush StartPoint="{{taskbarDock==`left`?`0.5,0`:taskbarDock==`right`?`0.5,0`:`0,0.5`}}" EndPoint="{{taskbarDock==`left`?`0,0`:taskbarDock==`right`?`1,0`:`0,1`}}"><GradientStop Color="#3300290c" Offset="0.1" /><GradientStop Color="{ThemeResource SystemAccentColorDark2}" Offset="0.9" /><GradientStop Color="#AAFFFFFF" Offset="1.0" /></LinearGradientBrush>
       - Margin=0,-1,0,-1
   - target: Grid#IconPanel@CommonStates > TextBlock#LabelControl, Taskbar.TaskListLabeledButtonPanel@CommonStates > TextBlock#LabelControl
     styles:
@@ -63,7 +69,7 @@ controlStyles:
       - Foreground@ActivePressed=#BFBFBF
   - target: SystemTray.SystemTrayFrame > StackPanel#SystemTrayFrameGrid, SystemTray.SystemTrayFrame > Grid#SystemTrayFrameGrid
     styles:
-      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50000000" Offset="0.3" /><GradientStop Color="#EE000000" Offset="0.9" /></LinearGradientBrush>
+      - Background:=<LinearGradientBrush StartPoint="{{taskbarDock==`left`?`1,0`:`0,0`}}" EndPoint="{{taskbarDock==`left`?`0,0`:taskbarDock==`right`?`1,0`:`0,1`}}"><GradientStop Color="#50000000" Offset="0.3" /><GradientStop Color="#EE000000" Offset="0.9" /></LinearGradientBrush>
       - Margin=0
       - CornerRadius=0
   - target: SystemTray.NotifyIconView#NotifyItemIcon
@@ -73,10 +79,10 @@ controlStyles:
     styles:
       - CornerRadius=0
       - BorderThickness=0
-      - MaxWidth=48
+      - MaxWidth={{taskbarDock==`left`?`Infinity`:taskbarDock==`right`?`Infinity`:48}}
       - Margin=0
       - Padding=0
-      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#80000000" Offset="0.0" /><GradientStop Color="#FF000000" Offset="1.0" /></LinearGradientBrush>
+      - Background:=<LinearGradientBrush StartPoint="{{taskbarDock==`left`?`1,0`:`0,0`}}" EndPoint="{{taskbarDock==`left`?`0,0`:taskbarDock==`right`?`1,0`:`0,1`}}"><GradientStop Color="#80000000" Offset="0.0" /><GradientStop Color="#FF000000" Offset="1.0" /></LinearGradientBrush>
   - target: Grid
     styles:
       - RequestedTheme=2
@@ -86,7 +92,7 @@ controlStyles:
       - CornerRadius=0
   - target: Taskbar.AugmentedEntryPointButton
     styles:
-      - Margin=10,0,-10,0
+      - Margin={{taskbarDock==`left`?0:taskbarDock==`right`?0:`10,0,-10,0`}}
   - target: Grid#IconPanel@CommonStates, Taskbar.TaskListLabeledButtonPanel@CommonStates
     styles:
       - Background@ActiveNormal:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight3}"/>
@@ -103,7 +109,7 @@ controlStyles:
   - target: Grid#IconPanel@CommonStates > Border, Taskbar.TaskListLabeledButtonPanel@CommonStates > Border
     styles:
       - BorderThickness=0
-      - Margin=-2,-4,-2,-4
+      - Margin={{taskbarDock==`left`?`-4,-2,-4,-2`:taskbarDock==`right`?`-4,-2,-4,-2`:`-2,-4,-2,-4`}}
       - CornerRadius=0
   - target: Taskbar.TaskListButtonPanel@CommonStates > Grid > Border, Taskbar.TaskListButtonPanel@CommonStates > Border
     styles:
@@ -113,7 +119,7 @@ controlStyles:
       - Background@ActiveNormal:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight3}"/>
       - Background@ActivePointerOver:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight3}"/>
       - Background@ActivePressed:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}"/>
-      - Margin=-3,-10,-3,-10
+      - Margin={{taskbarDock==`left`?`-3,0,-3,0`:taskbarDock==`right`?`-3,0,-3,0`:`-3,-10,-3,-10`}}
       - BorderThickness=0
   - target: Grid#ContainerGrid@
     styles:
@@ -156,7 +162,7 @@ controlStyles:
       - Margin=2,-5,2,-5
   - target: Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Grid > Border, Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Border
     styles:
-      - Width=48
+      - Width={{taskbarDock==`left`?`Auto`:taskbarDock==`right`?`Auto`:48}}
   - target: Grid#IconPanel > Border#MultiWindowElement, Taskbar.TaskListLabeledButtonPanel > Border#MultiWindowElement
     styles:
       - Height=0
@@ -195,7 +201,7 @@ controlStyles:
   - target: SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Grid > Border, SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Border, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Border
     styles:
       - CornerRadius=0
-      - Margin=-3,-10,-3,-10
+      - Margin={{taskbarDock==`left`?`-3,0,-3,0`:taskbarDock==`right`?`-3,0,-3,0`:`-3,-10,-3,-10`}}
       - BorderThickness=0
 ```
 </details>
@@ -206,9 +212,15 @@ controlStyles:
 
 ```yaml
 controlStyles:
+  - target: Taskbar.TaskbarFrame > Grid#RootGrid@DockingStates
+    styles:
+      - Tag=horizontal
+      - Tag@DockedLeft=left
+      - Tag@DockedRight=right
+      - Tag=>taskbarDock
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
     styles:
-      - Fill:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#00000000" Offset="0.3" /><GradientStop Color="#AA000000" Offset="0.9" /></LinearGradientBrush>
+      - Fill:=<LinearGradientBrush StartPoint="{{taskbarDock==`left`?`1,0`:`0,0`}}" EndPoint="{{taskbarDock==`left`?`0,0`:taskbarDock==`right`?`1,0`:`0,1`}}"><GradientStop Color="#00000000" Offset="0.3" /><GradientStop Color="#AA000000" Offset="0.9" /></LinearGradientBrush>
   - target: Taskbar.TaskbarBackground#HoverFlyoutBackgroundControl > Grid > Rectangle#BackgroundFill
     styles:
       - Fill:=<LinearGradientBrush StartPoint="0,0.5" EndPoint="0,1"><GradientStop Color="#ee000000" Offset="0.1" /><GradientStop Color="#EBEBEB" Offset="0.9" /><GradientStop Color="#AAFFFFFF" Offset="1.0" /></LinearGradientBrush>
@@ -220,7 +232,7 @@ controlStyles:
       - Visibility=Collapsed
   - target: Grid#IconPanel@RunningIndicatorStates > Border#BackgroundElement, Taskbar.TaskListLabeledButtonPanel@RunningIndicatorStates > Border#BackgroundElement
     styles:
-      - Background@InactiveRunningIndicator:=<LinearGradientBrush StartPoint="0,0.5" EndPoint="0,1"><GradientStop Color="#33000000" Offset="0.1" /><GradientStop Color="#33EBEBEB" Offset="0.9" /><GradientStop Color="#AAFFFFFF" Offset="1.0" /></LinearGradientBrush>
+      - Background@InactiveRunningIndicator:=<LinearGradientBrush StartPoint="{{taskbarDock==`left`?`0.5,0`:taskbarDock==`right`?`0.5,0`:`0,0.5`}}" EndPoint="{{taskbarDock==`left`?`0,0`:taskbarDock==`right`?`1,0`:`0,1`}}"><GradientStop Color="#33000000" Offset="0.1" /><GradientStop Color="#33EBEBEB" Offset="0.9" /><GradientStop Color="#AAFFFFFF" Offset="1.0" /></LinearGradientBrush>
       - Margin=0,-1,0,-1
   - target: Grid#IconPanel@CommonStates > TextBlock#LabelControl, Taskbar.TaskListLabeledButtonPanel@CommonStates > TextBlock#LabelControl
     styles:
@@ -230,7 +242,7 @@ controlStyles:
       - Foreground@ActivePressed=#424242
   - target: SystemTray.SystemTrayFrame > StackPanel#SystemTrayFrameGrid, SystemTray.SystemTrayFrame > Grid#SystemTrayFrameGrid
     styles:
-      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50000000" Offset="0.3" /><GradientStop Color="#EE000000" Offset="0.9" /></LinearGradientBrush>
+      - Background:=<LinearGradientBrush StartPoint="{{taskbarDock==`left`?`1,0`:`0,0`}}" EndPoint="{{taskbarDock==`left`?`0,0`:taskbarDock==`right`?`1,0`:`0,1`}}"><GradientStop Color="#50000000" Offset="0.3" /><GradientStop Color="#EE000000" Offset="0.9" /></LinearGradientBrush>
       - Margin=0
       - CornerRadius=0
   - target: SystemTray.NotifyIconView#NotifyItemIcon
@@ -240,10 +252,10 @@ controlStyles:
     styles:
       - CornerRadius=0
       - BorderThickness=0
-      - MaxWidth=48
+      - MaxWidth={{taskbarDock==`left`?`Infinity`:taskbarDock==`right`?`Infinity`:48}}
       - Margin=0
       - Padding=0
-      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#80000000" Offset="0.0" /><GradientStop Color="#FF000000" Offset="1.0" /></LinearGradientBrush>
+      - Background:=<LinearGradientBrush StartPoint="{{taskbarDock==`left`?`1,0`:`0,0`}}" EndPoint="{{taskbarDock==`left`?`0,0`:taskbarDock==`right`?`1,0`:`0,1`}}"><GradientStop Color="#80000000" Offset="0.0" /><GradientStop Color="#FF000000" Offset="1.0" /></LinearGradientBrush>
   - target: Grid
     styles:
       - RequestedTheme=2
@@ -253,7 +265,7 @@ controlStyles:
       - CornerRadius=0
   - target: Taskbar.AugmentedEntryPointButton
     styles:
-      - Margin=10,0,-10,0
+      - Margin={{taskbarDock==`left`?0:taskbarDock==`right`?0:`10,0,-10,0`}}
   - target: Grid#IconPanel@CommonStates, Taskbar.TaskListLabeledButtonPanel@CommonStates
     styles:
       - Background@ActiveNormal=#FCFCFC
@@ -270,7 +282,7 @@ controlStyles:
   - target: Grid#IconPanel@CommonStates > Border, Taskbar.TaskListLabeledButtonPanel@CommonStates > Border
     styles:
       - BorderThickness=0
-      - Margin=-2,-4,-2,-4
+      - Margin={{taskbarDock==`left`?`-4,-2,-4,-2`:taskbarDock==`right`?`-4,-2,-4,-2`:`-2,-4,-2,-4`}}
       - CornerRadius=0
   - target: Taskbar.TaskListButtonPanel@CommonStates > Grid > Border, Taskbar.TaskListButtonPanel@CommonStates > Border
     styles:
@@ -280,7 +292,7 @@ controlStyles:
       - Background@ActiveNormal=#BBBBBB
       - Background@ActivePointerOver=#BBBBBB
       - Background@ActivePressed=#EBEBEB
-      - Margin=-3,-10,-3,-10
+      - Margin={{taskbarDock==`left`?`-3,0,-3,0`:taskbarDock==`right`?`-3,0,-3,0`:`-3,-10,-3,-10`}}
       - BorderThickness=0
   - target: Grid#ContainerGrid@
     styles:
@@ -322,7 +334,7 @@ controlStyles:
       - Margin=2,-5,2,-5
   - target: Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Grid > Border, Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Border
     styles:
-      - Width=48
+      - Width={{taskbarDock==`left`?`Auto`:taskbarDock==`right`?`Auto`:48}}
   - target: Grid#IconPanel > Border#MultiWindowElement, Taskbar.TaskListLabeledButtonPanel > Border#MultiWindowElement
     styles:
       - Height=0
@@ -357,7 +369,7 @@ controlStyles:
   - target: SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Grid > Border, SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Border, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Border
     styles:
       - CornerRadius=0
-      - Margin=-3,-10,-3,-10
+      - Margin={{taskbarDock==`left`?`-3,0,-3,0`:taskbarDock==`right`?`-3,0,-3,0`:`-3,-10,-3,-10`}}
       - BorderThickness=0
 ```
 </details>
