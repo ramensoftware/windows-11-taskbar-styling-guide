@@ -114,7 +114,7 @@ controlStyles:
     styles:
       - MaxWidth={{$TrayInFrame?skip():containerGridWidth>0?min($TaskbarFrameMaxWidth,containerGridWidth):$TaskbarFrameMaxWidth}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
-      - MinWidth={{$TrayInFrame?$DockOffset+20+WGRepeaterWidth-TrayInFrameWidth-0:skip()}}
+      - MinWidth={{$TrayInFrame?$DockOffset+20+WGRepeaterWidth:skip()}}
       - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - Grid.Column=1
@@ -131,9 +131,10 @@ controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
       - Background:={{$TrayInFrame?`$Background`:skip()}}
-      - BorderThickness={{$TrayInFrame?`0.5,1,0,1`:skip()}}
-      - CornerRadius={{$TrayInFrame?`$CornerRadius,0,0,$CornerRadius`:skip()}}
-      - Margin={{$TrayInFrame?10+$DockOffset:skip()}},0,{{$TrayInFrame?max(TrayInFrameWidth-20-$DockOffset,0):skip()}},0
+      - BorderThickness={{$TrayInFrame?`$BorderThickness`:skip()}}
+      - CornerRadius={{$TrayInFrame?`$CornerRadius`:skip()}}
+      - Margin={{$TrayInFrame?10+$DockOffset:skip()}},0,0,0
+      - // Where TrayInFrame is set, also covers the tray, which has no background of its own there. With a background each, layout rounding leaves a gap or a step between them.
   - target: Taskbar.TaskbarBackground#BackgroundControl > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Shapes.Rectangle#BackgroundFill
     styles:
       - Visibility=Collapsed
@@ -159,7 +160,7 @@ controlStyles:
     styles:
       - Margin=0,2,0,2
       - Padding=0,0,8,0
-      - Background:=$Background
+      - Background:={{$TrayInFrame?`Transparent`:`$Background`}}
       - //BorderBrush:=$BorderBrush
       - BorderThickness=0,1,0.5,1
       - CornerRadius=0,$CornerRadius,$CornerRadius,0
