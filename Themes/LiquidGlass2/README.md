@@ -703,20 +703,21 @@ controlStyles:
     styles:
       - Background=Transparent
       - // Controls some layer behind wifi & volume icon in system tray
+  - target: SystemTray.OmniButton#ControlCenterButton > Grid@CommonStates > ContentPresenter#ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter
+    styles:
+      - Background=Transparent
+      - Margin=-3,0,0,0
+      - // Rest all icons in system tray except [1] icon. Also this target has to be above [1], so it doesn't overwrite it
   - target: SystemTray.OmniButton#ControlCenterButton > Grid@CommonStates > ContentPresenter#ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter[1]
     styles:
       - Background=Transparent
-      - Margin=0,10,0,10
-      - // Wi-Fi / Network icon background
+      - Margin=0
+      - // The very 1st icon next to chevron icon, usually Wi-Fi / Network icon background.
   - target: SystemTray.OmniButton#ControlCenterButton > Grid@CommonStates > ContentPresenter#ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter[2]
     styles:
-      - Background=Transparent
-      - Margin=-3,10,0,10
       - // Volume icon background
   - target: SystemTray.OmniButton#ControlCenterButton > Grid@CommonStates > ContentPresenter#ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter[3]
     styles:
-      - Background=Transparent
-      - Margin=-3,10,0,10
       - // Battery icon background
   - target: SystemTray.OmniButton#ControlCenterButton > Grid@CommonStates
     styles:
