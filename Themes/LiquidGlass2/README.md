@@ -241,6 +241,7 @@ controlStyles:
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton
     styles:
       - Margin={{$TrayInFrame?$DockItemOffset:skip()}},0,{{$TrayInFrame?-$DockItemOffset:skip()}},0
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
       - // Moves each item by its offset. The negative right margin keeps the item's width, and so the repeater's, independent of the offset.
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement
     styles:
@@ -692,6 +693,9 @@ controlStyles:
   - target: SystemTray.NotificationAreaIcons#NotificationAreaIcons > ItemsPresenter
     styles:
       - RenderTransform:=<TranslateTransform X="0" Y="0" />
+  - target: SystemTray.NotificationAreaIcons#NotificationAreaIcons > ItemsPresenter > StackPanel
+    styles:
+      - ChildrenTransitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
   - target: SystemTray.OmniButton#ControlCenterButton
     styles:
       - RenderTransform:=<TranslateTransform X="0" Y="0" />
