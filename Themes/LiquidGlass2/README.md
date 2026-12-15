@@ -15,7 +15,6 @@
 > [!NOTE]
 > This theme is made for dark mode. As such it may not display correctly if used on light themes.
 > This was made on screen resolution of 1920x1440 pixels & 15'6 screen size.
-> "Widgets" button is only available if Click-through-Taskbar feature is turned OFF. This theme will hide the "Widgets" button when Click-through-Taskbar is turned ON, to ensure the theme works smoothly.
 
 ## Taskbar Clock Customization (Optional)
 
@@ -335,7 +334,6 @@ controlStyles:
       - ActualWidth=>WidgetsWidth
       - Margin={{$TrayInFrame?$WidgetsOffset-$ShadowPad:0}},0,{{$TrayInFrame?-$WidgetsOffset-$ShadowPad:0}},{{$TrayInFrame?-6:0}}
       - // Where TrayInFrame is set, the button reaches ShadowPad past its pill and down to the taskbar's bottom edge, and the pill is inset by as much below.
-      - Visibility={{clickThroughTaskbar}}
       - RenderTransform:=<TransformGroup><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/></TransformGroup>
   - target: Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel
     styles:
