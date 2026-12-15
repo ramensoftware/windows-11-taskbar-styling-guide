@@ -173,18 +173,22 @@ The theme styles can also be imported manually. To do that, follow these steps:
 styleConstants:
   - PillPad=max(46,min(80,TaskHeight*0.67))
   - PillGap=max(46,min(80,TaskHeight*0.725))
-  - WidgetW=(WidgetsWidth==``?0:WidgetsWidth)
   - HoverFlyRadius=max(34,min(45,HoverFlyHyt*0.22))
   - // Builds where the tray is an item of the taskbar frame, with a horizontal taskbar. The frame stays at the taskbar's left edge and the repeater at the frame's top left corner there, since Explorer places the tray, its flyouts and the jump lists as if the repeater started there.
   - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
+  - // Where TrayInFrame is set, how far the dock's background, the widgets button and the tray frame reach past their pills on each side. The click-through region is made of these elements, so this keeps the pills' shadows in it.
+  - ShadowPad=($TrayInFrame?24:0)
+  - TrayShadowPad=($TrayInFrame?8:0)
+  - WidgetW=(WidgetsWidth==``?0:max(WidgetsWidth-2*$ShadowPad,0))
+  - TrayW=(TrayInFrameWidth==``?0:TrayInFrameWidth-2*$TrayShadowPad)
   - // Where TrayInFrame is set, the offset that centers the dock's items, which follow the widgets button. The tray moves by it too.
-  - DockOffset=max((containerGridWidth-RepeaterWidth+TrayInFrameWidth-(WidgetsWidth==``?0:WidgetsWidth))/2,0)
+  - DockOffset=max((containerGridWidth-RepeaterWidth+$TrayW-$WidgetW)/2,0)
   - // 1 with Left taskbar alignment, see the Start button width captures below.
   - LeftAligned=(StartWidth==``?0:StartInnerWidth==``?0:StartInnerWidth<=0?0:StartWidth-StartInnerWidth>8)
   - // Where TrayInFrame is set, how far Start, Task View, the app buttons and the overflow button move. With Left alignment, the widgets button follows them, so they also move past it.
   - DockItemOffset=($DockOffset+($LeftAligned?$WidgetW:0))
   - // Where TrayInFrame is set, how far the widgets button moves, which keeps it before the dock with Left alignment too.
-  - WidgetsOffset=(max($DockOffset-$PillPad-$PillGap,0)-($LeftAligned?RepeaterWidth-TrayInFrameWidth-$WidgetW:0))
+  - WidgetsOffset=(max($DockOffset-$PillPad-$PillGap,0)-($LeftAligned?RepeaterWidth-$TrayW-$WidgetW:0))
   - OverflowRows=(OverflowGridHyt==``?1:OverflowRowHyt==``?1:OverflowRowHyt>0?OverflowGridHyt/OverflowRowHyt:1)
   - FlyoutRadius=(FlyoutHyt==``?35:FlyoutHyt>500?max(33,min(36,FlyoutHyt*0.058)):FlyoutHyt>300?max(36,min(39,FlyoutHyt*0.0925)):max(39,min(48,FlyoutHyt*0.31)))
 controlStyles:
@@ -196,7 +200,11 @@ controlStyles:
       - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground
     styles:
-      - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?0:-40}},0,{{$TrayInFrame?0:-40}},0
+      - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?max($DockOffset+$WidgetW-$PillPad,0):-40}},0,{{$TrayInFrame?max($TrayW+$PillGap,0):-40}},0
+      - Shadow:=<ThemeShadow />
+      - Translation={{$TrayInFrame?`0,0,56`:`0,0,0`}}
+      - CornerRadius={{$TrayInFrame?(TaskHeight2/4)*2:skip()}}
+      - // Where TrayInFrame is set, this element has the dock's bounds and casts its shadow, since it clips the grid's shadow to its bounds.
   - target: ':root > ScrollViewer > ScrollContentPresenter > Border'
     styles:
       - ActualWidth=>containerGridWidth
@@ -236,7 +244,7 @@ controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
-      - MaxWidth={{$TrayInFrame?max(containerGridWidth-2*(trayWidth+$PillPad+$PillGap),100)+TrayInFrameWidth+$WidgetW:skip()}}
+      - MaxWidth={{$TrayInFrame?max(containerGridWidth-2*(trayWidth+$PillPad+$PillGap),100)+$TrayW+$WidgetW:skip()}}
       - ActualWidth=>RepeaterWidth
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton
     styles:
@@ -251,11 +259,14 @@ controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
       - Shadow:=<ThemeShadow />
-      - Translation=0,0,56
-      - Height={{taskbarDock==`vertical`?skip():TaskHeight2}}
+      - Translation={{$TrayInFrame?`0,0,0`:`0,0,56`}}
+      - Height={{taskbarDock==`vertical`?skip():TaskHeight2+($TrayInFrame?6:0)}}
       - CornerRadius={{taskbarDock==`vertical`?skip():(TaskHeight2/4)*2}}
-      - Margin={{$TrayInFrame?max($DockOffset+$WidgetW-$PillPad,0):skip()}},0,{{$TrayInFrame?max(TrayInFrameWidth+$PillGap,0):skip()}},0
-      - // Where TrayInFrame is set, the dock's margins are here and not on the background element, which clips this grid's shadow to its bounds.
+      - Margin={{$TrayInFrame?-$ShadowPad:skip()}},0,{{-$ShadowPad}},-6
+      - // Where TrayInFrame is set, the grid reaches ShadowPad past the dock and down to the taskbar's bottom edge, and the rectangles below draw the dock inside it.
+  - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill, Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundStroke
+    styles:
+      - Margin={{$TrayInFrame?$ShadowPad:skip()}},0,{{$ShadowPad}},6
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
     styles:
       - Fill:=<WindhawkBlur BlurAmount="3" TintColor="#14090909" TintSaturation="1.2"/>
@@ -285,14 +296,16 @@ controlStyles:
       - BorderThickness=1.2,1,1.2,1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50404040" Offset="0.1" /><GradientStop Color="#60404040" Offset="0.25" /><GradientStop Color="#70202020" Offset="0.5" /><GradientStop Color="#90404040" Offset="0.75" /><GradientStop Color="#90404040" Offset="0.9" /><GradientStop Color="#70D3D3D3" Offset="1" /></LinearGradientBrush>
       - Padding={{taskbarDock==`vertical`?skip():`11,0,10,0`}}
-      - Margin=0,1,0,-2.1
+      - Margin={{$TrayShadowPad}},{{$TrayInFrame?-2:1}},{{$TrayShadowPad}},{{$TrayInFrame?0.9:-2.1}}
+      - // Where TrayInFrame is set, keeps the tray in place in the larger, lower tray frame, see below.
       - VerticalAlignment=Center
       - Height={{taskbarDock==`vertical`?skip():TaskHeight2-3}}
       - ActualWidth=>trayWidth
   - target: SystemTray.SystemTrayFrame
     styles:
       - HorizontalAlignment=Left
-      - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?0:50}},0,0,-3
+      - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?-$TrayShadowPad:50}},0,{{-$TrayShadowPad}},{{$TrayInFrame?-6:-3}}
+      - // Where TrayInFrame is set, the frame reaches TrayShadowPad past the tray, and moves down to the taskbar's bottom edge, since Explorer gives it the taskbar's height.
       - Grid.Column=2
   - target: Taskbar.TaskbarExtensionElement > ContentPresenter
     styles:
@@ -320,14 +333,15 @@ controlStyles:
   - target: Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton
     styles:
       - ActualWidth=>WidgetsWidth
-      - Margin={{$TrayInFrame?$WidgetsOffset:0}},0,{{$TrayInFrame?-$WidgetsOffset:0}},0
+      - Margin={{$TrayInFrame?$WidgetsOffset-$ShadowPad:0}},0,{{$TrayInFrame?-$WidgetsOffset-$ShadowPad:0}},{{$TrayInFrame?-6:0}}
+      - // Where TrayInFrame is set, the button reaches ShadowPad past its pill and down to the taskbar's bottom edge, and the pill is inset by as much below.
       - Visibility={{clickThroughTaskbar}}
       - RenderTransform:=<TransformGroup><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/></TransformGroup>
   - target: Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel
     styles:
       - Shadow:=<ThemeShadow />
       - Translation=0,0,56
-      - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?0:`-400,0,0,0`}}
+      - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?$ShadowPad:-400}},0,{{$ShadowPad}},{{$TrayInFrame?6:0}}
       - Height={{taskbarDock==`vertical`?skip():TaskHeight2}}
       - MinWidth={{taskbarDock==`vertical`?skip():80}}
       - MaxWidth=200
