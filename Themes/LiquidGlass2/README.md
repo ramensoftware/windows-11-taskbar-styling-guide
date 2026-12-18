@@ -675,9 +675,9 @@ controlStyles:
       - Width=60
   - target: Taskbar.OverflowToggleButton
     styles:
-      - MinWidth=60
-      - Margin={{$TrayInFrame?5+$DockItemOffset:5}},0,{{$TrayInFrame?5-$DockItemOffset:5}},0
-      - // Where TrayInFrame is set, also moves the button with the dock's items, see DockItemOffset.
+      - MinWidth={{$TrayInFrame?70:60}}
+      - Margin={{$TrayInFrame?$DockItemOffset:5}},0,{{$TrayInFrame?-$DockItemOffset:5}},0
+      - // Where TrayInFrame is set, also moves the button with the dock's items, see DockItemOffset, and the minimum width includes the 5 on each side.
   - target: Grid#IconPanel@CommonStates > Border#BackgroundElement, Taskbar.TaskListLabeledButtonPanel@CommonStates > Border#BackgroundElement
     styles:
       - Background=Transparent
