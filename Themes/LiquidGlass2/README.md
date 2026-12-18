@@ -332,9 +332,10 @@ controlStyles:
   - target: Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton
     styles:
       - ActualWidth=>WidgetsWidth
-      - Margin={{$TrayInFrame?$WidgetsOffset-$ShadowPad:0}},0,{{$TrayInFrame?-$WidgetsOffset-$ShadowPad:0}},{{$TrayInFrame?-6:0}}
+      - Margin={{$TrayInFrame?-$ShadowPad:0}},0,{{$TrayInFrame?-$ShadowPad:0}},{{$TrayInFrame?-6:0}}
       - // Where TrayInFrame is set, the button reaches ShadowPad past its pill and down to the taskbar's bottom edge, and the pill is inset by as much below.
-      - RenderTransform:=<TransformGroup><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/></TransformGroup>
+      - RenderTransform:=<TransformGroup><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/><TranslateTransform X="{{$TrayInFrame?$WidgetsOffset:0}}"/></TransformGroup>
+      - // Where TrayInFrame is set, moves the button by WidgetsOffset. The Taskbar Dock Animation mod only uses the first three transforms.
   - target: Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel
     styles:
       - Shadow:=<ThemeShadow />

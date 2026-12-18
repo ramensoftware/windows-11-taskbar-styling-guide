@@ -110,8 +110,10 @@ styleConstants:
   - IconBorder= <LinearGradientBrush EndPoint="1,1" StartPoint="0,0"><GradientStop Color="#F5ffffff" Offset="0.0"/><GradientStop Color="#40ffffff" Offset="0.4"/><GradientStop Color="#20ffffff" Offset="0.6"/><GradientStop Color="#90ffffff" Offset="1.0"/></LinearGradientBrush>
   - // Builds where the tray is an item of the taskbar frame, with a horizontal taskbar. The frame stays at the taskbar's left edge and the repeater at the frame's top left corner there, since Explorer places the tray, its flyouts and the jump lists as if the repeater started there.
   - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
+  - // Where TrayInFrame is set and the widgets button is shown, how far the items after it reach back into its slot. This is part of the repeater's width but not of the dock's.
+  - WidgetsOverlap=(WidgetsWidth==``?0:WidgetsWidth>0?12:0)
   - // Where TrayInFrame is set, the dock's distance from the screen's left edge.
-  - DockOffset=max((containerGridWidth-DockRepeaterWidth-20)/2,0)
+  - DockOffset=max((containerGridWidth-DockRepeaterWidth+$WidgetsOverlap-20)/2,0)
 controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid@DockingStates
     styles:
@@ -128,7 +130,7 @@ controlStyles:
       - Height={{taskbarDock==`vertical`?skip():80}}
       - MaxHeight=80
       - HorizontalAlignment={{$TrayInFrame?`Left`:`Center`}}
-      - MinWidth={{$TrayInFrame?$DockOffset+DockRepeaterWidth-TrayInFrameWidth+20:skip()}}
+      - MinWidth={{$TrayInFrame?$DockOffset+DockRepeaterWidth-$WidgetsOverlap-TrayInFrameWidth+20:skip()}}
       - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
   - target: Grid#IconPanel > Image#Icon, Taskbar.TaskListLabeledButtonPanel#IconPanel > Image#Icon
     styles:
@@ -491,8 +493,9 @@ controlStyles:
       - Foreground=White
   - target: Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton
     styles:
-      - Margin={{$TrayInFrame?8+$DockOffset:-12}},{{$TrayInFrame?8:0}},{{$TrayInFrame?-(20+$DockOffset):0}},{{$TrayInFrame?2:0}}
+      - Margin={{$TrayInFrame?8+$DockOffset:-12}},{{$TrayInFrame?8:0}},{{$TrayInFrame?-(8+$DockOffset):0}},{{$TrayInFrame?2:0}}
       - // Where TrayInFrame is set, also moves the widgets by the dock offset, see the other items below.
+      - ActualWidth=>WidgetsWidth
   - target: SearchUx.SearchUI.SearchButtonControl > Grid > SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchButtonControl > Grid > SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Border#BackgroundElement, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Border#BackgroundElement
     styles:
       - Margin=0,5.5,0,5.5
@@ -555,14 +558,14 @@ controlStyles:
       - ActualWidth=>TrayInFrameWidth
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
-      - Margin={{$TrayInFrame?`0,-8,0,-2`:skip()}}
+      - Margin={{$TrayInFrame?0:skip()}},-8,{{$TrayInFrame?-$WidgetsOverlap:skip()}},-2
       - // Where TrayInFrame is set, keeps the repeater at the top of the frame, and the items take the root grid's vertical offset instead.
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
-      - MaxWidth={{$TrayInFrame?containerGridWidth-20:skip()}}
+      - MaxWidth={{$TrayInFrame?containerGridWidth-20+$WidgetsOverlap:skip()}}
       - ActualWidth=>DockRepeaterWidth
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
     styles:
-      - Margin={{$TrayInFrame?20+$DockOffset:skip()}},8,{{$TrayInFrame?-(20+$DockOffset):skip()}},2
+      - Margin={{$TrayInFrame?20+$DockOffset-$WidgetsOverlap:skip()}},8,{{$TrayInFrame?-(20+$DockOffset-$WidgetsOverlap):skip()}},2
       - // Moves each item by the dock offset. The negative right margin keeps the item's width, and so the repeater's, independent of the offset. Also replaces the gap Explorer adds before the tray.
   - target: :root > ScrollViewer > ScrollContentPresenter > Border
     styles:
@@ -584,8 +587,10 @@ styleConstants:
   - IconBorder= <LinearGradientBrush EndPoint="1,1" StartPoint="0,0"><GradientStop Color="#F5ffffff" Offset="0.0"/><GradientStop Color="#40ffffff" Offset="0.4"/><GradientStop Color="#20ffffff" Offset="0.6"/><GradientStop Color="#90ffffff" Offset="1.0"/></LinearGradientBrush>
   - // Builds where the tray is an item of the taskbar frame, with a horizontal taskbar. The frame stays at the taskbar's left edge and the repeater at the frame's top left corner there, since Explorer places the tray, its flyouts and the jump lists as if the repeater started there.
   - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
+  - // Where TrayInFrame is set and the widgets button is shown, how far the items after it reach back into its slot. This is part of the repeater's width but not of the dock's.
+  - WidgetsOverlap=(WidgetsWidth==``?0:WidgetsWidth>0?12:0)
   - // Where TrayInFrame is set, the dock's distance from the screen's left edge.
-  - DockOffset=max((containerGridWidth-DockRepeaterWidth-20)/2,0)
+  - DockOffset=max((containerGridWidth-DockRepeaterWidth+$WidgetsOverlap-20)/2,0)
 controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid@DockingStates
     styles:
@@ -602,7 +607,7 @@ controlStyles:
       - Height={{taskbarDock==`vertical`?skip():70}}
       - MaxHeight=80
       - HorizontalAlignment={{$TrayInFrame?`Left`:`Center`}}
-      - MinWidth={{$TrayInFrame?$DockOffset+DockRepeaterWidth-TrayInFrameWidth+20:skip()}}
+      - MinWidth={{$TrayInFrame?$DockOffset+DockRepeaterWidth-$WidgetsOverlap-TrayInFrameWidth+20:skip()}}
       - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
   - target: Grid#IconPanel > Image#Icon, Taskbar.TaskListLabeledButtonPanel#IconPanel > Image#Icon
     styles:
@@ -967,8 +972,9 @@ controlStyles:
       - Foreground=White
   - target: Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton
     styles:
-      - Margin={{$TrayInFrame?8+$DockOffset:-12}},{{$TrayInFrame?8:0}},{{$TrayInFrame?-(20+$DockOffset):0}},{{$TrayInFrame?2:0}}
+      - Margin={{$TrayInFrame?8+$DockOffset:-12}},{{$TrayInFrame?8:0}},{{$TrayInFrame?-(8+$DockOffset):0}},{{$TrayInFrame?2:0}}
       - // Where TrayInFrame is set, also moves the widgets by the dock offset, see the other items below.
+      - ActualWidth=>WidgetsWidth
   - target: SearchUx.SearchUI.SearchButtonControl > Grid > SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchButtonControl > Grid > SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Border#BackgroundElement, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Border#BackgroundElement
     styles:
       - Margin=0,5.5,0,5.5
@@ -1031,14 +1037,14 @@ controlStyles:
       - ActualWidth=>TrayInFrameWidth
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
-      - Margin={{$TrayInFrame?`0,-8,0,-2`:skip()}}
+      - Margin={{$TrayInFrame?0:skip()}},-8,{{$TrayInFrame?-$WidgetsOverlap:skip()}},-2
       - // Where TrayInFrame is set, keeps the repeater at the top of the frame, and the items take the root grid's vertical offset instead.
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
-      - MaxWidth={{$TrayInFrame?containerGridWidth-20:skip()}}
+      - MaxWidth={{$TrayInFrame?containerGridWidth-20+$WidgetsOverlap:skip()}}
       - ActualWidth=>DockRepeaterWidth
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
     styles:
-      - Margin={{$TrayInFrame?20+$DockOffset:skip()}},8,{{$TrayInFrame?-(20+$DockOffset):skip()}},2
+      - Margin={{$TrayInFrame?20+$DockOffset-$WidgetsOverlap:skip()}},8,{{$TrayInFrame?-(20+$DockOffset-$WidgetsOverlap):skip()}},2
       - // Moves each item by the dock offset. The negative right margin keeps the item's width, and so the repeater's, independent of the offset. Also replaces the gap Explorer adds before the tray.
   - target: :root > ScrollViewer > ScrollContentPresenter > Border
     styles:
@@ -1399,8 +1405,10 @@ styleConstants:
   - IconBorder=<LinearGradientBrush StartPoint="0.04,-0.14" EndPoint="1.22,1.10"><GradientStop Offset="0.18" Color="#4FFFFFFF"/><GradientStop Offset="0.34" Color="#661D1D1D"/><GradientStop Offset="0.63" Color="#00000000"/><GradientStop Offset="0.72" Color="#662D2D2D"/><GradientStop Offset="0.84" Color="#4FFFFFFF"/></LinearGradientBrush>
   - // Builds where the tray is an item of the taskbar frame, with a horizontal taskbar. The frame stays at the taskbar's left edge and the repeater at the frame's top left corner there, since Explorer places the tray, its flyouts and the jump lists as if the repeater started there.
   - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
+  - // Where TrayInFrame is set and the widgets button is shown, how far the items after it reach back into its slot. This is part of the repeater's width but not of the dock's.
+  - WidgetsOverlap=(WidgetsWidth==``?0:WidgetsWidth>0?12:0)
   - // Where TrayInFrame is set, the dock's distance from the screen's left edge.
-  - DockOffset=max((containerGridWidth-DockRepeaterWidth-20)/2,0)
+  - DockOffset=max((containerGridWidth-DockRepeaterWidth+$WidgetsOverlap-20)/2,0)
 controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid@DockingStates
     styles:
@@ -1417,7 +1425,7 @@ controlStyles:
       - Height={{taskbarDock==`vertical`?skip():80}}
       - MaxHeight=80
       - HorizontalAlignment={{$TrayInFrame?`Left`:`Center`}}
-      - MinWidth={{$TrayInFrame?$DockOffset+DockRepeaterWidth-TrayInFrameWidth+20:skip()}}
+      - MinWidth={{$TrayInFrame?$DockOffset+DockRepeaterWidth-$WidgetsOverlap-TrayInFrameWidth+20:skip()}}
       - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
   - target: Grid#IconPanel > Image#Icon, Taskbar.TaskListLabeledButtonPanel#IconPanel > Image#Icon
     styles:
@@ -1780,8 +1788,9 @@ controlStyles:
       - Foreground=White
   - target: Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton
     styles:
-      - Margin={{$TrayInFrame?8+$DockOffset:-12}},{{$TrayInFrame?8:0}},{{$TrayInFrame?-(20+$DockOffset):0}},{{$TrayInFrame?2:0}}
+      - Margin={{$TrayInFrame?8+$DockOffset:-12}},{{$TrayInFrame?8:0}},{{$TrayInFrame?-(8+$DockOffset):0}},{{$TrayInFrame?2:0}}
       - // Where TrayInFrame is set, also moves the widgets by the dock offset, see the other items below.
+      - ActualWidth=>WidgetsWidth
   - target: SearchUx.SearchUI.SearchButtonControl > Grid > SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchButtonControl > Grid > SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Border#BackgroundElement, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Border#BackgroundElement
     styles:
       - Margin=0,5.5,0,5.5
@@ -1844,14 +1853,14 @@ controlStyles:
       - ActualWidth=>TrayInFrameWidth
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
-      - Margin={{$TrayInFrame?`0,-8,0,-2`:skip()}}
+      - Margin={{$TrayInFrame?0:skip()}},-8,{{$TrayInFrame?-$WidgetsOverlap:skip()}},-2
       - // Where TrayInFrame is set, keeps the repeater at the top of the frame, and the items take the root grid's vertical offset instead.
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
-      - MaxWidth={{$TrayInFrame?containerGridWidth-20:skip()}}
+      - MaxWidth={{$TrayInFrame?containerGridWidth-20+$WidgetsOverlap:skip()}}
       - ActualWidth=>DockRepeaterWidth
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
     styles:
-      - Margin={{$TrayInFrame?20+$DockOffset:skip()}},8,{{$TrayInFrame?-(20+$DockOffset):skip()}},2
+      - Margin={{$TrayInFrame?20+$DockOffset-$WidgetsOverlap:skip()}},8,{{$TrayInFrame?-(20+$DockOffset-$WidgetsOverlap):skip()}},2
       - // Moves each item by the dock offset. The negative right margin keeps the item's width, and so the repeater's, independent of the offset. Also replaces the gap Explorer adds before the tray.
   - target: :root > ScrollViewer > ScrollContentPresenter > Border
     styles:
@@ -1873,8 +1882,10 @@ styleConstants:
   - IconBorder=<LinearGradientBrush StartPoint="0.04,-0.14" EndPoint="1.22,1.10"><GradientStop Offset="0.18" Color="#4FFFFFFF"/><GradientStop Offset="0.34" Color="#661D1D1D"/><GradientStop Offset="0.63" Color="#00000000"/><GradientStop Offset="0.72" Color="#662D2D2D"/><GradientStop Offset="0.84" Color="#4FFFFFFF"/></LinearGradientBrush>
   - // Builds where the tray is an item of the taskbar frame, with a horizontal taskbar. The frame stays at the taskbar's left edge and the repeater at the frame's top left corner there, since Explorer places the tray, its flyouts and the jump lists as if the repeater started there.
   - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
+  - // Where TrayInFrame is set and the widgets button is shown, how far the items after it reach back into its slot. This is part of the repeater's width but not of the dock's.
+  - WidgetsOverlap=(WidgetsWidth==``?0:WidgetsWidth>0?12:0)
   - // Where TrayInFrame is set, the dock's distance from the screen's left edge.
-  - DockOffset=max((containerGridWidth-DockRepeaterWidth-20)/2,0)
+  - DockOffset=max((containerGridWidth-DockRepeaterWidth+$WidgetsOverlap-20)/2,0)
 controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid@DockingStates
     styles:
@@ -1891,7 +1902,7 @@ controlStyles:
       - Height={{taskbarDock==`vertical`?skip():70}}
       - MaxHeight=80
       - HorizontalAlignment={{$TrayInFrame?`Left`:`Center`}}
-      - MinWidth={{$TrayInFrame?$DockOffset+DockRepeaterWidth-TrayInFrameWidth+20:skip()}}
+      - MinWidth={{$TrayInFrame?$DockOffset+DockRepeaterWidth-$WidgetsOverlap-TrayInFrameWidth+20:skip()}}
       - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
   - target: Grid#IconPanel > Image#Icon, Taskbar.TaskListLabeledButtonPanel#IconPanel > Image#Icon
     styles:
@@ -2256,8 +2267,9 @@ controlStyles:
       - Foreground=White
   - target: Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton
     styles:
-      - Margin={{$TrayInFrame?8+$DockOffset:-12}},{{$TrayInFrame?8:0}},{{$TrayInFrame?-(20+$DockOffset):0}},{{$TrayInFrame?2:0}}
+      - Margin={{$TrayInFrame?8+$DockOffset:-12}},{{$TrayInFrame?8:0}},{{$TrayInFrame?-(8+$DockOffset):0}},{{$TrayInFrame?2:0}}
       - // Where TrayInFrame is set, also moves the widgets by the dock offset, see the other items below.
+      - ActualWidth=>WidgetsWidth
   - target: SearchUx.SearchUI.SearchButtonControl > Grid > SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchButtonControl > Grid > SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Border#BackgroundElement, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Border#BackgroundElement
     styles:
       - Margin=0,5.5,0,5.5
@@ -2320,14 +2332,14 @@ controlStyles:
       - ActualWidth=>TrayInFrameWidth
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
-      - Margin={{$TrayInFrame?`0,-8,0,-2`:skip()}}
+      - Margin={{$TrayInFrame?0:skip()}},-8,{{$TrayInFrame?-$WidgetsOverlap:skip()}},-2
       - // Where TrayInFrame is set, keeps the repeater at the top of the frame, and the items take the root grid's vertical offset instead.
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
-      - MaxWidth={{$TrayInFrame?containerGridWidth-20:skip()}}
+      - MaxWidth={{$TrayInFrame?containerGridWidth-20+$WidgetsOverlap:skip()}}
       - ActualWidth=>DockRepeaterWidth
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
     styles:
-      - Margin={{$TrayInFrame?20+$DockOffset:skip()}},8,{{$TrayInFrame?-(20+$DockOffset):skip()}},2
+      - Margin={{$TrayInFrame?20+$DockOffset-$WidgetsOverlap:skip()}},8,{{$TrayInFrame?-(20+$DockOffset-$WidgetsOverlap):skip()}},2
       - // Moves each item by the dock offset. The negative right margin keeps the item's width, and so the repeater's, independent of the offset. Also replaces the gap Explorer adds before the tray.
   - target: :root > ScrollViewer > ScrollContentPresenter > Border
     styles:
