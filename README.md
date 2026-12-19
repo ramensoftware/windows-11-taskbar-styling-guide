@@ -252,7 +252,7 @@ Taskbar Styler mod. The following themes are available:
 | [One UI 8.5](Themes/One%20UI%208.5/README.md) | [![One UI 8.5](Themes/One%20UI%208.5/screenshot.png)](Themes/One%20UI%208.5/screenshot.png)
 | [NotchDock](Themes/NotchDock/README.md) | [![NotchDock](Themes/NotchDock/screenshot.png)](Themes/NotchDock/screenshot.png)
 | [LumiPill](Themes/LumiPill/README.md) | [![LumiPill](Themes/LumiPill/screenshot.png)](Themes/LumiPill/screenshot.png)
-| [DarkGlassDock](Themes/DarkGlassDock/README.md) | [![DarkGlassDock](Themes/DarkGlassDock/screenshot5.png)](Themes/DarkGlassDock/screenshot5.png)
+| [DarkGlassDock](Themes/DarkGlassDock/README.md) | [![DarkGlassDock](Themes/DarkGlassDock/screenshot.png)](Themes/DarkGlassDock/screenshot.png)
 
 ### Customizing a theme
 

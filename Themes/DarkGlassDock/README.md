@@ -4,10 +4,10 @@
 
 A dark Liquid Glass floating dock and separated system tray theme for Windows 11 Taskbar Styler, with muted gradient glass borders and matching styling for the hidden icons menu, volume and brightness OSD, hover thumbnails, and language switcher.
 
-![Screenshot](screenshot.png) \
-![Screenshot](screenshot2.png) \
-![Screenshot](screenshot3.png) \
-![Screenshot](screenshot4.png)
+![Screenshot](screenshot-blue-wallpaper.png) \
+![Screenshot](screenshot-warm-wallpaper.png) \
+![Screenshot](screenshot-desktop-dark-wallpaper.png) \
+![Screenshot](screenshot-desktop-bright-wallpaper.png)
 
 ## Features
 
