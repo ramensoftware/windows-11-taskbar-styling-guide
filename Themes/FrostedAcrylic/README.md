@@ -111,10 +111,10 @@ controlStyles:
     styles:
       - Width=Auto
       - HorizontalAlignment=Stretch
-      - Margin=$SideMargin,{{$TrayInFrame?0:2}},$SideMargin,{{$TrayInFrame?0:3}}
+      - Margin={{$TrayInFrame?0:`$SideMargin,2,$SideMargin,3`}}
       - BorderThickness={{$TrayInFrame?0:`$BorderThickness`}}
       - BorderBrush:={{$TrayInFrame?skip():`$BorderBrush`}}
-      - CornerRadius=$CornerRadius
+      - CornerRadius={{$TrayInFrame?0:$CornerRadius}}
       - Background:={{$TrayInFrame?skip():`$Background`}}
       - Padding=0
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
@@ -124,8 +124,8 @@ controlStyles:
       - BorderThickness={{$TrayInFrame?`$BorderThickness`:skip()}}
       - BorderBrush:={{$TrayInFrame?`$BorderBrush`:skip()}}
       - CornerRadius={{$TrayInFrame?`$CornerRadius`:skip()}}
-      - Margin={{$TrayInFrame?`0,2,0,3`:skip()}}
-      - // Draws the root grid's background and border where TrayInFrame is set, since a border on the root grid would offset the repeater, and an auto-hidden taskbar doesn't come back on hover while the root grid has vertical margins.
+      - Margin={{$TrayInFrame?`$SideMargin,2,$SideMargin,3`:skip()}}
+      - // Draws the root grid's background and border where TrayInFrame is set, since a border on the root grid would offset the repeater, and an auto-hidden taskbar doesn't come back on hover where the root grid has margins or rounded corners.
   - target: Taskbar.TaskbarBackground#BackgroundControl > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Shapes.Rectangle#BackgroundFill
     styles:
       - Visibility=Collapsed
@@ -168,7 +168,7 @@ controlStyles:
       - VerticalAlignment=Center
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
-      - Margin={{$TrayInFrame?-($SideMargin):skip()}},0,{{$SideMargin}},5
+      - Margin={{$TrayInFrame?0:skip()}},0,{{2*$SideMargin}},5
       - // Where TrayInFrame is set, keeps the repeater at the frame's top left corner with the background's size, and the items take the background's offset instead.
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.AugmentedEntryPointButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
     styles:

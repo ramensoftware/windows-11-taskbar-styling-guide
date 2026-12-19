@@ -116,7 +116,8 @@ controlStyles:
     styles:
       - Grid.Column=1
       - Width={{taskbarDock==`vertical`?skip():$TrayInFrame?`Auto`:$TaskbarFrameWidth}}
-      - MinWidth={{$TrayInFrame?max((containerGridWidth-$TaskbarFrameWidth)/2,0)+$TaskbarFrameWidth:skip()}}
+      - MinWidth={{$TrayInFrame?max(containerGridWidth,$TaskbarFrameWidth):skip()}}
+      - // Spans the taskbar, so that an auto-hidden taskbar comes back wherever the pointer reaches the screen edge.
       - Height={{taskbarDock==`vertical`?skip():($TaskbarHeight+$BottomGap)}}
       - MinHeight={{$TaskbarHeight+$BottomGap}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:`Center`}}
@@ -131,7 +132,7 @@ controlStyles:
       - BorderBrush:={{$TrayInFrame?`$LiquidBorder`:skip()}}
       - BorderThickness={{$TrayInFrame?`0.5,1,0.5,1`:skip()}}
       - CornerRadius={{$TrayInFrame?$GlobalRadius:skip()}}
-      - Margin={{$TrayInFrame?max((containerGridWidth-$TaskbarFrameWidth)/2,0):skip()}},0,0,$BottomGap
+      - Margin={{$TrayInFrame?max((containerGridWidth-$TaskbarFrameWidth)/2,0):skip()}},0,{{$TrayInFrame?max((containerGridWidth-$TaskbarFrameWidth)/2,0):skip()}},$BottomGap
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle
     styles:
       - Visibility=Collapsed

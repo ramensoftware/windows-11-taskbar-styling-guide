@@ -326,8 +326,8 @@ controlStyles:
       - HorizontalAlignment={{$TrayInFrame?`Left`:`Center`}}
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - Padding={{$TrayInFrame?0:`1,0,1,0`}}
-      - MinWidth={{$TrayInFrame?$DockOffset+$DockWidth:skip()}}
-      - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
+      - MinWidth={{$TrayInFrame?containerGridWidth:skip()}}
+      - // Spans the taskbar, so that an auto-hidden taskbar comes back wherever the pointer reaches the screen edge.
       - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
       - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid
@@ -393,7 +393,7 @@ controlStyles:
       - BorderBrush:={{$TrayInFrame?`$BorderBrush`:skip()}}
       - BorderThickness={{$TrayInFrame?$BorderThickness:skip()}}
       - CornerRadius={{$TrayInFrame?10:skip()}}
-      - Margin={{$TrayInFrame?$DockOffset:skip()}},0,{{$TrayInFrame?max(FrostyRepeaterWidth-$DockOffset-$DockWidth,0):skip()}},4
+      - Margin={{$TrayInFrame?$DockOffset:skip()}},0,{{$TrayInFrame?max(containerGridWidth-$DockOffset-$DockWidth,0):skip()}},4
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
     styles:
       - Visibility=Collapsed

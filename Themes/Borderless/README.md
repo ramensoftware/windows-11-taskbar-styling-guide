@@ -70,7 +70,8 @@ controlStyles:
     styles:
       - Width={{taskbarDock==`vertical`?$TaskbarFrameHeight:$TrayInFrame?`Auto`:$TaskbarFrameWidth}}
       - MaxWidth={{taskbarDock==`vertical`?skip():$TrayInFrame?skip():$TaskbarFrameWidth}}
-      - MinWidth={{$TrayInFrame?max((containerGridWidth-$TaskbarFrameWidth)/2,0)+$TaskbarFrameWidth:skip()}}
+      - MinWidth={{$TrayInFrame?max(containerGridWidth,$TaskbarFrameWidth):skip()}}
+      - // Spans the taskbar, so that an auto-hidden taskbar comes back wherever the pointer reaches the screen edge.
       - Height={{taskbarDock==`vertical`?($VerticalTrayInFrame?min((containerGridHeight+$TaskbarFrameWidth)/2,containerGridHeight):min($TaskbarFrameWidth,containerGridHeight)):$TaskbarFrameHeight}}
       - // Where VerticalTrayInFrame is set, the frame reaches from the top edge to the bar's bottom.
       - VerticalAlignment={{$VerticalTrayInFrame?`Top`:skip()}}
@@ -88,7 +89,7 @@ controlStyles:
   - target: Taskbar.TaskbarFrame > Windows.UI.Xaml.Controls.Grid#RootGrid > Taskbar.TaskbarBackground#BackgroundControl
     styles:
       - CornerRadius=6
-      - Margin={{$TrayInFrame?max((containerGridWidth-$TaskbarFrameWidth)/2,0)+2:2}},{{$VerticalTrayInFrame?max((containerGridHeight-$TaskbarFrameWidth)/2,0)+2:2}},2,2
+      - Margin={{$TrayInFrame?max((containerGridWidth-$TaskbarFrameWidth)/2,0)+2:2}},{{$VerticalTrayInFrame?max((containerGridHeight-$TaskbarFrameWidth)/2,0)+2:2}},{{$TrayInFrame?max((containerGridWidth-$TaskbarFrameWidth)/2,0)+2:2}},2
   - target: Windows.UI.Xaml.Shapes.Rectangle#BackgroundStroke
     styles:
       - Visibility=Collapsed

@@ -435,7 +435,7 @@ controlStyles:
       - Background:={{$TrayInFrame?`$ThemeLayer`:skip()}}
       - CornerRadius={{$TrayInFrame?$OuterRadius:skip()}}
       - BorderThickness={{$TrayInFrame?1:skip()}}
-      - Margin={{$TrayInFrame?8:skip()}},3,{{$TrayInFrame?TrayInFrameWidth-4:skip()}},3
+      - Margin={{$TrayInFrame?8:skip()}},3,{{$TrayInFrame?max(containerGridWidth-DockRepeaterWidth+TrayInFrameWidth-4,0):skip()}},3
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
     styles:
       - Visibility=Collapsed
@@ -466,6 +466,8 @@ controlStyles:
       - Background:={{$TrayInFrame?skip():`$ThemeLayer`}}
       - BorderThickness={{$TrayInFrame?0:1}}
       - HorizontalAlignment=Left
+      - MinWidth={{$TrayInFrame?containerGridWidth:skip()}}
+      - // Spans the taskbar, so that an auto-hidden taskbar comes back wherever the pointer reaches the screen edge.
       - // BorderBrush:=$ThemeOutBorder
       - // Taskbar Task Region Frame(Task list + search area + Start button Region grid) > Background
   - target: TextBlock#InnerTextBlock[Text=], TextBlock#InnerTextBlock[Text=]

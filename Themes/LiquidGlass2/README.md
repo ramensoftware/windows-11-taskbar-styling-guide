@@ -201,7 +201,7 @@ controlStyles:
       - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground
     styles:
-      - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?max($DockOffset+$WidgetW-$PillPad,0):-40}},0,{{$TrayInFrame?max($TrayW+$PillGap,0):-40}},{{$TrayInFrame?6:0}}
+      - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?max($DockOffset+$WidgetW-$PillPad,0):-40}},0,{{$TrayInFrame?max(containerGridWidth-$DockOffset-RepeaterWidth-$PillPad-$PillGap,0)+max($TrayW+$PillGap,0):-40}},{{$TrayInFrame?6:0}}
       - Shadow:=<ThemeShadow />
       - Translation={{$TrayInFrame?`0,0,56`:`0,0,0`}}
       - CornerRadius={{$TrayInFrame?($PillHeight/4)*2:skip()}}
@@ -227,8 +227,8 @@ controlStyles:
     styles:
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:`Center`}}
-      - MinWidth={{$TrayInFrame?min($DockOffset+RepeaterWidth+$PillPad+$PillGap,containerGridWidth):skip()}}
-      - // Makes room for the dock background and the tray, since the item offsets below aren't part of the repeater's width.
+      - MinWidth={{$TrayInFrame?containerGridWidth:skip()}}
+      - // Spans the taskbar, so that an auto-hidden taskbar comes back wherever the pointer reaches the screen edge.
       - MaxWidth={{$TrayInFrame?containerGridWidth:containerGridWidth>0?max(containerGridWidth-2*(trayWidth+50),100):`Infinity`}}
       - Grid.Column=1
       - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>

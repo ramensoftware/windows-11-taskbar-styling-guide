@@ -73,7 +73,7 @@ styleConstants:
 controlStyles:
   - target: Grid#RootGrid > Taskbar.TaskbarBackground
     styles:
-      - Margin={{$TrayInFrame?$DockOffset:-20}},0,{{$TrayInFrame?max(SurfaceRepeaterWidth-$DockOffset-(SurfaceRepeaterWidth-TrayInFrameWidth+20),0):-20}},{{$TrayInFrame?10:0}}
+      - Margin={{$TrayInFrame?$DockOffset:-20}},0,{{$TrayInFrame?max(containerGridWidth-$DockOffset-(SurfaceRepeaterWidth-TrayInFrameWidth+40),0):-20}},{{$TrayInFrame?10:0}}
   - target: Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
       - CornerRadius=20
@@ -94,8 +94,8 @@ controlStyles:
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - Height={{taskbarDock==`vertical`?skip():70}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:`Center`}}
-      - MinWidth={{$TrayInFrame?max($DockOffset+(SurfaceRepeaterWidth-TrayInFrameWidth+40),SurfaceRepeaterWidth+20):skip()}}
-      - // Makes room for the dock background, since the item offset below and the 20 before the tray aren't part of the repeater's width.
+      - MinWidth={{$TrayInFrame?containerGridWidth:skip()}}
+      - // Spans the taskbar, so that an auto-hidden taskbar comes back wherever the pointer reaches the screen edge.
       - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
       - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
