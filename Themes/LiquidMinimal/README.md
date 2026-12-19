@@ -4,7 +4,7 @@ A floating obsidian liquid-glass dock theme that dynamically adapts to your Wind
 
 **Author**: [nyaa666](https://github.com/nyaa666)
 
-![LiquidMinimal preview](screenshot.png)
+![LiquidMinimal preview](screenshot-large.png)
 
 ![LiquidMinimal Suite Showcase](showcase.png)
 
