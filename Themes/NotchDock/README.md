@@ -70,12 +70,12 @@ styleConstants:
   - MinimumNotchGap=12
   - NestedTray=(taskbarDock==`vertical`?0:EmbeddedWidth==``?0:IslandSpan==``?0:RepeaterSpan==``?0:dockH==``?0:EmbeddedWidth>0)
   - DockInset=(dockH*2.1875)
-  - AppSpan=max(RepeaterSpan-EmbeddedWidth-$NativeTraySpacing,0)
+  - AppSpan=max(RepeaterSpan-EmbeddedWidth,0)
   - DockSpan=($AppSpan+2*$DockInset)
   - // TrayGap is used in styles only. A constant that refers to it keeps the theme's value when TrayGap is set in the mod settings.
   - DockCenter=((IslandSpan-$DockSpan)/2)
   - DockRoom=(IslandSpan-EmbeddedWidth-$DockSpan-$MinimumNotchGap)
-  - TrayRoom=(IslandSpan-RepeaterSpan+$NativeTraySpacing-$DockInset)
+  - TrayRoom=(IslandSpan-RepeaterSpan-$DockInset)
 controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid@DockingStates
     styles:
@@ -106,7 +106,7 @@ controlStyles:
       - ActualWidth=>RepeaterSpan
       - HorizontalAlignment={{$NestedTray?`Left`:skip()}}
       - Margin={{$NestedTray?0:skip()}}
-      - MaxWidth={{$NestedTray?max(EmbeddedWidth+$NativeTraySpacing,IslandSpan-2*$DockInset-$TrayGap-$MinimumNotchGap):skip()}}
+      - MaxWidth={{$NestedTray?max(EmbeddedWidth,IslandSpan-2*$DockInset-$TrayGap-$MinimumNotchGap-$NativeTraySpacing):skip()}}
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement
     styles:
       - Margin={{$NestedTray?max(min($DockCenter,$DockRoom-$TrayGap),0)+$DockInset:skip()}},0,{{-max(min($DockCenter,$DockRoom-$TrayGap),0)-$DockInset}},0
@@ -119,7 +119,8 @@ controlStyles:
       - Width={{taskbarDock==`vertical`?skip():$NestedTray?skip():`Auto`}}
       - HorizontalAlignment={{taskbarDock==`vertical`?skip():$NestedTray?skip():`Right`}}
       - RequestedTheme={{taskbarDock==`vertical`?skip():`Dark`}}
-      - Margin={{taskbarDock==`vertical`?skip():$NestedTray?$TrayRoom-$TrayGap-max(min($DockCenter,$DockRoom-$TrayGap),0):0}},$Headroom,{{$NestedTray?$NativeTraySpacing-$TrayRoom+$TrayGap+max(min($DockCenter,$DockRoom-$TrayGap),0):$TrayGap}},0
+      - Margin={{taskbarDock==`vertical`?skip():$NestedTray?$TrayRoom-$TrayGap-max(min($DockCenter,$DockRoom-$TrayGap),0):0}},$Headroom,{{$NestedTray?-($TrayRoom-$TrayGap-max(min($DockCenter,$DockRoom-$TrayGap),0)):$TrayGap}},0
+      - // Where NestedTray is set, moves the tray into its notch. The negative right margin keeps the move out of the repeater's width.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
       - Padding={{taskbarDock==`vertical`?skip():$NestedTray?0:$DockInset}},$Headroom,{{$NestedTray?0:$DockInset}},0
