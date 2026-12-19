@@ -48,8 +48,9 @@ styleConstants:
   - 'LGAccent=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="{ThemeResource SystemAccentColorDark2}" Offset="0.0"/><GradientStop Color="{ThemeResource SystemAccentColor}" Offset="0.5"/><GradientStop Color="{ThemeResource SystemAccentColorLight2}" Offset="1.0"/></LinearGradientBrush>'
   - 'LGInactiveDot=<SolidColorBrush Color="#FFFFFFFF" Opacity="0.55"/>'
   - 'TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)'
-  - 'DockOffset=(DockNativeAlignment==`Left`?0:max(min((DockContainerWidth-DockRepeaterWidth-6+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-6),0))'
-  - 'TrayGap=max(DockNativeAlignment==`Left`?DockContainerWidth-DockRepeaterWidth-6:(DockContainerWidth-DockRepeaterWidth-6-TrayInFrameWidth)/2,0)'
+  - // Where TrayInFrame is set, the distance of the dock (the buttons and 6 on each side) from the screen's left edge.
+  - 'DockOffset=(DockNativeAlignment==`Left`?0:max(min((DockContainerWidth-DockRepeaterWidth-12+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-12),0))'
+  - 'TrayGap=max(DockNativeAlignment==`Left`?DockContainerWidth-DockRepeaterWidth-12:(DockContainerWidth-DockRepeaterWidth-12-TrayInFrameWidth)/2,0)'
   - 'LGStartDivider=<LinearGradientBrush Opacity="0.45" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#00FFFFFF" Offset="0.22"/><GradientStop Color="#CCFFFFFF" Offset="0.28"/><GradientStop Color="{ThemeResource SystemAccentColorLight1}" Offset="0.50"/><GradientStop Color="#CCFFFFFF" Offset="0.72"/><GradientStop Color="#00FFFFFF" Offset="0.78"/></LinearGradientBrush>'
 controlStyles:
   - target: 'Taskbar.TaskbarFrame > Grid#RootGrid@DockingStates'
@@ -75,7 +76,7 @@ controlStyles:
   - target: 'Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton'
     styles:
       - 'Margin={{DockNativeAlignment==`Left`?-DockWidgetsWidth:$TrayInFrame?6+$DockOffset:skip()}},{{$TrayInFrame?$DockTopGap:0}},{{DockNativeAlignment==`Left`?0:$TrayInFrame?-(6+$DockOffset):skip()}},{{$TrayInFrame?$DockBottomGap:0}}'
-      - 'RenderTransform:=<TranslateTransform X="{{DockNativeAlignment==`Left`?DockContainerWidth-($TrayInFrame?DockRepeaterWidth:DockFrameWidth):skip()}}" />'
+      - 'RenderTransform:=<TranslateTransform X="{{DockNativeAlignment==`Left`?DockContainerWidth-($TrayInFrame?DockRepeaterWidth+6:DockFrameWidth):skip()}}" />'
   - target: 'Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel'
     styles:
       - 'ActualWidth=>DockWidgetsWidth'
@@ -104,6 +105,8 @@ controlStyles:
     styles:
       - 'Margin={{$TrayInFrame?0:skip()}},0,0,0'
       - 'HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}'
+      - 'MaxWidth={{$TrayInFrame?DockContainerWidth-6:skip()}}'
+      - // Keeps room for the 6 before the tray, which isn't part of the repeater's width, so that the tray stays on the screen.
       - 'ActualWidth=>DockRepeaterWidth'
   - target: 'Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton'
     styles:
@@ -115,7 +118,7 @@ controlStyles:
       - BorderThickness=1
       - CornerRadius=18
       - BackgroundSizing=InnerBorderEdge
-      - 'Margin={{$TrayInFrame?$DockOffset:-6}},{{$TrayInFrame?$DockTopGap:0}},{{$TrayInFrame?max(DockContainerWidth-$DockOffset-DockRepeaterWidth+TrayInFrameWidth-6,0):-6}},{{$TrayInFrame?$DockBottomGap:0}}'
+      - 'Margin={{$TrayInFrame?$DockOffset:-6}},{{$TrayInFrame?$DockTopGap:0}},{{$TrayInFrame?max(DockContainerWidth-$DockOffset-DockRepeaterWidth+TrayInFrameWidth-12,0):-6}},{{$TrayInFrame?$DockBottomGap:0}}'
   - target: 'Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill'
     styles:
       - Visibility=Collapsed
@@ -125,7 +128,8 @@ controlStyles:
   - target: 'Taskbar.TaskbarExtensionElement > ContentPresenter > SystemTray.SystemTrayFrame'
     styles:
       - 'ActualWidth=>TrayInFrameWidth'
-      - 'Margin={{taskbarDock==`vertical`?skip():6+$TrayGap}},0,{{taskbarDock==`vertical`?skip():-$TrayGap}},0'
+      - 'Margin={{taskbarDock==`vertical`?skip():6+$TrayGap}},0,{{taskbarDock==`vertical`?skip():-(6+$TrayGap)}},0'
+      - // Moves the tray to the screen edge. The negative right margin keeps the move out of the space the taskbar uses to decide what fits.
   - target: Taskbar.TaskbarExtensionElement
     styles:
       - 'Margin={{$TrayInFrame?6+$DockOffset:skip()}},0,{{$TrayInFrame?-(6+$DockOffset):skip()}},0'
