@@ -427,7 +427,7 @@ controlStyles:
       - BackgroundTransition:=<BrushTransition Duration="$FadeSpeed" />
 # Search Button
 # NOTE: Must come before the Search Bar, otherwise it'll override this (they're the same target)
-  - target: SearchUx.SearchUI.SearchButtonRootGrid > Grid > Border, SearchUx.SearchUI.SearchButtonRootGrid > Border
+  - target: SearchUx.SearchUI.SearchButtonRootGrid > Grid > Border, SearchUx.SearchUI.SearchButtonRootGrid > Border, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Border, ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid > Grid#PillWidthDriver > Border#PillChrome
     styles:
       - CornerRadius=$bcr
       - BorderThickness=$bbt
@@ -1005,7 +1005,7 @@ controlStyles:
       - BackgroundTransition:=<BrushTransition Duration="$FadeSpeed" />
 # Search Button
 # NOTE: Must come before the Search Bar, otherwise it'll override this (they're the same target)
-  - target: SearchUx.SearchUI.SearchButtonRootGrid > Grid > Border, SearchUx.SearchUI.SearchButtonRootGrid > Border
+  - target: SearchUx.SearchUI.SearchButtonRootGrid > Grid > Border, SearchUx.SearchUI.SearchButtonRootGrid > Border, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Border, ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid > Grid#PillWidthDriver > Border#PillChrome
     styles:
       - CornerRadius=$bcr
       - BorderThickness=$bbt
@@ -1515,7 +1515,7 @@ controlStyles:
       - BackgroundTransition:=<BrushTransition Duration="$FadeSpeed" />
 # Search Button
 # NOTE: Must come before the Search Bar, otherwise it'll override this (they're the same target)
-  - target: SearchUx.SearchUI.SearchButtonRootGrid > Grid > Border, SearchUx.SearchUI.SearchButtonRootGrid > Border
+  - target: SearchUx.SearchUI.SearchButtonRootGrid > Grid > Border, SearchUx.SearchUI.SearchButtonRootGrid > Border, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Border, ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid > Grid#PillWidthDriver > Border#PillChrome
     styles:
       - CornerRadius=$bcr
       - BorderThickness=$bbt
@@ -1983,7 +1983,7 @@ controlStyles:
     styles:
       - Margin=0,0,$WidgetGap57,0
 # Start Menu/Seearch/Task View Button Icons
-  - target: Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon
+  - target: Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Grid > ContentPresenter#IconElement > Microsoft.UI.Xaml.Controls.AnimatedIcon
     styles:
       - Width=16
       - Height=16
@@ -1991,6 +1991,10 @@ controlStyles:
   - target: SearchUx.SearchUI.SearchButtonRootGrid[Width=220] > Grid > Border, SearchUx.SearchUI.SearchButtonRootGrid[Width=220] > Border
     styles:
       - Margin=0,-4,0,-4
+# Search Box Height Fix (newer search)
+  - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid > Grid#PillWidthDriver > Border#PillChrome
+    styles:
+      - Margin=0,-2,0,-2
 # Search Pill Height Fix
   - target: SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Grid > Border#SearchPillBackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Border#SearchPillBackgroundElement
     styles:

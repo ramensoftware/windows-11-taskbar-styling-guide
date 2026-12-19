@@ -114,10 +114,12 @@ controlStyles:
     styles:
       - MaxWidth={{$TrayInFrame?skip():containerGridWidth>0?min($TaskbarFrameMaxWidth,containerGridWidth):$TaskbarFrameMaxWidth}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
-      - MinWidth={{$TrayInFrame?$DockOffset+20+WGRepeaterWidth-TrayInFrameWidth-0:skip()}}
+      - MinWidth={{$TrayInFrame?$DockOffset+20+WGRepeaterWidth:skip()}}
       - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - Grid.Column=1
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
       - Margin={{$TrayInFrame?0:10}},2,0,2
@@ -129,9 +131,10 @@ controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
       - Background:={{$TrayInFrame?`$Background`:skip()}}
-      - BorderThickness={{$TrayInFrame?`0.5,1,0,1`:skip()}}
-      - CornerRadius={{$TrayInFrame?`$CornerRadius,0,0,$CornerRadius`:skip()}}
-      - Margin={{$TrayInFrame?10+$DockOffset:skip()}},0,{{$TrayInFrame?max(TrayInFrameWidth-20-$DockOffset,0):skip()}},0
+      - BorderThickness={{$TrayInFrame?`$BorderThickness`:skip()}}
+      - CornerRadius={{$TrayInFrame?`$CornerRadius`:skip()}}
+      - Margin={{$TrayInFrame?10+$DockOffset:skip()}},0,0,0
+      - // Where TrayInFrame is set, also covers the tray, which has no background of its own there. With a background each, layout rounding leaves a gap or a step between them.
   - target: Taskbar.TaskbarBackground#BackgroundControl > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Shapes.Rectangle#BackgroundFill
     styles:
       - Visibility=Collapsed
@@ -157,7 +160,7 @@ controlStyles:
     styles:
       - Margin=0,2,0,2
       - Padding=0,0,8,0
-      - Background:=$Background
+      - Background:={{$TrayInFrame?`Transparent`:`$Background`}}
       - //BorderBrush:=$BorderBrush
       - BorderThickness=0,1,0.5,1
       - CornerRadius=0,$CornerRadius,$CornerRadius,0
@@ -225,7 +228,7 @@ controlStyles:
       - BorderThickness=$BorderThickness
       - BorderBrush:=$BorderBrush
       - Background:=$Background
-  - target: TextBlock#SearchBoxTextBlock
+  - target: TextBlock#SearchBoxTextBlock, ComposerTaskbarUX.SystemComposerEntryButton > * > TextBlock#PlaceholderTextBlock
     styles:
       - Text=Search
       - FontSize=10
@@ -285,6 +288,11 @@ controlStyles:
       - BorderThickness=$ElementBorderThickness
       - MaxWidth:=100
       - Width=Auto
+  - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid > Grid#PillWidthDriver > Border#PillChrome
+    styles:
+      - BorderBrush:=$ElementBorderBrush
+      - CornerRadius=$ElementCornerRadius
+      - BorderThickness=$ElementBorderThickness
   - target: Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel
     styles:
       - RenderTransform:=<TranslateTransform X="0" Y="0" />
@@ -294,7 +302,7 @@ controlStyles:
       - BorderBrush:=$BorderBrush
       - BorderThickness:=$BorderThickness
       - CornerRadius=12
-  - target: SearchUx.SearchUI.SearchButtonControl
+  - target: SearchUx.SearchUI.SearchButtonControl, ComposerTaskbarUX.SystemComposerEntryButton
     styles:
       - MaxWidth:=300
       - MinWidth:=10
@@ -396,6 +404,8 @@ controlStyles:
       - MinWidth={{$TrayInFrame?$DockOffset+20+WGRepeaterWidth-TrayInFrameWidth-3:skip()}}
       - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
       - Margin={{$TrayInFrame?0:10}},2,{{$TrayInFrame?0:3}},2
@@ -492,7 +502,7 @@ controlStyles:
       - BorderThickness=$BorderThickness
       - BorderBrush:=$BorderBrush
       - Background:=$Background
-  - target: TextBlock#SearchBoxTextBlock
+  - target: TextBlock#SearchBoxTextBlock, ComposerTaskbarUX.SystemComposerEntryButton > * > TextBlock#PlaceholderTextBlock
     styles:
       - Text=Search
       - FontSize=10
@@ -528,7 +538,7 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.Border#BackgroundDimmingLayer
     styles:
       - Background:=Transparent
-  - target: Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.Border#BackgroundElement, Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Windows.UI.Xaml.Controls.Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Windows.UI.Xaml.Controls.Border#BackgroundElement
+  - target: Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.Border#BackgroundElement, Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Windows.UI.Xaml.Controls.Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Windows.UI.Xaml.Controls.Border#BackgroundElement, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Border#BackgroundElement
     styles:
       - CornerRadius=10
   - target: Taskbar.TaskListButton#TaskListButton
@@ -555,6 +565,11 @@ controlStyles:
       - BorderThickness=$ElementBorderThickness
       - MaxWidth:=100
       - Width=Auto
+  - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid > Grid#PillWidthDriver > Border#PillChrome
+    styles:
+      - BorderBrush:=$ElementBorderBrush
+      - CornerRadius=$ElementCornerRadius
+      - BorderThickness=$ElementBorderThickness
   - target: Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel
     styles:
       - RenderTransform:=<TranslateTransform X="0" Y="0" />
@@ -564,7 +579,7 @@ controlStyles:
       - BorderBrush:=$BorderBrush
       - BorderThickness:=$BorderThickness
       - CornerRadius=12
-  - target: SearchUx.SearchUI.SearchButtonControl
+  - target: SearchUx.SearchUI.SearchButtonControl, ComposerTaskbarUX.SystemComposerEntryButton
     styles:
       - MaxWidth:=300
       - MinWidth:=10
@@ -768,7 +783,7 @@ controlStyles:
       - BorderThickness=$BorderThickness
       - BorderBrush:=$BorderBrush
       - Background:=$Background
-  - target: TextBlock#SearchBoxTextBlock
+  - target: TextBlock#SearchBoxTextBlock, ComposerTaskbarUX.SystemComposerEntryButton > * > TextBlock#PlaceholderTextBlock
     styles:
       - Text=Search
       - FontSize=10
@@ -804,7 +819,7 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.Border#BackgroundDimmingLayer
     styles:
       - Background:=Transparent
-  - target: Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.Border#BackgroundElement, Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Windows.UI.Xaml.Controls.Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Windows.UI.Xaml.Controls.Border#BackgroundElement
+  - target: Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.Border#BackgroundElement, Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Windows.UI.Xaml.Controls.Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Windows.UI.Xaml.Controls.Border#BackgroundElement, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Border#BackgroundElement
     styles:
       - CornerRadius=10
   - target: Taskbar.TaskListButton#TaskListButton
@@ -831,6 +846,11 @@ controlStyles:
       - BorderThickness=$ElementBorderThickness
       - MaxWidth:=100
       - Width=Auto
+  - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid > Grid#PillWidthDriver > Border#PillChrome
+    styles:
+      - BorderBrush:=$ElementBorderBrush
+      - CornerRadius=$ElementCornerRadius
+      - BorderThickness=$ElementBorderThickness
   - target: Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel
     styles:
       - RenderTransform:=<TranslateTransform X="0" Y="0" />
@@ -840,7 +860,7 @@ controlStyles:
       - BorderBrush:=$BorderBrush
       - BorderThickness:=$BorderThickness
       - CornerRadius=12
-  - target: SearchUx.SearchUI.SearchButtonControl
+  - target: SearchUx.SearchUI.SearchButtonControl, ComposerTaskbarUX.SystemComposerEntryButton
     styles:
       - MaxWidth:=300
       - MinWidth:=10

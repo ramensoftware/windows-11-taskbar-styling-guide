@@ -152,6 +152,9 @@ controlStyles:
       - MinWidth=48
       - MaxWidth=48
       - Margin=0
+  - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel
+    styles:
+      - Margin=2,0,2,0
   - target: Taskbar.TaskListButton
     styles:
       - Height=60
@@ -167,7 +170,7 @@ controlStyles:
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.AugmentedEntryPointButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
     styles:
       - Margin={{$TrayInFrame?$SideMargin:skip()}},2,{{-($SideMargin)}},-2
-  - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement > ContentPresenter > SearchUx.SearchUI.SearchButtonControl
+  - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement > ContentPresenter > SearchUx.SearchUI.SearchButtonControl, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement > ContentPresenter > ComposerTaskbarUX.SystemComposerEntryButton
     styles:
       - Margin={{$TrayInFrame?$SideMargin:skip()}},2,{{-($SideMargin)}},-2
       - // The search and tray items keep Explorer's margins, which include the gap before the tray. The search button and the tray take the offset instead.

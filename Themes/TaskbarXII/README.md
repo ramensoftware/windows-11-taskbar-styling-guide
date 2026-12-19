@@ -68,6 +68,8 @@ controlStyles:
       - MaxWidth={{taskbarDock==`vertical`?skip():$TrayInFrame?skip():containerGridWidth>0?containerGridWidth:skip()}}
       - MinWidth={{$TrayInFrame?$DockOffset+DockRepeaterWidth-TrayInFrameWidth-1:skip()}}
       - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: Taskbar.TaskbarFrame > Grid
     styles:
       - Height=48
@@ -93,16 +95,20 @@ controlStyles:
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
       - MaxWidth={{$TrayInFrame?containerGridWidth-3:skip()}}
       - ActualWidth=>DockRepeaterWidth
-  - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.AugmentedEntryPointButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
+  - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
     styles:
       - Margin={{$TrayInFrame?3+$DockOffset:skip()}},4,{{$TrayInFrame?-(3+$DockOffset):skip()}},4
       - // Moves each item by the dock offset. The negative right margin keeps the item's width, and so the repeater's, independent of the offset. Also replaces the gap Explorer adds before the tray.
+  - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.AugmentedEntryPointButton
+    styles:
+      - Margin={{$TrayInFrame?$DockOffset:skip()}},4,{{$TrayInFrame?-$DockOffset:skip()}},4
+      - // Like the other items, but 3 px earlier, and the panel's margins below give the 3 px back. This keeps the separate widget's background within its item, since with click-through enabled the taskbar shows only within the items and the dock background.
   - target: Taskbar.AugmentedEntryPointButton > Taskbar.TaskListButtonPanel
     styles:
       - Background:={{$separateWidget?`<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.6" />`:skip()}}
       - CornerRadius={{$separateWidget?4:skip()}}
       - Padding={{$separateWidget?`6,0,6,0`:skip()}}
-      - Margin={{$separateWidget?-3:-4}},0,8,0
+      - Margin={{($separateWidget?-3:-4)+($TrayInFrame?3:0)}},0,{{$TrayInFrame?5:8}},0
       - Width=>widgetBaseWidth
       - MinWidth={{$separateWidget?(widgetBaseWidth>0?widgetBaseWidth+8:skip()):skip()}}
       - ActualWidth=>widgetWidth
@@ -117,10 +123,10 @@ controlStyles:
     styles:
       - MaxHeight=27
       - MaxWidth=27
-  - target: Taskbar.SearchBoxButton > Taskbar.TaskListButtonPanel, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel
+  - target: Taskbar.SearchBoxButton > Taskbar.TaskListButtonPanel, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel, ComposerTaskbarUX.SystemComposerEntryButton > Grid
     styles:
       - Margin=4,0,8,0
-  - target: TextBlock#SearchBoxTextBlock
+  - target: TextBlock#SearchBoxTextBlock, ComposerTaskbarUX.SystemComposerEntryButton > * > TextBlock#PlaceholderTextBlock
     styles:
       - Text=✦ Meow
   - target: SystemTray.SystemTrayFrame

@@ -201,13 +201,17 @@ controlStyles:
     styles:
       - Padding=0
       - Margin=$taskListMargin,0,$taskListMargin,0
-  - target: SearchUx.SearchUI.SearchButtonRootGrid@CommonStates
+  - target: SearchUx.SearchUI.SearchButtonRootGrid@CommonStates, ComposerTaskbarUX.SystemComposerEntryButton > Grid@IconChromeStates > * > Grid#RootPanel
     styles:
       - Padding=0
       - Margin=$taskListMargin,0,$taskListMargin,0
       - Background@ActiveNormal:=<SolidColorBrush Color="$activeColor" Opacity="0.5"/>
       - Background@ActivePointerOver:=<SolidColorBrush Color="$activeColor" Opacity="0.5"/>
       - Background@ActivePressed:=<SolidColorBrush Color="$activeColor" Opacity="0.5"/>
+  - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid
+    styles:
+      - Padding=0
+      - Margin=$taskListMargin,0,$taskListMargin,0
   - target: Taskbar.SearchBoxButton > Taskbar.TaskListButtonPanel@CommonStates > Grid > Border#BackgroundElement, Taskbar.SearchBoxButton > Taskbar.TaskListButtonPanel@CommonStates > Border#BackgroundElement
     styles:
       - BorderThickness=0
@@ -224,7 +228,7 @@ controlStyles:
       - BorderThickness=0
       - CornerRadius=0
       - Margin=0
-  - target: SearchUx.SearchUI.SearchButtonRootGrid@CommonStates > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid@CommonStates > Border#BackgroundElement
+  - target: SearchUx.SearchUI.SearchButtonRootGrid@CommonStates > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid@CommonStates > Border#BackgroundElement, ComposerTaskbarUX.SystemComposerEntryButton > Grid@IconChromeStates > * > Grid#RootPanel > Border#BackgroundElement
     styles:
       - BorderThickness=0
       - CornerRadius=0
@@ -240,6 +244,11 @@ controlStyles:
       - BorderThickness=0
       - CornerRadius=0
       - Margin=0
+  - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid > Grid#PillWidthDriver > Border#PillChrome
+    styles:
+      - BorderThickness=0
+      - CornerRadius=0
+      - Margin=0,-8,0,-8
   - target: Grid#DynamicSearchBoxGleamContainer
     styles:
       - Visibility=Collapsed

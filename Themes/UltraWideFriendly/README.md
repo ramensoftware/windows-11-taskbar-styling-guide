@@ -108,6 +108,8 @@ controlStyles:
       - MaxWidth={{$TrayInFrame?`Infinity`:containerGridWidth>0?min($TaskbarFrameMaxWidth,containerGridWidth):$TaskbarFrameMaxWidth}}
       - MinWidth={{$TrayInFrame?$IslandOffset+IslandRepeaterWidth-TrayInFrameWidth-2*$IslandHorizontalMargin+25:skip()}}
       - // Makes room for the island background, since the item offset below isn't part of the repeater's width.
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the island when its width changes. Explorer's slide animation would leave them outside of the resized island for a moment.
   - target: Taskbar.TaskbarFrame > Grid
     styles:
       - Background:={{$TrayInFrame?skip():`<SolidColorBrush Color="$IslandBackgroundColor"/>`}}

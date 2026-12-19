@@ -132,10 +132,10 @@ styleConstants:
   - DockBackground=<AcrylicBrush TintColor="{ThemeResource SystemChromeAltHighColor}" TintOpacity="0.8" FallbackColor="{ThemeResource SystemChromeLowColor}" />
   - // Builds where the tray is an item of the taskbar frame, with a horizontal taskbar. The frame stays at the taskbar's left edge and the repeater at the frame's top left corner there, since Explorer places the tray, its flyouts and the jump lists as if the repeater started there.
   - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - // Where TrayInFrame is set, the dock's distance from the screen's left edge. It is computed from the repeater's content width, which the item margins don't change. Widths measured inside the frame would feed back through pixel rounding and never settle.
-  - DockOffset=(DockNativeAlignment==`Left`?0:max(min((DockContainerWidth-DockRepeaterWidth-6+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-6),0))
+  - // Where TrayInFrame is set, the distance of the dock (the buttons and 6 on each side) from the screen's left edge. It is computed from the repeater's content width, which the item margins don't change. Widths measured inside the frame would feed back through pixel rounding and never settle.
+  - DockOffset=(DockNativeAlignment==`Left`?0:max(min((DockContainerWidth-DockRepeaterWidth-12+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-12),0))
   - // The space between the dock and the tray, which stays at the screen edge.
-  - TrayGap=max(DockNativeAlignment==`Left`?DockContainerWidth-DockRepeaterWidth-6:(DockContainerWidth-DockRepeaterWidth-6-TrayInFrameWidth)/2,0)
+  - TrayGap=max(DockNativeAlignment==`Left`?DockContainerWidth-DockRepeaterWidth-12:(DockContainerWidth-DockRepeaterWidth-12-TrayInFrameWidth)/2,0)
 controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid@DockingStates
     styles:
@@ -148,9 +148,11 @@ controlStyles:
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - HorizontalAlignment={{taskbarDock==`vertical`?skip():$TrayInFrame?`Left`:DockNativeAlignment==`Left`?`Left`:`Center`}}
       - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?0:DockNativeAlignment==`Left`?0:250}},0,{{$TrayInFrame?0:250}},0
-      - MinWidth={{$TrayInFrame?(DockNativeAlignment==`Left`?0:$DockOffset+DockRepeaterWidth-TrayInFrameWidth+6):skip()}}
-      - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
+      - MinWidth={{$TrayInFrame?max($DockOffset+DockRepeaterWidth-TrayInFrameWidth+12,DockRepeaterWidth+6):skip()}}
+      - // Makes room for the dock background, since the item offset below and the 6 before the tray aren't part of the repeater's width.
       - ActualWidth=>DockFrameWidth
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: :root > ScrollViewer > ScrollContentPresenter > Border
     styles:
       - ActualWidth=>DockContainerWidth
@@ -182,6 +184,8 @@ controlStyles:
     styles:
       - Margin={{$TrayInFrame?0:skip()}},0,0,0
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
+      - MaxWidth={{$TrayInFrame?DockContainerWidth-6:skip()}}
+      - // Keeps room for the 6 before the tray, which isn't part of the repeater's width, so that the tray stays on the screen.
       - ActualWidth=>DockRepeaterWidth
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
     styles:
@@ -202,8 +206,8 @@ controlStyles:
   - target: Taskbar.TaskbarExtensionElement > ContentPresenter > SystemTray.SystemTrayFrame
     styles:
       - ActualWidth=>TrayInFrameWidth
-      - Margin={{taskbarDock==`vertical`?skip():6+$TrayGap}},0,{{taskbarDock==`vertical`?skip():-$TrayGap}},0
-      - // Moves the tray to the screen edge. The negative right margin keeps the gap out of the space the taskbar uses to decide what fits.
+      - Margin={{taskbarDock==`vertical`?skip():6+$TrayGap}},0,{{taskbarDock==`vertical`?skip():-(6+$TrayGap)}},0
+      - // Moves the tray to the screen edge. The negative right margin keeps the move out of the space the taskbar uses to decide what fits.
   - target: Taskbar.TaskbarExtensionElement
     styles:
       - Margin={{$TrayInFrame?6+$DockOffset:skip()}},0,{{$TrayInFrame?-(6+$DockOffset):skip()}},0
