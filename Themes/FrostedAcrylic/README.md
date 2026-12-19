@@ -111,18 +111,21 @@ controlStyles:
     styles:
       - Width=Auto
       - HorizontalAlignment=Stretch
-      - Margin=$SideMargin,2,$SideMargin,3
+      - Margin=$SideMargin,{{$TrayInFrame?0:2}},$SideMargin,{{$TrayInFrame?0:3}}
       - BorderThickness={{$TrayInFrame?0:`$BorderThickness`}}
       - BorderBrush:={{$TrayInFrame?skip():`$BorderBrush`}}
       - CornerRadius=$CornerRadius
-      - Background:=$Background
+      - Background:={{$TrayInFrame?skip():`$Background`}}
       - Padding=0
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
+      - Background:={{$TrayInFrame?`$Background`:skip()}}
+      - BackgroundSizing={{$TrayInFrame?`OuterBorderEdge`:skip()}}
       - BorderThickness={{$TrayInFrame?`$BorderThickness`:skip()}}
       - BorderBrush:={{$TrayInFrame?`$BorderBrush`:skip()}}
       - CornerRadius={{$TrayInFrame?`$CornerRadius`:skip()}}
-      - // Draws the root grid's border where TrayInFrame is set, since on the root grid it would offset the repeater.
+      - Margin={{$TrayInFrame?`0,2,0,3`:skip()}}
+      - // Draws the root grid's background and border where TrayInFrame is set, since a border on the root grid would offset the repeater, and an auto-hidden taskbar doesn't come back on hover while the root grid has vertical margins.
   - target: Taskbar.TaskbarBackground#BackgroundControl > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Shapes.Rectangle#BackgroundFill
     styles:
       - Visibility=Collapsed
@@ -165,8 +168,8 @@ controlStyles:
       - VerticalAlignment=Center
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
-      - Margin={{$TrayInFrame?-($SideMargin):skip()}},-2,{{$SideMargin}},2
-      - // Where TrayInFrame is set, keeps the repeater at the frame's top left corner with its size, and the items take the root grid's offset instead.
+      - Margin={{$TrayInFrame?-($SideMargin):skip()}},0,{{$SideMargin}},5
+      - // Where TrayInFrame is set, keeps the repeater at the frame's top left corner with the background's size, and the items take the background's offset instead.
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.AugmentedEntryPointButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
     styles:
       - Margin={{$TrayInFrame?$SideMargin:skip()}},2,{{-($SideMargin)}},-2

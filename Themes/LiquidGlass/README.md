@@ -383,7 +383,8 @@ controlStyles:
       - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
-      - Margin=0,3,{{$TrayInFrame?0:12}},3
+      - Margin={{$TrayInFrame?0:`0,3,12,3`}}
+      - // Where TrayInFrame is set, the dock background and the items take the vertical margins instead, since an auto-hidden taskbar doesn't come back on hover while the root grid has them.
       - BorderThickness={{$TrayInFrame?0:`$BorderThickness`}}
       - BorderBrush:={{$TrayInFrame?skip():`$BorderBrush`}}
       - CornerRadius={{$TrayInFrame?0:$CornerRadius}}
@@ -395,7 +396,7 @@ controlStyles:
       - BorderBrush:={{$TrayInFrame?`$BorderBrush`:skip()}}
       - CornerRadius={{$TrayInFrame?$CornerRadius:skip()}}
       - Background:={{$TrayInFrame?`$Background`:skip()}}
-      - Margin={{$TrayInFrame?$DockOffset:skip()}},0,{{$TrayInFrame?max(DockRepeaterWidth+13-$DockOffset-$DockWidth,0):skip()}},0
+      - Margin={{$TrayInFrame?$DockOffset:skip()}},3,{{$TrayInFrame?max(DockRepeaterWidth+13-$DockOffset-$DockWidth,0):skip()}},3
   - target: Rectangle#BackgroundFill
     styles:
       - Visibility=1
@@ -611,8 +612,6 @@ controlStyles:
       - // Moves the tray to the screen edge. The negative right margin keeps the tray item's width, and so the repeater's, independent of the move.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
-      - Margin={{$TrayInFrame?`0,-3,0,-3`:skip()}}
-      - // Where TrayInFrame is set, keeps the repeater at the top of the frame, and the items take the root grid's vertical offset instead.
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
       - MaxWidth={{$TrayInFrame?min(1200,containerGridWidth-2*TrayInFrameWidth)+TrayInFrameWidth-1.6-13:skip()}}
       - // Keeps room for the 13 before the tray, which isn't part of the repeater's width.

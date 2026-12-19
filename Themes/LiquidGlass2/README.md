@@ -175,6 +175,8 @@ styleConstants:
   - HoverFlyRadius=max(34,min(45,HoverFlyHyt*0.22))
   - // Builds where the tray is an item of the taskbar frame, with a horizontal taskbar. The frame stays at the taskbar's left edge and the repeater at the frame's top left corner there, since Explorer places the tray, its flyouts and the jump lists as if the repeater started there.
   - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
+  - // The pills' height, which is the root grid's without the gap below it. Where TrayInFrame is set, the dock background and the repeater take the gap.
+  - PillHeight=(TaskHeight2-($TrayInFrame?6:0))
   - // Where TrayInFrame is set, how far the dock's background, the widgets button and the tray frame reach past their pills on each side. The click-through region is made of these elements, so this keeps the pills' shadows in it.
   - ShadowPad=($TrayInFrame?24:0)
   - TrayShadowPad=($TrayInFrame?8:0)
@@ -199,10 +201,10 @@ controlStyles:
       - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground
     styles:
-      - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?max($DockOffset+$WidgetW-$PillPad,0):-40}},0,{{$TrayInFrame?max($TrayW+$PillGap,0):-40}},0
+      - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?max($DockOffset+$WidgetW-$PillPad,0):-40}},0,{{$TrayInFrame?max($TrayW+$PillGap,0):-40}},{{$TrayInFrame?6:0}}
       - Shadow:=<ThemeShadow />
       - Translation={{$TrayInFrame?`0,0,56`:`0,0,0`}}
-      - CornerRadius={{$TrayInFrame?(TaskHeight2/4)*2:skip()}}
+      - CornerRadius={{$TrayInFrame?($PillHeight/4)*2:skip()}}
       - // Where TrayInFrame is set, this element has the dock's bounds and casts its shadow, since it clips the grid's shadow to its bounds.
   - target: ':root > ScrollViewer > ScrollContentPresenter > Border'
     styles:
@@ -234,7 +236,8 @@ controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
       - Padding={{taskbarDock==`vertical`?skip():$TrayInFrame?0:`41,0,41,0`}}
-      - Margin=0,0,0,6
+      - Margin=0,0,0,{{$TrayInFrame?0:6}}
+      - // Where TrayInFrame is set, the dock background and the repeater take the bottom margin instead, since an auto-hidden taskbar doesn't come back on hover while the root grid has vertical margins.
       - Background:=Transparent
       - HorizontalAlignment={{taskbarDock==`vertical`?skip():$TrayInFrame?`Stretch`:`Center`}}
       - // Where TrayInFrame is set, spans the frame, which leaves room for the dock background.
@@ -242,6 +245,7 @@ controlStyles:
       - ActualHeight=>TaskHeight2
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
+      - Margin={{$TrayInFrame?`0,0,0,6`:skip()}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
       - MaxWidth={{$TrayInFrame?max(containerGridWidth-2*(trayWidth+$PillPad+$PillGap),100)+$TrayW+$WidgetW:skip()}}
       - ActualWidth=>RepeaterWidth
@@ -259,8 +263,8 @@ controlStyles:
     styles:
       - Shadow:=<ThemeShadow />
       - Translation={{$TrayInFrame?`0,0,0`:`0,0,56`}}
-      - Height={{taskbarDock==`vertical`?skip():TaskHeight2+($TrayInFrame?6:0)}}
-      - CornerRadius={{taskbarDock==`vertical`?skip():(TaskHeight2/4)*2}}
+      - Height={{taskbarDock==`vertical`?skip():TaskHeight2}}
+      - CornerRadius={{taskbarDock==`vertical`?skip():($PillHeight/4)*2}}
       - Margin={{$TrayInFrame?-$ShadowPad:skip()}},0,{{-$ShadowPad}},-6
       - // Where TrayInFrame is set, the grid reaches ShadowPad past the dock and down to the taskbar's bottom edge, and the rectangles below draw the dock inside it.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill, Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundStroke
@@ -298,7 +302,7 @@ controlStyles:
       - Margin={{$TrayShadowPad}},{{$TrayInFrame?-2:1}},{{$TrayShadowPad}},{{$TrayInFrame?0.9:-2.1}}
       - // Where TrayInFrame is set, keeps the tray in place in the larger, lower tray frame, see below.
       - VerticalAlignment=Center
-      - Height={{taskbarDock==`vertical`?skip():TaskHeight2-3}}
+      - Height={{taskbarDock==`vertical`?skip():$PillHeight-3}}
       - ActualWidth=>trayWidth
   - target: SystemTray.SystemTrayFrame
     styles:
@@ -313,7 +317,7 @@ controlStyles:
       - Translation={{PresW>0?`0,0,16`:`0,0,0`}}
       - // Lower than the other pills' 56, which leaves an unshadowed strip under the tray. Zero for the empty item of the hidden search button, which matches this target too and would cast a ring behind the dock.
       - CornerRadius={{(TaskHeight/4)*1.78}}
-      - Height={{taskbarDock==`vertical`?skip():TaskHeight2-2.5}}
+      - Height={{taskbarDock==`vertical`?skip():$PillHeight-2.5}}
       - VerticalAlignment=Center
       - Background=Transparent
       - Margin={{$TrayInFrame?$PillPad+$PillGap:skip()}},0,{{-($PillPad+$PillGap)}},-3
@@ -341,7 +345,7 @@ controlStyles:
       - Shadow:=<ThemeShadow />
       - Translation=0,0,56
       - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?$ShadowPad:-400}},0,{{$ShadowPad}},{{$TrayInFrame?6:0}}
-      - Height={{taskbarDock==`vertical`?skip():TaskHeight2}}
+      - Height={{taskbarDock==`vertical`?skip():$PillHeight}}
       - MinWidth={{taskbarDock==`vertical`?skip():80}}
       - MaxWidth=200
       - Width=Auto

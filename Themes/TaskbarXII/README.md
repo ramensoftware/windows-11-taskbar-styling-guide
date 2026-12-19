@@ -72,7 +72,8 @@ controlStyles:
       - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: Taskbar.TaskbarFrame > Grid
     styles:
-      - Height=48
+      - Height={{$TrayInFrame?`Auto`:48}}
+      - // Where TrayInFrame is set, the root grid fills the frame, since an auto-hidden taskbar doesn't come back on hover while it's shorter. The background keeps the height of 48, and the items take the vertical offset.
       - CornerRadius={{$TrayInFrame?0:4}}
   - target: Taskbar.TaskbarBackground#BackgroundControl
     styles:
@@ -90,8 +91,7 @@ controlStyles:
       - Height=0
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
-      - Margin={{$TrayInFrame?`0,-4,0,-4`:`3,0,3,0`}}
-      - // Where TrayInFrame is set, keeps the repeater at the top of the frame, and the items take the root grid's vertical offset instead.
+      - Margin={{$TrayInFrame?0:`3,0,3,0`}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
       - MaxWidth={{$TrayInFrame?containerGridWidth-3:skip()}}
       - ActualWidth=>DockRepeaterWidth

@@ -73,7 +73,7 @@ styleConstants:
 controlStyles:
   - target: Grid#RootGrid > Taskbar.TaskbarBackground
     styles:
-      - Margin={{$TrayInFrame?$DockOffset:-20}},0,{{$TrayInFrame?max(SurfaceRepeaterWidth-$DockOffset-(SurfaceRepeaterWidth-TrayInFrameWidth+20),0):-20}},0
+      - Margin={{$TrayInFrame?$DockOffset:-20}},0,{{$TrayInFrame?max(SurfaceRepeaterWidth-$DockOffset-(SurfaceRepeaterWidth-TrayInFrameWidth+20),0):-20}},{{$TrayInFrame?10:0}}
   - target: Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
       - CornerRadius=20
@@ -101,7 +101,8 @@ controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
       - Visibility=Visible
-      - Margin=0,0,0,10
+      - Margin=0,0,0,{{$TrayInFrame?0:10}}
+      - // Where TrayInFrame is set, the dock background and the repeater take the bottom margin instead, since an auto-hidden taskbar doesn't come back on hover while the root grid has vertical margins.
       - Padding={{$TrayInFrame?0:`20,0,20,0`}}
   - target: SystemTray.SystemTrayFrame
     styles:
@@ -152,6 +153,7 @@ controlStyles:
       - // Moves the tray to the screen edge. The negative right margin keeps the tray item's width, and so the repeater's, independent of the move.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
+      - Margin={{$TrayInFrame?`0,0,0,10`:skip()}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
       - MaxWidth={{$TrayInFrame?containerGridWidth-TrayInFrameWidth-40:skip()}}
       - // Keeps room for the 20 before the tray, which isn't part of the repeater's width.
