@@ -98,7 +98,8 @@ controlStyles:
       - Grid.Column={{taskbarDock==`vertical`?skip():$NestedTray?skip():0}}
       - Grid.ColumnSpan={{taskbarDock==`vertical`?skip():$NestedTray?skip():2}}
       - HorizontalAlignment={{taskbarDock==`vertical`?skip():$NestedTray?`Left`:`Center`}}
-      - MinWidth={{$NestedTray?max(min($DockCenter,$DockRoom-$TrayGap),0)+$DockSpan:skip()}}
+      - MinWidth={{$NestedTray?IslandSpan:skip()}}
+      - // Spans the taskbar, so that an auto-hidden taskbar comes back wherever the pointer reaches the screen edge.
       - RequestedTheme={{taskbarDock==`vertical`?skip():`Dark`}}
       - // The notches are black in light mode too, so their icons and text use the dark theme colors.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
