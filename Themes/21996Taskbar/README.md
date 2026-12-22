@@ -236,7 +236,7 @@ controlStyles:
     styles:
       - CornerRadius=0
       - Height=32
-      - Margin=0,0,0,9
+      - Margin=0,0,0,8
       - Width=32
   - target: Grid#DetailedViewGrid
     styles:
