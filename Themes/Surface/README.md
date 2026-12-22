@@ -69,11 +69,11 @@ styleConstants:
   - // Builds where the tray is an item of the taskbar frame, with a horizontal taskbar. The frame stays at the taskbar's left edge and the repeater at the frame's top left corner there, since Explorer places the tray, its flyouts and the jump lists as if the repeater started there.
   - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
   - // Where TrayInFrame is set, the dock's distance from the screen's left edge.
-  - DockOffset=max((containerGridWidth-SurfaceRepeaterWidth+TrayInFrameWidth-20)/2,0)
+  - DockOffset=max((containerGridWidth-SurfaceRepeaterWidth+TrayInFrameWidth-40)/2,0)
 controlStyles:
   - target: Grid#RootGrid > Taskbar.TaskbarBackground
     styles:
-      - Margin={{$TrayInFrame?$DockOffset:-20}},0,{{$TrayInFrame?max(SurfaceRepeaterWidth-$DockOffset-(SurfaceRepeaterWidth-TrayInFrameWidth+20),0):-20}},0
+      - Margin={{$TrayInFrame?$DockOffset:-20}},0,{{$TrayInFrame?max(containerGridWidth-$DockOffset-(SurfaceRepeaterWidth-TrayInFrameWidth+40),0):-20}},{{$TrayInFrame?10:0}}
   - target: Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
       - CornerRadius=20
@@ -94,12 +94,15 @@ controlStyles:
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - Height={{taskbarDock==`vertical`?skip():70}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:`Center`}}
-      - MinWidth={{$TrayInFrame?$DockOffset+(SurfaceRepeaterWidth-TrayInFrameWidth+20):skip()}}
-      - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
+      - MinWidth={{$TrayInFrame?containerGridWidth:skip()}}
+      - // Spans the taskbar, so that an auto-hidden taskbar comes back wherever the pointer reaches the screen edge.
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
       - Visibility=Visible
-      - Margin=0,0,0,10
+      - Margin=0,0,0,{{$TrayInFrame?0:10}}
+      - // Where TrayInFrame is set, the dock background and the repeater take the bottom margin instead, since an auto-hidden taskbar doesn't come back on hover while the root grid has vertical margins.
       - Padding={{$TrayInFrame?0:`20,0,20,0`}}
   - target: SystemTray.SystemTrayFrame
     styles:
@@ -146,12 +149,14 @@ controlStyles:
   - target: Taskbar.TaskbarExtensionElement > ContentPresenter > SystemTray.SystemTrayFrame
     styles:
       - ActualWidth=>TrayInFrameWidth
-      - Margin={{$TrayInFrame?(containerGridWidth-$DockOffset-SurfaceRepeaterWidth):skip()}},0,{{$TrayInFrame?-((containerGridWidth-$DockOffset-SurfaceRepeaterWidth)-20):skip()}},-10
+      - Margin={{$TrayInFrame?(containerGridWidth-$DockOffset-SurfaceRepeaterWidth-20):skip()}},0,{{$TrayInFrame?-(containerGridWidth-$DockOffset-SurfaceRepeaterWidth-20):skip()}},-10
       - // Moves the tray to the screen edge. The negative right margin keeps the tray item's width, and so the repeater's, independent of the move.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
+      - Margin={{$TrayInFrame?`0,0,0,10`:skip()}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
-      - MaxWidth={{$TrayInFrame?containerGridWidth-TrayInFrameWidth-20:skip()}}
+      - MaxWidth={{$TrayInFrame?containerGridWidth-TrayInFrameWidth-40:skip()}}
+      - // Keeps room for the 20 before the tray, which isn't part of the repeater's width.
       - ActualWidth=>SurfaceRepeaterWidth
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.AugmentedEntryPointButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
     styles:

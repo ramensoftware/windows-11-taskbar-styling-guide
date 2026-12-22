@@ -104,10 +104,12 @@ controlStyles:
       - Grid.Column=1
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:`Right`}}
-      - Margin=0,0,$IslandHorizontalMargin,0
+      - Margin=0,0,{{$TrayInFrame?0:$IslandHorizontalMargin}},0
       - MaxWidth={{$TrayInFrame?`Infinity`:containerGridWidth>0?min($TaskbarFrameMaxWidth,containerGridWidth):$TaskbarFrameMaxWidth}}
-      - MinWidth={{$TrayInFrame?$IslandOffset+IslandRepeaterWidth-TrayInFrameWidth-2*$IslandHorizontalMargin+25:skip()}}
-      - // Makes room for the island background, since the item offset below isn't part of the repeater's width.
+      - MinWidth={{$TrayInFrame?containerGridWidth:skip()}}
+      - // Spans the taskbar, so that an auto-hidden taskbar comes back wherever the pointer reaches the screen edge.
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the island when its width changes. Explorer's slide animation would leave them outside of the resized island for a moment.
   - target: Taskbar.TaskbarFrame > Grid
     styles:
       - Background:={{$TrayInFrame?skip():`<SolidColorBrush Color="$IslandBackgroundColor"/>`}}
@@ -133,7 +135,7 @@ controlStyles:
     styles:
       - Background:={{$TrayInFrame?`<SolidColorBrush Color="$IslandBackgroundColor"/>`:skip()}}
       - CornerRadius=10
-      - Margin={{$TrayInFrame?$IslandOffset:skip()}},$IslandVerticalMargin,{{$TrayInFrame?max(TrayInFrameWidth+2*$IslandHorizontalMargin-25-$IslandOffset,0):skip()}},$IslandVerticalMargin
+      - Margin={{$TrayInFrame?$IslandOffset:skip()}},$IslandVerticalMargin,{{$TrayInFrame?max(containerGridWidth-$IslandOffset-IslandRepeaterWidth+TrayInFrameWidth+2*$IslandHorizontalMargin-25,0):skip()}},$IslandVerticalMargin
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
     styles:
       - Fill=Transparent

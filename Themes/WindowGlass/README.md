@@ -114,13 +114,16 @@ controlStyles:
     styles:
       - MaxWidth={{$TrayInFrame?skip():containerGridWidth>0?min($TaskbarFrameMaxWidth,containerGridWidth):$TaskbarFrameMaxWidth}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
-      - MinWidth={{$TrayInFrame?$DockOffset+20+WGRepeaterWidth-TrayInFrameWidth-0:skip()}}
-      - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
+      - MinWidth={{$TrayInFrame?containerGridWidth:skip()}}
+      - // Spans the taskbar, so that an auto-hidden taskbar comes back wherever the pointer reaches the screen edge.
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - Grid.Column=1
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
-      - Margin={{$TrayInFrame?0:10}},2,0,2
+      - Margin={{$TrayInFrame?0:`10,2,0,2`}}
+      - // Where TrayInFrame is set, the dock background and the items take the vertical margins instead, since an auto-hidden taskbar doesn't come back on hover while the root grid has them.
       - BorderThickness={{$TrayInFrame?0:`0.5,1,0,1`}}
       - //BorderBrush:=$BorderBrush
       - CornerRadius={{$TrayInFrame?0:`$CornerRadius,0,0,$CornerRadius`}}
@@ -129,9 +132,10 @@ controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
       - Background:={{$TrayInFrame?`$Background`:skip()}}
-      - BorderThickness={{$TrayInFrame?`0.5,1,0,1`:skip()}}
-      - CornerRadius={{$TrayInFrame?`$CornerRadius,0,0,$CornerRadius`:skip()}}
-      - Margin={{$TrayInFrame?10+$DockOffset:skip()}},0,{{$TrayInFrame?max(TrayInFrameWidth-20-$DockOffset,0):skip()}},0
+      - BorderThickness={{$TrayInFrame?`$BorderThickness`:skip()}}
+      - CornerRadius={{$TrayInFrame?`$CornerRadius`:skip()}}
+      - Margin={{$TrayInFrame?10+$DockOffset:skip()}},2,{{$TrayInFrame?max(containerGridWidth-$DockOffset-20-WGRepeaterWidth,0):skip()}},2
+      - // Where TrayInFrame is set, also covers the tray, which has no background of its own there. With a background each, layout rounding leaves a gap or a step between them.
   - target: Taskbar.TaskbarBackground#BackgroundControl > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Shapes.Rectangle#BackgroundFill
     styles:
       - Visibility=Collapsed
@@ -157,7 +161,7 @@ controlStyles:
     styles:
       - Margin=0,2,0,2
       - Padding=0,0,8,0
-      - Background:=$Background
+      - Background:={{$TrayInFrame?`Transparent`:`$Background`}}
       - //BorderBrush:=$BorderBrush
       - BorderThickness=0,1,0.5,1
       - CornerRadius=0,$CornerRadius,$CornerRadius,0
@@ -337,8 +341,6 @@ controlStyles:
       - ActualWidth=>TrayInFrameWidth
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
-      - Margin={{$TrayInFrame?`0,-2,0,-2`:skip()}}
-      - // Where TrayInFrame is set, keeps the repeater at the top of the frame, and the items take the root grid's vertical offset instead.
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
       - MaxWidth={{$TrayInFrame?min($TaskbarFrameMaxWidth+TrayInFrameWidth,containerGridWidth)-20:skip()}}
       - ActualWidth=>WGRepeaterWidth
@@ -398,12 +400,15 @@ controlStyles:
       - Grid.Column=1
       - MaxWidth={{$TrayInFrame?skip():containerGridWidth>0?min($TaskbarFrameMaxWidth,containerGridWidth):$TaskbarFrameMaxWidth}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
-      - MinWidth={{$TrayInFrame?$DockOffset+20+WGRepeaterWidth-TrayInFrameWidth-3:skip()}}
-      - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
+      - MinWidth={{$TrayInFrame?containerGridWidth:skip()}}
+      - // Spans the taskbar, so that an auto-hidden taskbar comes back wherever the pointer reaches the screen edge.
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
-      - Margin={{$TrayInFrame?0:10}},2,{{$TrayInFrame?0:3}},2
+      - Margin={{$TrayInFrame?0:`10,2,3,2`}}
+      - // Where TrayInFrame is set, the dock background and the items take the vertical margins instead, since an auto-hidden taskbar doesn't come back on hover while the root grid has them.
       - BorderThickness={{$TrayInFrame?0:`$BorderThickness`}}
       - //BorderBrush:=$BorderBrush
       - CornerRadius={{$TrayInFrame?0:`25,5,5,25`}}
@@ -414,7 +419,7 @@ controlStyles:
       - Background:={{$TrayInFrame?`$Background`:skip()}}
       - BorderThickness={{$TrayInFrame?`$BorderThickness`:skip()}}
       - CornerRadius={{$TrayInFrame?`25,5,5,25`:skip()}}
-      - Margin={{$TrayInFrame?10+$DockOffset:skip()}},0,{{$TrayInFrame?max(TrayInFrameWidth+3-20-$DockOffset,0):skip()}},0
+      - Margin={{$TrayInFrame?10+$DockOffset:skip()}},2,{{$TrayInFrame?max(containerGridWidth-$DockOffset-20-WGRepeaterWidth+TrayInFrameWidth+3,0):skip()}},2
   - target: Taskbar.TaskbarBackground#BackgroundControl > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Shapes.Rectangle#BackgroundFill
     styles:
       - Visibility=Collapsed
@@ -619,8 +624,6 @@ controlStyles:
       - Margin={{$TrayInFrame?`3,-2,0,-2`:skip()}}
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
-      - Margin={{$TrayInFrame?`0,-2,0,-2`:skip()}}
-      - // Where TrayInFrame is set, keeps the repeater at the top of the frame, and the items take the root grid's vertical offset instead.
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
       - MaxWidth={{$TrayInFrame?min($TaskbarFrameMaxWidth+TrayInFrameWidth,containerGridWidth)-20:skip()}}
       - ActualWidth=>WGRepeaterWidth
@@ -679,17 +682,23 @@ controlStyles:
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
-      - Margin=10,2,10,2
+      - Margin={{$TrayInFrame?0:`10,2,10,2`}}
       - BorderThickness={{$TrayInFrame?0:`$BorderThickness`}}
       - // The border has no brush. Where TrayInFrame is set, it's left out, since it would offset the repeater.
       - //BorderBrush:=$BorderBrush
-      - CornerRadius=$CornerRadius
-      - Background:=$Background
+      - CornerRadius={{$TrayInFrame?0:$CornerRadius}}
+      - Background:={{$TrayInFrame?skip():`$Background`}}
       - Padding=0
+  - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
+    styles:
+      - Background:={{$TrayInFrame?`$Background`:skip()}}
+      - CornerRadius={{$TrayInFrame?`$CornerRadius`:skip()}}
+      - Margin={{$TrayInFrame?`10,2,10,2`:skip()}}
+      - // Draws the root grid's background where TrayInFrame is set, since an auto-hidden taskbar doesn't come back on hover where the root grid has margins or rounded corners.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
-      - Margin={{$TrayInFrame?`-10,-2,10,2`:skip()}}
-      - // Where TrayInFrame is set, keeps the repeater at the frame's top left corner with its size, and the items take the root grid's offset instead.
+      - Margin={{$TrayInFrame?`0,0,20,4`:skip()}}
+      - // Where TrayInFrame is set, keeps the repeater at the frame's top left corner with the background's size, and the items take the offset instead.
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.AugmentedEntryPointButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
     styles:
       - Margin={{$TrayInFrame?`10,2,-10,-2`:skip()}}
@@ -893,6 +902,6 @@ controlStyles:
     styles:
       - ActualWidth=>TrayInFrameWidth
       - Margin={{$TrayInFrame?`10,0,-20,-4`:skip()}}
-      - // Builds where the tray is an item of the taskbar frame. Cancels RootGrid's margin, so the tray keeps its place at the screen edge, and takes the root grid's offset like the items.
+      - // Builds where the tray is an item of the taskbar frame. Cancels the repeater's right margin, so the tray keeps its place at the screen edge, and takes the items' horizontal offset.
 ```
 </details>

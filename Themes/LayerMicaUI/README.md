@@ -425,7 +425,7 @@ controlStyles:
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton
     styles:
       - Margin={{$TrayInFrame?`0,2,0,2`:`0,-1,0,-1`}}
-      - // Adds the root grid's vertical margins where TrayInFrame is set, see the repeater.
+      - // Where TrayInFrame is set, adds the vertical margins that the root grid has on other builds, see the root grid.
   - target: Taskbar.TaskbarBackground#BackgroundControl
     styles:
       - Opacity={{$TrayInFrame?1:0}}
@@ -435,7 +435,7 @@ controlStyles:
       - Background:={{$TrayInFrame?`$ThemeLayer`:skip()}}
       - CornerRadius={{$TrayInFrame?$OuterRadius:skip()}}
       - BorderThickness={{$TrayInFrame?1:skip()}}
-      - Margin={{$TrayInFrame?8:skip()}},0,{{$TrayInFrame?TrayInFrameWidth-4:skip()}},0
+      - Margin={{$TrayInFrame?8:skip()}},3,{{$TrayInFrame?max(containerGridWidth-DockRepeaterWidth+TrayInFrameWidth-4,0):skip()}},3
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
     styles:
       - Visibility=Collapsed
@@ -459,12 +459,15 @@ controlStyles:
       - // Taskbar Task Region Frame(Task list + search area + Start button Region grid)
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
-      - Margin={{$TrayInFrame?0:8}},3,0,3
+      - Margin={{$TrayInFrame?0:`8,3,0,3`}}
+      - // Where TrayInFrame is set, the background and the items take the vertical margins instead, since an auto-hidden taskbar doesn't come back on hover while the root grid has them.
       - CornerRadius={{$TrayInFrame?0:$OuterRadius}}
       - Padding={{$TrayInFrame?0:-8}},0,0,0
       - Background:={{$TrayInFrame?skip():`$ThemeLayer`}}
       - BorderThickness={{$TrayInFrame?0:1}}
       - HorizontalAlignment=Left
+      - MinWidth={{$TrayInFrame?containerGridWidth:skip()}}
+      - // Spans the taskbar, so that an auto-hidden taskbar comes back wherever the pointer reaches the screen edge.
       - // BorderBrush:=$ThemeOutBorder
       - // Taskbar Task Region Frame(Task list + search area + Start button Region grid) > Background
   - target: TextBlock#InnerTextBlock[Text=], TextBlock#InnerTextBlock[Text=]
@@ -569,12 +572,13 @@ controlStyles:
       - // Menu Flyouts Root (Background + TextBlock Styles)
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
-      - Margin={{$TrayInFrame?`0,-3,0,-3`:`0,0,2,0`}}
-      - // Where TrayInFrame is set, keeps the repeater at the top of the frame, and the items take the root grid's vertical offset instead.
+      - Margin={{$TrayInFrame?0:`0,0,2,0`}}
       - // IDR what this was for
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
       - MaxWidth={{$TrayInFrame?containerGridWidth-16:skip()}}
       - ActualWidth=>DockRepeaterWidth
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the task region background when its width changes. Explorer's slide animation would leave them outside of the resized background for a moment. The transition only takes effect on an element whose size or position changes, as this repeater's does.
   - target: Rectangle#BackgroundStroke
     styles:
       - Visibility=1
@@ -639,7 +643,7 @@ controlStyles:
   - target: Taskbar.TaskbarExtensionElement, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.AugmentedEntryPointButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
     styles:
       - Margin={{$TrayInFrame?`0,3,0,3`:skip()}}
-      - // Explorer's gap before the tray. The search item's margin is already 0. The vertical margins are the root grid's, see the repeater.
+      - // Explorer's gap before the tray. The search item's margin is already 0. The vertical margins are the ones the root grid has on other builds, see the root grid.
   - target: :root > ScrollViewer > ScrollContentPresenter > Border
     styles:
       - Background:={{TrayInFrameWidth==``?skip():`$BaseBlur`}}

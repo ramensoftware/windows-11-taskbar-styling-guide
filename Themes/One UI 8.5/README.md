@@ -481,20 +481,21 @@ controlStyles:
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - MaxWidth={{$TrayInFrame?skip():containerGridWidth>0?containerGridWidth:`Infinity`}}
       - Grid.Column=1
-      - MinWidth={{$TrayInFrame?$DockOffset+DockRepeaterWidth-TrayInFrameWidth+20:skip()}}
-      - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
+      - MinWidth={{$TrayInFrame?containerGridWidth:skip()}}
+      - // Spans the taskbar, so that an auto-hidden taskbar comes back wherever the pointer reaches the screen edge.
       - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
       - Height={{taskbarDock==`vertical`?skip():70}}
       - MaxHeight=70
       - HorizontalAlignment={{$TrayInFrame?`Left`:`Center`}}
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
-      - Margin=0,8,0,2
+      - Margin=0,{{$TrayInFrame?0:8}},0,{{$TrayInFrame?0:2}}
+      - // Where TrayInFrame is set, the dock background and the items take the vertical margins instead, since an auto-hidden taskbar doesn't come back on hover while the root grid has them.
       - Padding={{$TrayInFrame?0:`20,0,20,0`}}
       - BorderBrush=#40FFFFFF
   - target: Grid#RootGrid > Taskbar.TaskbarBackground
     styles:
-      - Margin={{$TrayInFrame?$DockOffset:-20}},0,{{$TrayInFrame?max(TrayInFrameWidth-20-$DockOffset,0):-20}},0
+      - Margin={{$TrayInFrame?$DockOffset:-20}},{{$TrayInFrame?8:0}},{{$TrayInFrame?max(containerGridWidth-$DockOffset-DockRepeaterWidth+TrayInFrameWidth-20,0):-20}},{{$TrayInFrame?2:0}}
   - target: Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
       - Background:=<WindhawkBlur BlurAmount="8" TintColor="#2D101010"/>
@@ -535,8 +536,6 @@ controlStyles:
       - ActualWidth=>TrayInFrameWidth
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
-      - Margin={{$TrayInFrame?`0,-8,0,-2`:skip()}}
-      - // Where TrayInFrame is set, keeps the repeater at the top of the frame, and the items take the root grid's vertical offset instead.
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
       - MaxWidth={{$TrayInFrame?containerGridWidth-20:skip()}}
       - ActualWidth=>DockRepeaterWidth
@@ -1226,12 +1225,13 @@ controlStyles:
       - HorizontalAlignment=Stretch
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
-      - Margin=0,8,0,2
+      - Margin=0,{{$TrayInFrame?0:8}},0,{{$TrayInFrame?0:2}}
+      - // Where TrayInFrame is set, the taskbar background and the items take the vertical margins instead, since an auto-hidden taskbar doesn't come back on hover while the root grid has them.
       - BorderBrush=#40FFFFFF
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
-      - Margin={{$TrayInFrame?`0,-8,0,8`:skip()}}
-      - // Where TrayInFrame is set, keeps the repeater at the frame's top left corner with its size, and the items take the root grid's offset instead.
+      - Margin={{$TrayInFrame?`0,0,0,10`:skip()}}
+      - // Where TrayInFrame is set, keeps the repeater at the frame's top left corner with the background's height, and the items take the offset instead.
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.AugmentedEntryPointButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
     styles:
       - Margin={{$TrayInFrame?`0,8,0,-8`:skip()}}
@@ -1241,7 +1241,7 @@ controlStyles:
       - // The search and tray items keep Explorer's margins, which include the gap before the tray. The search button and the tray take the offset instead.
   - target: Grid#RootGrid > Taskbar.TaskbarBackground
     styles:
-      - Margin=5,0,5,0
+      - Margin=5,{{$TrayInFrame?8:0}},5,{{$TrayInFrame?2:0}}
   - target: Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
       - Background:=<WindhawkBlur BlurAmount="8" TintColor="#761E1E1E"/>
@@ -1260,7 +1260,7 @@ controlStyles:
     styles:
       - Height=70
       - Margin={{TrayInFrameWidth==``?`0,-2,0.5,2`:$TrayInFrame?`0,-2,0.5,-8`:`0,-10,0.5,0`}}
-      - // Where TrayInFrame is set, also takes the root grid's offset like the items.
+      - // Where TrayInFrame is set, also takes the vertical offset like the items.
   - target: StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid
     styles:
       - VerticalAlignment=bottom

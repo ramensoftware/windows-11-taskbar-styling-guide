@@ -252,6 +252,10 @@ Taskbar Styler mod. The following themes are available:
 | [One UI 8.5](Themes/One%20UI%208.5/README.md) | [![One UI 8.5](Themes/One%20UI%208.5/screenshot.png)](Themes/One%20UI%208.5/screenshot.png)
 | [IsekaiDock](Themes/IsekaiDock/README.md) | [![IsekaiDock](Themes/IsekaiDock/screenshot.png)](Themes/IsekaiDock/screenshot.png)
 | [IsekaiBar](Themes/IsekaiBar/README.md) | [![IsekaiBar](Themes/IsekaiBar/screenshot.png)](Themes/IsekaiBar/screenshot.png)
+| [NotchDock](Themes/NotchDock/README.md) | [![NotchDock](Themes/NotchDock/screenshot.png)](Themes/NotchDock/screenshot.png)
+| [LumiPill](Themes/LumiPill/README.md) | [![LumiPill](Themes/LumiPill/screenshot.png)](Themes/LumiPill/screenshot.png)
+| [DarkGlassDock](Themes/DarkGlassDock/README.md) | [![DarkGlassDock](Themes/DarkGlassDock/screenshot.png)](Themes/DarkGlassDock/screenshot.png)
+| [LiquidMinimal](Themes/LiquidMinimal/README.md) | [![LiquidMinimal](Themes/LiquidMinimal/screenshot.png)](Themes/LiquidMinimal/screenshot.png)
 
 ### Customizing a theme
 

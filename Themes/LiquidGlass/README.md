@@ -3,7 +3,7 @@
 **Author**: [PhantomNimbi](https://github.com/PhantomNimbi)
 
 > [!NOTE]
-> Support for the LiquidGlass (Legacy) theme is being dropped in favor of [a new Fluid Glass theme](https://github.com/ramensoftware/windows-11-taskbar-styling-guide/blob/main/Themes/LiquidGlass2/README.md) by another author. Their theme is going in the direction this one was aimed and does a lot better than this one does. So, there won't be any future updates to the LiquidGlass (Legacy) theme going forward.
+> Support for the LiquidGlass (Legacy) theme is being dropped in favor of [the new LiquidGlass theme](https://github.com/ramensoftware/windows-11-taskbar-styling-guide/blob/main/Themes/LiquidGlass2/README.md) by another author. Their theme is going in the direction this one was aimed and does a lot better than this one does. So, there won't be any future updates to the LiquidGlass (Legacy) theme going forward.
 
 ![Screenshot](screenshot.png)
 
@@ -363,7 +363,7 @@ styleConstants:
   - // Builds where the tray is an item of the taskbar frame, with a horizontal taskbar. The frame stays at the taskbar's left edge and the repeater at the frame's top left corner there, since Explorer places the tray, its flyouts and the jump lists as if the repeater started there.
   - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
   - // Where TrayInFrame is set, the dock's width and its distance from the screen's left edge.
-  - DockWidth=(DockRepeaterWidth-TrayInFrameWidth-13+2.6)
+  - DockWidth=(DockRepeaterWidth-TrayInFrameWidth+2.6)
   - DockOffset=max((containerGridWidth-$DockWidth-12)/2,0)
 controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid@DockingStates
@@ -377,11 +377,14 @@ controlStyles:
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - MaxWidth={{$TrayInFrame?skip():1200}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:`Center`}}
-      - MinWidth={{$TrayInFrame?$DockOffset+$DockWidth:skip()}}
-      - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
+      - MinWidth={{$TrayInFrame?containerGridWidth:skip()}}
+      - // Spans the taskbar, so that an auto-hidden taskbar comes back wherever the pointer reaches the screen edge.
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
-      - Margin=0,3,{{$TrayInFrame?0:12}},3
+      - Margin={{$TrayInFrame?0:`0,3,12,3`}}
+      - // Where TrayInFrame is set, the dock background and the items take the vertical margins instead, since an auto-hidden taskbar doesn't come back on hover while the root grid has them.
       - BorderThickness={{$TrayInFrame?0:`$BorderThickness`}}
       - BorderBrush:={{$TrayInFrame?skip():`$BorderBrush`}}
       - CornerRadius={{$TrayInFrame?0:$CornerRadius}}
@@ -393,7 +396,7 @@ controlStyles:
       - BorderBrush:={{$TrayInFrame?`$BorderBrush`:skip()}}
       - CornerRadius={{$TrayInFrame?$CornerRadius:skip()}}
       - Background:={{$TrayInFrame?`$Background`:skip()}}
-      - Margin={{$TrayInFrame?$DockOffset:skip()}},0,{{$TrayInFrame?max(DockRepeaterWidth-$DockOffset-$DockWidth,0):skip()}},0
+      - Margin={{$TrayInFrame?$DockOffset:skip()}},3,{{$TrayInFrame?max(containerGridWidth-$DockOffset-$DockWidth,0):skip()}},3
   - target: Rectangle#BackgroundFill
     styles:
       - Visibility=1
@@ -605,14 +608,13 @@ controlStyles:
   - target: Taskbar.TaskbarExtensionElement > ContentPresenter > SystemTray.SystemTrayFrame
     styles:
       - ActualWidth=>TrayInFrameWidth
-      - Margin={{$TrayInFrame?(containerGridWidth-TrayInFrameWidth-(1.3+$DockOffset)-(DockRepeaterWidth-TrayInFrameWidth-13)):skip()}},-4,{{$TrayInFrame?-((containerGridWidth-TrayInFrameWidth-(1.3+$DockOffset)-(DockRepeaterWidth-TrayInFrameWidth-13))-13):skip()}},-4
+      - Margin={{$TrayInFrame?(containerGridWidth-TrayInFrameWidth-(1.3+$DockOffset)-(DockRepeaterWidth-TrayInFrameWidth)):skip()}},-4,{{$TrayInFrame?-(containerGridWidth-TrayInFrameWidth-(1.3+$DockOffset)-(DockRepeaterWidth-TrayInFrameWidth)):skip()}},-4
       - // Moves the tray to the screen edge. The negative right margin keeps the tray item's width, and so the repeater's, independent of the move.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
-      - Margin={{$TrayInFrame?`0,-3,0,-3`:skip()}}
-      - // Where TrayInFrame is set, keeps the repeater at the top of the frame, and the items take the root grid's vertical offset instead.
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
-      - MaxWidth={{$TrayInFrame?min(1200,containerGridWidth-2*TrayInFrameWidth)+TrayInFrameWidth-1.6:skip()}}
+      - MaxWidth={{$TrayInFrame?min(1200,containerGridWidth-2*TrayInFrameWidth)+TrayInFrameWidth-1.6-13:skip()}}
+      - // Keeps room for the 13 before the tray, which isn't part of the repeater's width.
       - ActualWidth=>DockRepeaterWidth
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.AugmentedEntryPointButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
     styles:

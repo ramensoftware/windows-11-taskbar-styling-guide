@@ -102,15 +102,17 @@ controlStyles:
 
       - Grid.Column=1
       - HorizontalAlignment={{$TrayInFrame?`Left`:`Center`}}
-      - MinWidth={{$TrayInFrame?$HotbarOffset+DockRepeaterWidth-TrayInFrameWidth+20:skip()}}
-      - // Makes room for the hotbar background, since the item offset below isn't part of the repeater's width.
+      - MinWidth={{$TrayInFrame?containerGridWidth:skip()}}
+      - // Spans the taskbar, so that an auto-hidden taskbar comes back wherever the pointer reaches the screen edge.
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the hotbar when its width changes. Explorer's slide animation would leave them outside of the resized hotbar for a moment.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
       - Transitions:=<TransitionCollection><EntranceThemeTransition HorizontalOffset="0" VerticalOffset="0" /></TransitionCollection>
       - Padding={{$TrayInFrame?0:`20,0,20,0`}}
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground
     styles:
-      - Margin={{$TrayInFrame?20+$HotbarOffset:skip()}},0,{{$TrayInFrame?max(TrayInFrameWidth-$HotbarOffset,0):skip()}},0
+      - Margin={{$TrayInFrame?20+$HotbarOffset:skip()}},0,{{$TrayInFrame?max(containerGridWidth-$HotbarOffset-DockRepeaterWidth+TrayInFrameWidth-20,0):skip()}},0
   - target: SystemTray.SystemTrayFrame
     styles:
       - Height=70

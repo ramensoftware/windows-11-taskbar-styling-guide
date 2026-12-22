@@ -116,7 +116,8 @@ controlStyles:
     styles:
       - Grid.Column=1
       - Width={{taskbarDock==`vertical`?skip():$TrayInFrame?`Auto`:$TaskbarFrameWidth}}
-      - MinWidth={{$TrayInFrame?max((containerGridWidth-$TaskbarFrameWidth)/2,0)+$TaskbarFrameWidth:skip()}}
+      - MinWidth={{$TrayInFrame?max(containerGridWidth,$TaskbarFrameWidth):skip()}}
+      - // Spans the taskbar, so that an auto-hidden taskbar comes back wherever the pointer reaches the screen edge.
       - Height={{taskbarDock==`vertical`?skip():($TaskbarHeight+$BottomGap)}}
       - MinHeight={{$TaskbarHeight+$BottomGap}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:`Center`}}
@@ -131,7 +132,7 @@ controlStyles:
       - BorderBrush:={{$TrayInFrame?`$LiquidBorder`:skip()}}
       - BorderThickness={{$TrayInFrame?`0.5,1,0.5,1`:skip()}}
       - CornerRadius={{$TrayInFrame?$GlobalRadius:skip()}}
-      - Margin={{$TrayInFrame?max((containerGridWidth-$TaskbarFrameWidth)/2,0):skip()}},0,0,0
+      - Margin={{$TrayInFrame?max((containerGridWidth-$TaskbarFrameWidth)/2,0):skip()}},0,{{$TrayInFrame?max((containerGridWidth-$TaskbarFrameWidth)/2,0):skip()}},$BottomGap
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle
     styles:
       - Visibility=Collapsed
@@ -141,7 +142,8 @@ controlStyles:
       - BorderBrush:={{$TrayInFrame?skip():`$LiquidBorder`}}
       - BorderThickness={{$TrayInFrame?0:`0.5,1,0.5,1`}}
       - CornerRadius={{$TrayInFrame?0:$GlobalRadius}}
-      - Margin=0,0,0,$BottomGap
+      - Margin=0,0,0,{{$TrayInFrame?0:$BottomGap}}
+      - // Where TrayInFrame is set, the taskbar background and the repeater take the bottom gap instead, since an auto-hidden taskbar doesn't come back on hover while the root grid has vertical margins.
       - Padding=0
   - target: SystemTray.SystemTrayFrame
     styles:
@@ -219,6 +221,7 @@ controlStyles:
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
       - VerticalAlignment=Center
+      - Margin={{$TrayInFrame?`0,0,0,$BottomGap`:skip()}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
       - Width={{$TrayInFrame?$TaskbarFrameWidth:skip()}}
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton

@@ -887,20 +887,17 @@ controlStyles:
 # Dock Top and Bottom Gap
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
-      - Margin=0,$DockTopGap,0,$DockBottomGap
+      - Margin=0,{{$TrayInFrame?0:$DockTopGap}},0,{{$TrayInFrame?0:$DockBottomGap}}
+      - // Where TrayInFrame is set, the dock background and the items take the gaps instead, since an auto-hidden taskbar doesn't come back on hover while the root grid has vertical margins.
 # Dock Background and Border
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
-      - Margin={{$TrayInFrame?$DockMargin:skip()}},0,{{$TrayInFrame?$DockMargin:skip()}},0
+      - Margin={{$TrayInFrame?$DockMargin:skip()}},$DockTopGap,{{$TrayInFrame?$DockMargin:skip()}},$DockBottomGap
       - Background:=$lumiBackground
       - BorderThickness=$bt
       - BorderBrush=$bb
       - CornerRadius=$mcr
 # Widget To Program Window Buttons Gap Remove
-  - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
-    styles:
-      - Margin={{$TrayInFrame?0:skip()}},{{-($DockTopGap)}},0,{{-($DockBottomGap)}}
-      - // Where TrayInFrame is set, keeps the repeater at the top of the frame, and the items take the root grid's vertical offset instead.
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
     styles:
       - Margin={{$TrayInFrame?0:skip()}},$DockTopGap,0,$DockBottomGap

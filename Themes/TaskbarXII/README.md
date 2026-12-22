@@ -66,18 +66,21 @@ controlStyles:
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - Height={{taskbarDock==`vertical`?skip():56}}
       - MaxWidth={{taskbarDock==`vertical`?skip():$TrayInFrame?skip():containerGridWidth>0?containerGridWidth:skip()}}
-      - MinWidth={{$TrayInFrame?$DockOffset+DockRepeaterWidth-TrayInFrameWidth-1:skip()}}
-      - // Makes room for the dock background, since the item offset below isn't part of the repeater's width.
+      - MinWidth={{$TrayInFrame?containerGridWidth:skip()}}
+      - // Spans the taskbar, so that an auto-hidden taskbar comes back wherever the pointer reaches the screen edge.
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: Taskbar.TaskbarFrame > Grid
     styles:
-      - Height=48
+      - Height={{$TrayInFrame?`Auto`:48}}
+      - // Where TrayInFrame is set, the root grid fills the frame, since an auto-hidden taskbar doesn't come back on hover while it's shorter. The background keeps the height of 48, and the items take the vertical offset.
       - CornerRadius={{$TrayInFrame?0:4}}
   - target: Taskbar.TaskbarBackground#BackgroundControl
     styles:
       - Transform3D:=<CompositeTransform3D TranslateX="{{$separateWidget?(widgetWidth==``?skip():widgetWidth+4.5):skip()}}"/>
       - Opacity=0.7
       - Height=48
-      - Margin={{$TrayInFrame?$DockOffset:skip()}},0,{{$TrayInFrame?max(TrayInFrameWidth+1-$DockOffset,0)+($separateWidget?(widgetWidth==``?0:widgetWidth+4.5):0):skip()}},0
+      - Margin={{$TrayInFrame?$DockOffset:skip()}},0,{{$TrayInFrame?max(containerGridWidth-$DockOffset-DockRepeaterWidth+TrayInFrameWidth+1,0)+($separateWidget?(widgetWidth==``?0:widgetWidth+4.5):0):skip()}},0
       - // The translation above moves the background past the dock's end, which the frame's rounded corners clip on other builds.
   - target: Taskbar.TaskbarBackground > Grid
     styles:
@@ -88,21 +91,24 @@ controlStyles:
       - Height=0
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
-      - Margin={{$TrayInFrame?`0,-4,0,-4`:`3,0,3,0`}}
-      - // Where TrayInFrame is set, keeps the repeater at the top of the frame, and the items take the root grid's vertical offset instead.
+      - Margin={{$TrayInFrame?0:`3,0,3,0`}}
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
       - MaxWidth={{$TrayInFrame?containerGridWidth-3:skip()}}
       - ActualWidth=>DockRepeaterWidth
-  - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.AugmentedEntryPointButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
+  - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
     styles:
       - Margin={{$TrayInFrame?3+$DockOffset:skip()}},4,{{$TrayInFrame?-(3+$DockOffset):skip()}},4
       - // Moves each item by the dock offset. The negative right margin keeps the item's width, and so the repeater's, independent of the offset. Also replaces the gap Explorer adds before the tray.
+  - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.AugmentedEntryPointButton
+    styles:
+      - Margin={{$TrayInFrame?$DockOffset:skip()}},4,{{$TrayInFrame?-$DockOffset:skip()}},4
+      - // Like the other items, but 3 px earlier, and the panel's margins below give the 3 px back. This keeps the separate widget's background within its item, since with click-through enabled the taskbar shows only within the items and the dock background.
   - target: Taskbar.AugmentedEntryPointButton > Taskbar.TaskListButtonPanel
     styles:
       - Background:={{$separateWidget?`<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.6" />`:skip()}}
       - CornerRadius={{$separateWidget?4:skip()}}
       - Padding={{$separateWidget?`6,0,6,0`:skip()}}
-      - Margin={{$separateWidget?-3:-4}},0,8,0
+      - Margin={{($separateWidget?-3:-4)+($TrayInFrame?3:0)}},0,{{$TrayInFrame?5:8}},0
       - Width=>widgetBaseWidth
       - MinWidth={{$separateWidget?(widgetBaseWidth>0?widgetBaseWidth+8:skip()):skip()}}
       - ActualWidth=>widgetWidth
