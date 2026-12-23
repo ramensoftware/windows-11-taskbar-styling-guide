@@ -116,6 +116,9 @@ controlStyles:
   - target: Taskbar.TaskbarExtensionElement
     styles:
       - Margin={{$TrayInFrame?8+$DockOffset:skip()}},0,{{$TrayInFrame?-(8+$DockOffset):skip()}},0
+  - target: Taskbar.TaskbarExtensionElement > ContentPresenter > SearchUx.SearchUI.SearchButtonControl, Taskbar.TaskbarExtensionElement > ContentPresenter > ComposerTaskbarUX.SystemComposerEntryButton
+    styles:
+      - Margin=0,{{taskbarDock==`vertical`?skip():$FrameTopGap}},0,$FrameBottomGap
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
     styles:
       - Visibility=Collapsed
