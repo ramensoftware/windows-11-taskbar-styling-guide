@@ -103,6 +103,10 @@ controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground
     styles:
       - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?skip():`-8,0,-8,0`}}
+  - target: Taskbar.AugmentedEntryPointButton
+    styles:
+      - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?8+$DockOffset:0}},{{$FrameTopGap-2}},{{$TrayInFrame?-(8+$DockOffset):0}},{{$FrameBottomGap-2}}
+      - // 2 px taller than the other buttons on each side, so that both lines of the weather text fit in the plate.
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
       - Background:=$DockBackground
