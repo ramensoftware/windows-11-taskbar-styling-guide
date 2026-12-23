@@ -78,7 +78,8 @@ controlStyles:
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - HorizontalAlignment={{taskbarDock==`vertical`?skip():$TrayInFrame?`Left`:`Center`}}
       - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?0:$FrameMarginX}},0,{{$TrayInFrame?0:$FrameMarginX}},0
-      - MinWidth={{$TrayInFrame?$DockOffset+DockRepeaterWidth-TrayInFrameWidth+16:skip()}}
+      - MinWidth={{$TrayInFrame?DockContainerWidth:skip()}}
+      - // Spans the taskbar, so that an auto-hidden taskbar comes back wherever the pointer reaches the screen edge.
       - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
       - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: :root > ScrollViewer > ScrollContentPresenter > Border
@@ -86,11 +87,13 @@ controlStyles:
       - ActualWidth=>DockContainerWidth
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
+      - Background={{$TrayInFrame?`Transparent`:skip()}}
       - Padding={{taskbarDock==`vertical`?skip():$TrayInFrame?0:`8,0,8,0`}}
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
       - ActualWidth=>DockRepeaterWidth
+      - Transitions:={{$TrayInFrame?`<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>`:skip()}}
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.AugmentedEntryPointButton
     styles:
       - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?8+$DockOffset:0}},$FrameTopGap,{{$TrayInFrame?-(8+$DockOffset):0}},$FrameBottomGap
@@ -100,7 +103,7 @@ controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
       - Background:=$DockBackground
-      - Margin={{$TrayInFrame?$DockOffset:0}},{{taskbarDock==`vertical`?0:$FrameTopGap}},{{$TrayInFrame?max(TrayInFrameWidth-16-$DockOffset,0):0}},{{taskbarDock==`vertical`?0:$FrameBottomGap}}
+      - Margin={{$TrayInFrame?$DockOffset:0}},{{taskbarDock==`vertical`?0:$FrameTopGap}},{{$TrayInFrame?max(DockContainerWidth-$DockOffset-DockRepeaterWidth+TrayInFrameWidth-16,0):0}},{{taskbarDock==`vertical`?0:$FrameBottomGap}}
       - CornerRadius=$DockCornerRadius
       - BorderThickness=$DockBorderThickness
       - BorderBrush:=$DockBorderBrush
