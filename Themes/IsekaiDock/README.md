@@ -144,6 +144,9 @@ controlStyles:
       - Background@MultiWindowNormal=$ButtonBgMulti
       - Background@MultiWindowPointerOver=$ButtonBgMultiHover
       - Background@MultiWindowActive=$ButtonBgMultiActive
+  - target: Border#MultiWindowElement
+    styles:
+      - Visibility=Collapsed
   - target: Grid#IconPanel@RunningIndicatorStates > Rectangle#RunningIndicator, Taskbar.TaskListLabeledButtonPanel@RunningIndicatorStates > Rectangle#RunningIndicator
     styles:
       - RadiusX=$IndicatorRadiusX
