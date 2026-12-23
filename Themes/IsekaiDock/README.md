@@ -153,6 +153,8 @@ controlStyles:
       - Fill=$IndicatorFill
       - Fill@ActiveRunningIndicator=$IndicatorActiveFill
       - Width@ActiveRunningIndicator=$IndicatorActiveWidth
+      - Margin={{taskbarDock==`vertical`?skip():1}},1,1,{{min(1,8-($FrameTopGap+$FrameBottomGap)/2-$IndicatorHeight)}}
+      - // Moves tall indicators down, clear of the icon.
   - target: StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid
     styles:
       - Background:=$TrayBackground
