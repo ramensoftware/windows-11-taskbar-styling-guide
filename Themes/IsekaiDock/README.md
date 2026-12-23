@@ -84,11 +84,7 @@ controlStyles:
       - ActualWidth=>DockContainerWidth
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
-      - Background:={{$TrayInFrame?skip():`$DockBackground`}}
       - Padding={{taskbarDock==`vertical`?skip():$TrayInFrame?0:`8,0,8,0`}}
-      - CornerRadius={{$TrayInFrame?0:`$DockCornerRadius`}}
-      - BorderThickness={{$TrayInFrame?0:`$DockBorderThickness`}}
-      - BorderBrush:={{$TrayInFrame?skip():`$DockBorderBrush`}}
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
@@ -96,13 +92,16 @@ controlStyles:
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.AugmentedEntryPointButton
     styles:
       - Margin={{$TrayInFrame?8+$DockOffset:skip()}},{{$TrayInFrame?$FrameTopGap:skip()}},{{$TrayInFrame?-(8+$DockOffset):skip()}},{{$TrayInFrame?$FrameBottomGap:skip()}}
+  - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground
+    styles:
+      - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?skip():`-8,0,-8,0`}}
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
-      - Background:={{$TrayInFrame?`$DockBackground`:skip()}}
-      - Margin={{$TrayInFrame?$DockOffset:skip()}},{{$TrayInFrame?$FrameTopGap:skip()}},{{$TrayInFrame?max(TrayInFrameWidth-16-$DockOffset,0):skip()}},{{$TrayInFrame?$FrameBottomGap:skip()}}
-      - CornerRadius={{$TrayInFrame?`$DockCornerRadius`:skip()}}
-      - BorderThickness={{$TrayInFrame?`$DockBorderThickness`:skip()}}
-      - BorderBrush:={{$TrayInFrame?`$DockBorderBrush`:skip()}}
+      - Background:=$DockBackground
+      - Margin={{$TrayInFrame?$DockOffset:0}},{{$TrayInFrame?$FrameTopGap:0}},{{$TrayInFrame?max(TrayInFrameWidth-16-$DockOffset,0):0}},{{$TrayInFrame?$FrameBottomGap:0}}
+      - CornerRadius=$DockCornerRadius
+      - BorderThickness=$DockBorderThickness
+      - BorderBrush:=$DockBorderBrush
   - target: Taskbar.TaskbarExtensionElement > ContentPresenter > SystemTray.SystemTrayFrame
     styles:
       - ActualWidth=>TrayInFrameWidth
