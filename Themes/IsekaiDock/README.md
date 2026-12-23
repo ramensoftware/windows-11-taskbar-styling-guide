@@ -170,7 +170,10 @@ controlStyles:
 
 ## Presets
 
-To switch to a preset, replace the entire `styleConstants` section in the mod's textual settings with the preset's `styleConstants` block below.
+To switch to a preset, go to the mod's "Settings" tab and select "Textual mode":
+
+* If the theme is selected in the mod's settings, replace the entire `styleConstants` section with the preset's `styleConstants` block below.
+* If you imported the theme manually, replace the constants from `FrameMarginX` to `SearchBackground` with the preset's, and keep the ones after them, which are part of the layout.
 
 ### 03. Golden Ascent
 
@@ -214,9 +217,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#FFF4CF" />
   - SearchCornerRadius=8,2,8,2
   - SearchBackground=#203F86D6
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -262,9 +262,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#2E8C88" />
   - SearchCornerRadius=16
   - SearchBackground=#202E8C88
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -310,9 +307,6 @@ styleConstants:
   - TrayBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#5560B8" Offset="0"/><GradientStop Color="#D8CCFF" Offset="0.5"/><GradientStop Color="#5560B8" Offset="1"/></LinearGradientBrush>
   - SearchCornerRadius=8
   - SearchBackground=#205560B8
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -358,9 +352,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#FFC98A" />
   - SearchCornerRadius=10
   - SearchBackground=#202F8DB5
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -406,9 +397,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#D97A34" />
   - SearchCornerRadius=14
   - SearchBackground=#20D97A34
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -454,9 +442,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#6B7488" />
   - SearchCornerRadius=0
   - SearchBackground=#206B7488
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -502,9 +487,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#7D3A30" />
   - SearchCornerRadius=4
   - SearchBackground=#207D3A30
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -550,9 +532,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#E9D84A" />
   - SearchCornerRadius=8,0,8,0
   - SearchBackground=#20E9D84A
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -598,9 +577,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#F3E3BB" />
   - SearchCornerRadius=6
   - SearchBackground=#20A48ACF
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -646,9 +622,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#C25A55" />
   - SearchCornerRadius=10,10,0,0
   - SearchBackground=#20C25A55
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -694,9 +667,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#48A874" />
   - SearchCornerRadius=10
   - SearchBackground=#2048A874
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -742,9 +712,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#B87D42" />
   - SearchCornerRadius=6
   - SearchBackground=#20B87D42
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -790,9 +757,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#E8C872" />
   - SearchCornerRadius=10,2,10,2
   - SearchBackground=#207A3348
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -838,9 +802,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#79B75A" />
   - SearchCornerRadius=18
   - SearchBackground=#2079B75A
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -886,9 +847,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#64796F" />
   - SearchCornerRadius=8
   - SearchBackground=#2064796F
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -934,9 +892,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#4FA37C" />
   - SearchCornerRadius=12,0,12,0
   - SearchBackground=#204FA37C
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -982,9 +937,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#F0D890" />
   - SearchCornerRadius=8
   - SearchBackground=#207659B5
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1030,9 +982,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#F0C868" />
   - SearchCornerRadius=0,0,10,10
   - SearchBackground=#20A03A3A
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1078,9 +1027,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#6E9C5C" />
   - SearchCornerRadius=6,6,0,0
   - SearchBackground=#206E9C5C
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1126,9 +1072,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#F5E9A8" />
   - SearchCornerRadius=16
   - SearchBackground=#205666B8
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1174,9 +1117,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#7FDCD0" />
   - SearchCornerRadius=14
   - SearchBackground=#20C46FAA
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1222,9 +1162,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#D0A05C" />
   - SearchCornerRadius=10
   - SearchBackground=#20D0A05C
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1270,9 +1207,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#7A9457" />
   - SearchCornerRadius=8
   - SearchBackground=#207A9457
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1318,9 +1252,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#B65DB0" />
   - SearchCornerRadius=4
   - SearchBackground=#20B65DB0
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1366,9 +1297,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#8EE6DE" />
   - SearchCornerRadius=10
   - SearchBackground=#20C77FBF
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1414,9 +1342,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#8A5C22" />
   - SearchCornerRadius=8
   - SearchBackground=#208A5C22
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1462,9 +1387,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#5CD0E8" />
   - SearchCornerRadius=16
   - SearchBackground=#207896B4
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1510,9 +1432,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#79B033" />
   - SearchCornerRadius=12,6,14,4
   - SearchBackground=#2079B033
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1558,9 +1477,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#D98AA6" />
   - SearchCornerRadius=18
   - SearchBackground=#20D98AA6
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1606,9 +1522,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#FF7DA8" />
   - SearchCornerRadius=6
   - SearchBackground=#204B5F84
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1654,9 +1567,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#FFE066" />
   - SearchCornerRadius=2
   - SearchBackground=#20FF6B8A
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1702,9 +1612,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="Transparent" />
   - SearchCornerRadius=18
   - SearchBackground=#208DCBD8
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1750,9 +1657,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="Transparent" />
   - SearchCornerRadius=10
   - SearchBackground=#20B7DDF7
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1798,9 +1702,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#F7C9A0" />
   - SearchCornerRadius=10
   - SearchBackground=#206DA8C4
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1846,9 +1747,6 @@ styleConstants:
   - TrayBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#3F6DB5" Offset="0"/><GradientStop Color="#F7E2A0" Offset="1"/></LinearGradientBrush>
   - SearchCornerRadius=16
   - SearchBackground=#203F6DB5
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1894,9 +1792,6 @@ styleConstants:
   - TrayBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#3E9C93" Offset="0"/><GradientStop Color="#D3DCF7" Offset="0.5"/><GradientStop Color="#3E9C93" Offset="1"/></LinearGradientBrush>
   - SearchCornerRadius=10
   - SearchBackground=#203E9C93
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1942,9 +1837,6 @@ styleConstants:
   - TrayBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#C9505E" Offset="0"/><GradientStop Color="#C9505E" Offset="0.5"/><GradientStop Color="#7DB2F2" Offset="0.501"/><GradientStop Color="#7DB2F2" Offset="1"/></LinearGradientBrush>
   - SearchCornerRadius=8
   - SearchBackground=#20C9505E
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -1990,9 +1882,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#8FB8A8" />
   - SearchCornerRadius=16,5,16,5
   - SearchBackground=#208FB8A8
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -2038,9 +1927,6 @@ styleConstants:
   - TrayBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#A6CCF2" Offset="0"/><GradientStop Color="#C98BA8" Offset="0.5"/><GradientStop Color="#A6CCF2" Offset="1"/></LinearGradientBrush>
   - SearchCornerRadius=18
   - SearchBackground=#20C98BA8
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -2086,9 +1972,6 @@ styleConstants:
   - TrayBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#F08F9E" Offset="0"/><GradientStop Color="#F1B9A6" Offset="0.5"/><GradientStop Color="#6F8FC7" Offset="1"/></LinearGradientBrush>
   - SearchCornerRadius=14
   - SearchBackground=#206F8FC7
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -2134,9 +2017,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#CCFFFFFF" />
   - SearchCornerRadius=14
   - SearchBackground=#208EC9FF
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -2182,9 +2062,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#CCFFFFFF" />
   - SearchCornerRadius=14
   - SearchBackground=#206EC6FF
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -2230,9 +2107,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#99FFFFFF" />
   - SearchCornerRadius=14
   - SearchBackground=#206C7CE0
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -2278,9 +2152,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#E8C46A" />
   - SearchCornerRadius=14
   - SearchBackground=#20C9B3FF
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -2326,9 +2197,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#FFFFFF" />
   - SearchCornerRadius=14
   - SearchBackground=#208FD3FF
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -2374,9 +2242,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#FFD27A" />
   - SearchCornerRadius=14
   - SearchBackground=#20FF7A8A
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -2422,9 +2287,6 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#7DF3FF" />
   - SearchCornerRadius=14
   - SearchBackground=#20FF7AD9
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
 
@@ -2470,8 +2332,5 @@ styleConstants:
   - TrayBorderBrush=<SolidColorBrush Color="#8CCB9B" />
   - SearchCornerRadius=14
   - SearchBackground=#208CCB9B
-  - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
-  - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
