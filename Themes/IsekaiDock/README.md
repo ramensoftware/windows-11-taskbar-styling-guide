@@ -6,11 +6,20 @@
 
 ## Notes
 
-A floating anime-inspired taskbar dock with `$TrayInFrame` positioning (keeping the system tray at the far right on modern Windows 11 builds). The default configuration is **Frost Realm**, and 48 additional color/shape presets are provided below via `styleConstants`.
+A floating anime-inspired taskbar dock, with the system tray in a matching pill at the far right. The default configuration is **Frost Realm**, and 48 additional color/shape presets are provided [below](#presets) via `styleConstants`.
+
+## Theme selection
+
+The theme is integrated into the mod and can be selected directly from the mod's
+settings:
+
+* Open the Windows 11 Taskbar Styler mod in Windhawk.
+* Go to the "Settings" tab.
+* Select the theme and save the settings.
 
 ## Manual installation
 
-The theme styles can be imported manually. To do that, follow these steps:
+The theme styles can also be imported manually. To do that, follow these steps:
 
 * Open the Windows 11 Taskbar Styler mod in Windhawk.
 * Go to the "Settings" tab and select "Textual mode".
@@ -2466,4 +2475,3 @@ styleConstants:
   - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 ```
 </details>
-
