@@ -34,6 +34,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#B4DFEA" TintOpacity="0.88" FallbackColor="#B4DFEA" />
+  - ColorMode=Light
   - DockCornerRadius=14
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#60FFFFFF" />
@@ -159,6 +160,10 @@ controlStyles:
     styles:
       - CornerRadius=$SearchCornerRadius
       - Background:=$SearchBackground
+  - target: Grid#IconPanel, Taskbar.TaskListLabeledButtonPanel, Taskbar.ExperienceToggleButton > Taskbar.TaskListButtonPanel, Taskbar.OverflowToggleButton > Taskbar.TaskListButtonPanel, SearchUx.SearchUI.SearchButtonRootGrid, ComposerTaskbarUX.SystemComposerEntryButton > Grid, SystemTray.ChevronIconView, SystemTray.NotificationAreaIcons > ItemsPresenter, SystemTray.Stack#MainStack, SystemTray.Stack#NonActivatableStack, SystemTray.Stack#SecondaryClockStack, SystemTray.OmniButton
+    styles:
+      - RequestedTheme=$ColorMode
+      - // Not set on the taskbar frame, since flyouts such as the hidden icons one would inherit it.
   - target: SystemTray.ChevronIconView
     styles:
       - Padding=0
@@ -197,6 +202,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#F6C84C" TintOpacity="0.9" FallbackColor="#F6C84C" />
+  - ColorMode=Light
   - DockCornerRadius=16,4,16,4
   - DockBorderThickness=2
   - DockBorderBrush=<SolidColorBrush Color="#FFF4CF" />
@@ -242,6 +248,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<AcrylicBrush TintColor="#5FB3AE" TintOpacity="0.9" FallbackColor="#5FB3AE" />
+  - ColorMode=Light
   - DockCornerRadius=22
   - DockBorderThickness=1.5
   - DockBorderBrush=<SolidColorBrush Color="#2E8C88" />
@@ -287,6 +294,7 @@ styleConstants:
   - FrameTopGap=2
   - FrameBottomGap=0
   - DockBackground=<AcrylicBrush TintColor="#7C86D6" TintOpacity="0.9" FallbackColor="#7C86D6" />
+  - ColorMode=Light
   - DockCornerRadius=8
   - DockBorderThickness=1
   - DockBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#5560B8" Offset="0"/><GradientStop Color="#D8CCFF" Offset="0.5"/><GradientStop Color="#5560B8" Offset="1"/></LinearGradientBrush>
@@ -332,6 +340,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#5EB8D8" TintOpacity="0.88" FallbackColor="#5EB8D8" />
+  - ColorMode=Light
   - DockCornerRadius=14
   - DockBorderThickness=1.5
   - DockBorderBrush=<SolidColorBrush Color="#FFC98A" />
@@ -377,6 +386,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#F0A66F" TintOpacity="0.9" FallbackColor="#F0A66F" />
+  - ColorMode=Light
   - DockCornerRadius=20
   - DockBorderThickness=0,0,0,3
   - DockBorderBrush=<SolidColorBrush Color="#D97A34" />
@@ -422,6 +432,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<AcrylicBrush TintColor="#9AA3B5" TintOpacity="0.9" FallbackColor="#9AA3B5" />
+  - ColorMode=Light
   - DockCornerRadius=0
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#6B7488" />
@@ -467,6 +478,7 @@ styleConstants:
   - FrameTopGap=2
   - FrameBottomGap=0
   - DockBackground=<AcrylicBrush TintColor="#A8574A" TintOpacity="0.92" FallbackColor="#A8574A" />
+  - ColorMode=Dark
   - DockCornerRadius=4
   - DockBorderThickness=2
   - DockBorderBrush=<SolidColorBrush Color="#7D3A30" />
@@ -512,6 +524,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#6FD3E6" TintOpacity="0.9" FallbackColor="#6FD3E6" />
+  - ColorMode=Light
   - DockCornerRadius=16,0,16,0
   - DockBorderThickness=1.5
   - DockBorderBrush=<SolidColorBrush Color="#E9D84A" />
@@ -557,6 +570,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#CDB8EC" TintOpacity="0.9" FallbackColor="#CDB8EC" />
+  - ColorMode=Light
   - DockCornerRadius=6
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#F3E3BB" />
@@ -602,6 +616,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#E58A82" TintOpacity="0.9" FallbackColor="#E58A82" />
+  - ColorMode=Light
   - DockCornerRadius=16,16,0,0
   - DockBorderThickness=1.5
   - DockBorderBrush=<SolidColorBrush Color="#C25A55" />
@@ -647,6 +662,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#78CF9A" TintOpacity="0.9" FallbackColor="#78CF9A" />
+  - ColorMode=Light
   - DockCornerRadius=12
   - DockBorderThickness=2
   - DockBorderBrush=<SolidColorBrush Color="#48A874" />
@@ -692,6 +708,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#D9A66C" TintOpacity="0.9" FallbackColor="#D9A66C" />
+  - ColorMode=Light
   - DockCornerRadius=8
   - DockBorderThickness=1.5
   - DockBorderBrush=<SolidColorBrush Color="#B87D42" />
@@ -737,6 +754,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<AcrylicBrush TintColor="#A65A6B" TintOpacity="0.92" FallbackColor="#A65A6B" />
+  - ColorMode=Dark
   - DockCornerRadius=20,4,20,4
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#E8C872" />
@@ -782,6 +800,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=10
   - DockBackground=<AcrylicBrush TintColor="#A9D688" TintOpacity="0.9" FallbackColor="#A9D688" />
+  - ColorMode=Light
   - DockCornerRadius=28
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#79B75A" />
@@ -827,6 +846,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#8FA39A" TintOpacity="0.9" FallbackColor="#8FA39A" />
+  - ColorMode=Light
   - DockCornerRadius=10
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#64796F" />
@@ -872,6 +892,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<AcrylicBrush TintColor="#7CC7A1" TintOpacity="0.9" FallbackColor="#7CC7A1" />
+  - ColorMode=Light
   - DockCornerRadius=24,0,24,0
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#4FA37C" />
@@ -917,6 +938,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#9F84D6" TintOpacity="0.9" FallbackColor="#9F84D6" />
+  - ColorMode=Light
   - DockCornerRadius=10
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#F0D890" />
@@ -962,6 +984,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#C9605C" TintOpacity="0.92" FallbackColor="#C9605C" />
+  - ColorMode=Light
   - DockCornerRadius=0,0,16,16
   - DockBorderThickness=1.5
   - DockBorderBrush=<SolidColorBrush Color="#F0C868" />
@@ -1007,6 +1030,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<AcrylicBrush TintColor="#9CC48A" TintOpacity="0.9" FallbackColor="#9CC48A" />
+  - ColorMode=Light
   - DockCornerRadius=6,6,0,0
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#6E9C5C" />
@@ -1052,6 +1076,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<AcrylicBrush TintColor="#7F90D8" TintOpacity="0.88" FallbackColor="#7F90D8" />
+  - ColorMode=Light
   - DockCornerRadius=24
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#F5E9A8" />
@@ -1097,6 +1122,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<AcrylicBrush TintColor="#E39BCB" TintOpacity="0.88" FallbackColor="#E39BCB" />
+  - ColorMode=Light
   - DockCornerRadius=18
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#7FDCD0" />
@@ -1142,6 +1168,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#EBC98E" TintOpacity="0.9" FallbackColor="#EBC98E" />
+  - ColorMode=Light
   - DockCornerRadius=12
   - DockBorderThickness=0,0,0,3
   - DockBorderBrush=<SolidColorBrush Color="#D0A05C" />
@@ -1187,6 +1214,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#9DB57A" TintOpacity="0.9" FallbackColor="#9DB57A" />
+  - ColorMode=Light
   - DockCornerRadius=10
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#7A9457" />
@@ -1232,6 +1260,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#E58AD6" Offset="0"/><GradientStop Color="#B65DB0" Offset="1"/></LinearGradientBrush>
+  - ColorMode=Light
   - DockCornerRadius=4
   - DockBorderThickness=1.5
   - DockBorderBrush=<SolidColorBrush Color="#B65DB0" />
@@ -1277,6 +1306,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#F3A9D6" Offset="0"/><GradientStop Color="#C77FBF" Offset="1"/></LinearGradientBrush>
+  - ColorMode=Light
   - DockCornerRadius=14
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#8EE6DE" />
@@ -1322,6 +1352,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#B7823F" TintOpacity="0.9" FallbackColor="#B7823F" />
+  - ColorMode=Light
   - DockCornerRadius=12
   - DockBorderThickness=1.5
   - DockBorderBrush=<SolidColorBrush Color="#8A5C22" />
@@ -1367,6 +1398,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<AcrylicBrush TintColor="#9EB8D0" TintOpacity="0.9" FallbackColor="#9EB8D0" />
+  - ColorMode=Light
   - DockCornerRadius=22
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#5CD0E8" />
@@ -1412,6 +1444,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#A8D95F" TintOpacity="0.9" FallbackColor="#A8D95F" />
+  - ColorMode=Light
   - DockCornerRadius=20,10,24,8
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#79B033" />
@@ -1457,6 +1490,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<AcrylicBrush TintColor="#F5B5CB" TintOpacity="0.9" FallbackColor="#F5B5CB" />
+  - ColorMode=Light
   - DockCornerRadius=26
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#D98AA6" />
@@ -1502,6 +1536,7 @@ styleConstants:
   - FrameTopGap=2
   - FrameBottomGap=0
   - DockBackground=<AcrylicBrush TintColor="#6E82A6" TintOpacity="0.92" FallbackColor="#6E82A6" />
+  - ColorMode=Light
   - DockCornerRadius=8
   - DockBorderThickness=0,0,0,1.5
   - DockBorderBrush=<SolidColorBrush Color="#FF7DA8" />
@@ -1547,6 +1582,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#5B6FD6" TintOpacity="0.9" FallbackColor="#5B6FD6" />
+  - ColorMode=Light
   - DockCornerRadius=2
   - DockBorderThickness=2.5
   - DockBorderBrush=<SolidColorBrush Color="#FFE066" />
@@ -1592,6 +1628,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<AcrylicBrush TintColor="#BFE6EE" TintOpacity="0.92" FallbackColor="#BFE6EE" />
+  - ColorMode=Light
   - DockCornerRadius=22
   - DockBorderThickness=0
   - DockBorderBrush=<SolidColorBrush Color="Transparent" />
@@ -1637,6 +1674,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=4
   - DockBackground=<SolidColorBrush Color="#6DB9F2" />
+  - ColorMode=Light
   - DockCornerRadius=0,0,40,40
   - DockBorderThickness=0
   - DockBorderBrush=<SolidColorBrush Color="Transparent" />
@@ -1682,6 +1720,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#A9CFE0" TintOpacity="0.9" FallbackColor="#A9CFE0" />
+  - ColorMode=Light
   - DockCornerRadius=6
   - DockBorderThickness=0,0,0,2
   - DockBorderBrush=<SolidColorBrush Color="#F7C9A0" />
@@ -1727,6 +1766,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<AcrylicBrush TintColor="#5A8FD6" TintOpacity="0.88" FallbackColor="#5A8FD6" />
+  - ColorMode=Light
   - DockCornerRadius=24
   - DockBorderThickness=1
   - DockBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#3F6DB5" Offset="0"/><GradientStop Color="#F7E2A0" Offset="1"/></LinearGradientBrush>
@@ -1772,6 +1812,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#63C3B8" TintOpacity="0.88" FallbackColor="#63C3B8" />
+  - ColorMode=Light
   - DockCornerRadius=12
   - DockBorderThickness=1,1.5,1,1
   - DockBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#3E9C93" Offset="0"/><GradientStop Color="#D3DCF7" Offset="0.5"/><GradientStop Color="#3E9C93" Offset="1"/></LinearGradientBrush>
@@ -1817,6 +1858,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#EE7B86" TintOpacity="0.9" FallbackColor="#EE7B86" />
+  - ColorMode=Light
   - DockCornerRadius=10
   - DockBorderThickness=1.5
   - DockBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#C9505E" Offset="0"/><GradientStop Color="#C9505E" Offset="0.5"/><GradientStop Color="#7DB2F2" Offset="0.501"/><GradientStop Color="#7DB2F2" Offset="1"/></LinearGradientBrush>
@@ -1862,6 +1904,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<AcrylicBrush TintColor="#B8D8C8" TintOpacity="0.9" FallbackColor="#B8D8C8" />
+  - ColorMode=Light
   - DockCornerRadius=24,8,24,8
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#8FB8A8" />
@@ -1907,6 +1950,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#F0B6CD" TintOpacity="0.9" FallbackColor="#F0B6CD" />
+  - ColorMode=Light
   - DockCornerRadius=22
   - DockBorderThickness=1
   - DockBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#A6CCF2" Offset="0"/><GradientStop Color="#C98BA8" Offset="0.5"/><GradientStop Color="#A6CCF2" Offset="1"/></LinearGradientBrush>
@@ -1952,6 +1996,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1"><GradientStop Color="#F1B9A6" Offset="0"/><GradientStop Color="#F08F9E" Offset="0.55"/><GradientStop Color="#6F8FC7" Offset="1"/></LinearGradientBrush>
+  - ColorMode=Light
   - DockCornerRadius=24,14,24,14
   - DockBorderThickness=1
   - DockBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#F08F9E" Offset="0"/><GradientStop Color="#F1B9A6" Offset="0.5"/><GradientStop Color="#6F8FC7" Offset="1"/></LinearGradientBrush>
@@ -1997,6 +2042,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#FF8A80" Offset="0"/><GradientStop Color="#FFD36E" Offset="0.5"/><GradientStop Color="#8EC9FF" Offset="1"/></LinearGradientBrush>
+  - ColorMode=Light
   - DockCornerRadius=22,3,22,3
   - DockBorderThickness=1.5
   - DockBorderBrush=<SolidColorBrush Color="#CCFFFFFF" />
@@ -2042,6 +2088,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#6EC6FF" Offset="0"/><GradientStop Color="#9FA8FF" Offset="0.5"/><GradientStop Color="#A8F0E0" Offset="1"/></LinearGradientBrush>
+  - ColorMode=Light
   - DockCornerRadius=25
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#CCFFFFFF" />
@@ -2087,6 +2134,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#FFB88C" Offset="0"/><GradientStop Color="#E86FA8" Offset="0.5"/><GradientStop Color="#6C7CE0" Offset="1"/></LinearGradientBrush>
+  - ColorMode=Light
   - DockCornerRadius=26,26,4,4
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#99FFFFFF" />
@@ -2132,6 +2180,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#C9B3FF" Offset="0"/><GradientStop Color="#FFC2E2" Offset="0.5"/><GradientStop Color="#FFE3A3" Offset="1"/></LinearGradientBrush>
+  - ColorMode=Light
   - DockCornerRadius=19
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#E8C46A" />
@@ -2177,6 +2226,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#FFB36B" Offset="0"/><GradientStop Color="#FFF1D6" Offset="0.5"/><GradientStop Color="#8FD3FF" Offset="1"/></LinearGradientBrush>
+  - ColorMode=Light
   - DockCornerRadius=11
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#FFFFFF" />
@@ -2222,6 +2272,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#FF7A8A" Offset="0"/><GradientStop Color="#FFF4F4" Offset="0.5"/><GradientStop Color="#FFD27A" Offset="1"/></LinearGradientBrush>
+  - ColorMode=Light
   - DockCornerRadius=5
   - DockBorderThickness=2
   - DockBorderBrush=<SolidColorBrush Color="#FFD27A" />
@@ -2267,6 +2318,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#7DF3FF" Offset="0"/><GradientStop Color="#FF7AD9" Offset="0.5"/><GradientStop Color="#FFF27A" Offset="1"/></LinearGradientBrush>
+  - ColorMode=Light
   - DockCornerRadius=26,2,26,2
   - DockBorderThickness=1.5
   - DockBorderBrush=<SolidColorBrush Color="#7DF3FF" />
@@ -2312,6 +2364,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=8
   - DockBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#B8F0C8" Offset="0"/><GradientStop Color="#8CCB9B" Offset="0.5"/><GradientStop Color="#FFE9A0" Offset="1"/></LinearGradientBrush>
+  - ColorMode=Light
   - DockCornerRadius=2,22,22,22
   - DockBorderThickness=1
   - DockBorderBrush=<SolidColorBrush Color="#8CCB9B" />
