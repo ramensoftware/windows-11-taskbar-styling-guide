@@ -77,7 +77,7 @@ controlStyles:
     styles:
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - HorizontalAlignment={{taskbarDock==`vertical`?skip():$TrayInFrame?`Left`:`Center`}}
-      - Margin={{$TrayInFrame?0:$FrameMarginX}},{{$TrayInFrame?0:$FrameTopGap}},{{$TrayInFrame?0:$FrameMarginX}},{{$TrayInFrame?0:$FrameBottomGap}}
+      - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?0:$FrameMarginX}},{{$TrayInFrame?0:$FrameTopGap}},{{$TrayInFrame?0:$FrameMarginX}},{{$TrayInFrame?0:$FrameBottomGap}}
       - MinWidth={{$TrayInFrame?$DockOffset+DockRepeaterWidth-TrayInFrameWidth+16:skip()}}
   - target: :root > ScrollViewer > ScrollContentPresenter > Border
     styles:
@@ -85,7 +85,7 @@ controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
       - Background:={{$TrayInFrame?skip():`$DockBackground`}}
-      - Padding={{$TrayInFrame?0:`8,0,8,0`}}
+      - Padding={{taskbarDock==`vertical`?skip():$TrayInFrame?0:`8,0,8,0`}}
       - CornerRadius={{$TrayInFrame?0:`$DockCornerRadius`}}
       - BorderThickness={{$TrayInFrame?0:`$DockBorderThickness`}}
       - BorderBrush:={{$TrayInFrame?skip():`$DockBorderBrush`}}
