@@ -152,7 +152,7 @@ controlStyles:
   - target: StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid
     styles:
       - Background:=$TrayBackground
-      - Margin=$TrayMargin
+      - Margin={{taskbarDock==`vertical`?`2,4,2,4`:`$TrayMargin`}}
       - CornerRadius=$TrayCornerRadius
       - BorderThickness=$TrayBorderThickness
       - BorderBrush:=$TrayBorderBrush
