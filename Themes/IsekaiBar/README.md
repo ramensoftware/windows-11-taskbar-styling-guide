@@ -6,11 +6,20 @@
 
 ## Notes
 
-A full-width anime-inspired taskbar bar theme. The default configuration is **Shadow Sovereign**, and 8 additional presets are provided below via `styleConstants`.
+A full-width anime-inspired taskbar bar theme. The default configuration is **Shadow Sovereign**, and 8 additional presets are provided [below](#presets) via `styleConstants`.
+
+## Theme selection
+
+The theme is integrated into the mod and can be selected directly from the mod's
+settings:
+
+* Open the Windows 11 Taskbar Styler mod in Windhawk.
+* Go to the "Settings" tab.
+* Select the theme and save the settings.
 
 ## Manual installation
 
-The theme styles can be imported manually. To do that, follow these steps:
+The theme styles can also be imported manually. To do that, follow these steps:
 
 * Open the Windows 11 Taskbar Styler mod in Windhawk.
 * Go to the "Settings" tab and select "Textual mode".
@@ -465,4 +474,3 @@ styleConstants:
   - SearchBackground=#206BB8DE
 ```
 </details>
-
