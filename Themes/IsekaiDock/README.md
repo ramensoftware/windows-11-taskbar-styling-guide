@@ -79,6 +79,8 @@ controlStyles:
       - HorizontalAlignment={{taskbarDock==`vertical`?skip():$TrayInFrame?`Left`:`Center`}}
       - Margin={{taskbarDock==`vertical`?skip():$TrayInFrame?0:$FrameMarginX}},0,{{$TrayInFrame?0:$FrameMarginX}},0
       - MinWidth={{$TrayInFrame?$DockOffset+DockRepeaterWidth-TrayInFrameWidth+16:skip()}}
+      - Transitions:=<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>
+      - // Moves the buttons together with the dock when its width changes. Explorer's slide animation would leave them outside of the resized dock for a moment.
   - target: :root > ScrollViewer > ScrollContentPresenter > Border
     styles:
       - ActualWidth=>DockContainerWidth
