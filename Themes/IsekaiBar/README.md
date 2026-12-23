@@ -31,6 +31,7 @@ The theme styles can also be imported manually. To do that, follow these steps:
 ```yaml
 styleConstants:
   - BarBackground=<AcrylicBrush TintColor="#6F5BB5" TintOpacity="0.92" FallbackColor="#6F5BB5" />
+  - ColorMode=Dark
   - BarCornerRadius=0
   - BarBorderThickness=0,1.5,0,0
   - BarBorderBrush=<SolidColorBrush Color="#9ED8FF" />
@@ -116,6 +117,10 @@ controlStyles:
     styles:
       - CornerRadius=$SearchCornerRadius
       - Background:=$SearchBackground
+  - target: Grid#IconPanel, Taskbar.TaskListLabeledButtonPanel, Taskbar.ExperienceToggleButton > Taskbar.TaskListButtonPanel, Taskbar.OverflowToggleButton > Taskbar.TaskListButtonPanel, SearchUx.SearchUI.SearchButtonRootGrid, ComposerTaskbarUX.SystemComposerEntryButton > Grid, SystemTray.ChevronIconView, SystemTray.NotificationAreaIcons > ItemsPresenter, SystemTray.Stack#MainStack, SystemTray.Stack#NonActivatableStack, SystemTray.Stack#SecondaryClockStack, SystemTray.OmniButton
+    styles:
+      - RequestedTheme=$ColorMode
+      - // Not set on the taskbar frame, since flyouts such as the hidden icons one would inherit it.
   - target: SystemTray.ChevronIconView
     styles:
       - Padding=0
@@ -148,6 +153,7 @@ Heavy architectural block bar with sage bottom trim
 ```yaml
 styleConstants:
   - BarBackground=<AcrylicBrush TintColor="#A9B59A" TintOpacity="0.92" FallbackColor="#A9B59A" />
+  - ColorMode=Light
   - BarCornerRadius=0
   - BarBorderThickness=0,0,0,3
   - BarBorderBrush=<SolidColorBrush Color="#7E8C6C" />
@@ -190,6 +196,7 @@ Lifted volcanic tone with glowing ember bottom edge
 ```yaml
 styleConstants:
   - BarBackground=<AcrylicBrush TintColor="#B5604A" TintOpacity="0.92" FallbackColor="#B5604A" />
+  - ColorMode=Light
   - BarCornerRadius=0
   - BarBorderThickness=0,0,0,2.5
   - BarBorderBrush=<SolidColorBrush Color="#FFB067" />
@@ -232,6 +239,7 @@ Heavy plate with thick brushed-metal borders
 ```yaml
 styleConstants:
   - BarBackground=<AcrylicBrush TintColor="#8C95A3" TintOpacity="0.92" FallbackColor="#8C95A3" />
+  - ColorMode=Light
   - BarCornerRadius=0
   - BarBorderThickness=2,0,2,0
   - BarBorderBrush=<SolidColorBrush Color="#5F6877" />
@@ -274,6 +282,7 @@ Riveted plate bar with molten copper lower border
 ```yaml
 styleConstants:
   - BarBackground=<AcrylicBrush TintColor="#C9835A" TintOpacity="0.92" FallbackColor="#C9835A" />
+  - ColorMode=Light
   - BarCornerRadius=6
   - BarBorderThickness=0,0,0,2.5
   - BarBorderBrush=<SolidColorBrush Color="#9B5A36" />
@@ -316,6 +325,7 @@ Clean matrix-green bar with precision monospace dividers
 ```yaml
 styleConstants:
   - BarBackground=<AcrylicBrush TintColor="#6FD08A" TintOpacity="0.92" FallbackColor="#6FD08A" />
+  - ColorMode=Light
   - BarCornerRadius=0
   - BarBorderThickness=1,0,1,0
   - BarBorderBrush=<SolidColorBrush Color="#3FA85F" />
@@ -358,6 +368,7 @@ Ultra-thin brushed steel bar with warning top stripe
 ```yaml
 styleConstants:
   - BarBackground=<AcrylicBrush TintColor="#8FA6BE" TintOpacity="0.92" FallbackColor="#8FA6BE" />
+  - ColorMode=Light
   - BarCornerRadius=0
   - BarBorderThickness=2,0,0,0
   - BarBorderBrush=<SolidColorBrush Color="#F0827D" />
@@ -400,6 +411,7 @@ Frosted glass bar with icy bevelled top highlight
 ```yaml
 styleConstants:
   - BarBackground=<AcrylicBrush TintColor="#7DB6CE" TintOpacity="0.88" FallbackColor="#7DB6CE" />
+  - ColorMode=Light
   - BarCornerRadius=0
   - BarBorderThickness=1.5,0,0,0
   - BarBorderBrush=<SolidColorBrush Color="#E8F6FB" />
@@ -442,6 +454,7 @@ Sky-blue bar with meadow-green accent line and leaf-dash indicators
 ```yaml
 styleConstants:
   - BarBackground=<AcrylicBrush TintColor="#8FD0F0" TintOpacity="0.9" FallbackColor="#8FD0F0" />
+  - ColorMode=Light
   - BarCornerRadius=0
   - BarBorderThickness=2,0,0,0
   - BarBorderBrush=<SolidColorBrush Color="#A5D18F" />
