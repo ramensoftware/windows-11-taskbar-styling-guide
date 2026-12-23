@@ -70,10 +70,9 @@ controlStyles:
   - target: Taskbar.TaskbarFrame
     styles:
       - Margin=0
-  - target: Taskbar.TaskbarFrame > Grid#RootGrid
+  - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
       - Background:=$BarBackground
-      - Padding=8,0,8,0
       - CornerRadius=$BarCornerRadius
       - BorderThickness=$BarBorderThickness
       - BorderBrush:=$BarBorderBrush
