@@ -64,7 +64,7 @@ styleConstants:
   - SearchCornerRadius=8
   - SearchBackground=#206FA9C4
   - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
-  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-16),0)
+  - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-24),0)
   - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
 controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid@DockingStates
@@ -92,6 +92,8 @@ controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
     styles:
       - HorizontalAlignment={{$TrayInFrame?`Left`:skip()}}
+      - MaxWidth={{$TrayInFrame?DockContainerWidth-24:skip()}}
+      - // Leaves 8 px between the widest dock and the tray. Buttons that don't fit go to the overflow flyout.
       - ActualWidth=>DockRepeaterWidth
       - Transitions:={{$TrayInFrame?`<TransitionCollection><RepositionThemeTransition IsStaggeringEnabled="False"/></TransitionCollection>`:skip()}}
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.AugmentedEntryPointButton
