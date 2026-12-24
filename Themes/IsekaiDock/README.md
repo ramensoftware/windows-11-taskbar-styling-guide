@@ -155,11 +155,12 @@ controlStyles:
     styles:
       - RadiusX=$IndicatorRadiusX
       - RadiusY=$IndicatorRadiusY
-      - Height=$IndicatorHeight
-      - Width=$IndicatorWidth
+      - Height={{taskbarDock==`vertical`?$IndicatorWidth:$IndicatorHeight}}
+      - Width={{taskbarDock==`vertical`?$IndicatorHeight:$IndicatorWidth}}
+      - Height@ActiveRunningIndicator={{taskbarDock==`vertical`?$IndicatorActiveWidth:$IndicatorHeight}}
+      - Width@ActiveRunningIndicator={{taskbarDock==`vertical`?$IndicatorHeight:$IndicatorActiveWidth}}
       - Fill=$IndicatorFill
       - Fill@ActiveRunningIndicator=$IndicatorActiveFill
-      - Width@ActiveRunningIndicator=$IndicatorActiveWidth
       - Margin={{taskbarDock==`vertical`?skip():1}},1,1,{{min(1,8-($FrameTopGap+$FrameBottomGap)/2-$IndicatorHeight)}}
       - // Moves tall indicators down, clear of the icon.
   - target: StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid
