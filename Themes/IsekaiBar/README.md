@@ -105,11 +105,12 @@ controlStyles:
     styles:
       - RadiusX=$IndicatorRadiusX
       - RadiusY=$IndicatorRadiusY
-      - Height=$IndicatorHeight
-      - Width=$IndicatorWidth
+      - Height={{taskbarDock==`vertical`?$IndicatorWidth:$IndicatorHeight}}
+      - Width={{taskbarDock==`vertical`?$IndicatorHeight:$IndicatorWidth}}
+      - Height@ActiveRunningIndicator={{taskbarDock==`vertical`?$IndicatorActiveWidth:$IndicatorHeight}}
+      - Width@ActiveRunningIndicator={{taskbarDock==`vertical`?$IndicatorHeight:$IndicatorActiveWidth}}
       - Fill=$IndicatorFill
       - Fill@ActiveRunningIndicator=$IndicatorActiveFill
-      - Width@ActiveRunningIndicator=$IndicatorActiveWidth
   - target: StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid
     styles:
       - Background:=$TrayBackground
