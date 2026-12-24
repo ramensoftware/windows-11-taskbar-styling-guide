@@ -136,9 +136,6 @@ controlStyles:
   - target: SystemTray.CopilotIcon
     styles:
       - Padding=0
-  - target: SystemTray.Stack#ShowDesktopStack
-    styles:
-      - Margin=0,-4,-8,-4
 ```
 </details>
 
