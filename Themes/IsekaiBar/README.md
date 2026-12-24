@@ -197,7 +197,7 @@ Lifted volcanic tone with glowing ember bottom edge
 ```yaml
 styleConstants:
   - BarBackground=<AcrylicBrush TintColor="#B5604A" TintOpacity="0.92" FallbackColor="#B5604A" />
-  - ColorMode=Light
+  - ColorMode=Dark
   - BarCornerRadius=0
   - BarBorderThickness=0,0,0,2.5
   - BarBorderBrush=<SolidColorBrush Color="#FFB067" />

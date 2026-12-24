@@ -1604,7 +1604,7 @@ styleConstants:
   - FrameTopGap=0
   - FrameBottomGap=6
   - DockBackground=<AcrylicBrush TintColor="#5B6FD6" TintOpacity="0.9" FallbackColor="#5B6FD6" />
-  - ColorMode=Light
+  - ColorMode=Dark
   - DockCornerRadius=2
   - DockBorderThickness=2.5
   - DockBorderBrush=<SolidColorBrush Color="#FFE066" />
