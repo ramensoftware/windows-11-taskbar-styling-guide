@@ -116,10 +116,18 @@ controlStyles:
       - CornerRadius=$TrayCornerRadius
       - BorderThickness=$TrayBorderThickness
       - BorderBrush:=$TrayBorderBrush
-  - target: SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel, SearchUx.SearchUI.SearchButtonControl > Grid > SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel
+  - target: SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel@CommonStates > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel@CommonStates > Border#BackgroundElement, ComposerTaskbarUX.SystemComposerEntryButton > Grid@IconChromeStates > * > Grid#RootPanel > Border#BackgroundElement
     styles:
       - CornerRadius=$SearchCornerRadius
-      - Background:=$SearchBackground
+      - Margin=$ButtonMargin
+      - BorderThickness=$ButtonBorderThickness
+      - BorderBrush:=$ButtonBorderBrush
+      - Background=$SearchBackground
+      - Background@InactivePointerOver=$ButtonBgInactiveHover
+      - Background@InactivePressed=$ButtonBgInactivePressed
+      - Background@ActiveNormal=$ButtonBgActive
+      - Background@ActivePointerOver=$ButtonBgActiveHover
+      - Background@ActivePressed=$ButtonBgActivePressed
   - target: Grid#IconPanel, Taskbar.TaskListLabeledButtonPanel, Taskbar.ExperienceToggleButton > Taskbar.TaskListButtonPanel, Taskbar.OverflowToggleButton > Taskbar.TaskListButtonPanel, SearchUx.SearchUI.SearchButtonRootGrid, ComposerTaskbarUX.SystemComposerEntryButton > Grid, SystemTray.ChevronIconView, SystemTray.NotificationAreaIcons > ItemsPresenter, SystemTray.Stack#MainStack, SystemTray.Stack#NonActivatableStack, SystemTray.Stack#SecondaryClockStack, SystemTray.OmniButton
     styles:
       - RequestedTheme=$ColorMode
