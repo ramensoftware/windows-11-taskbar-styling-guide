@@ -359,7 +359,7 @@ styleConstants:
   - BarBackground=<AcrylicBrush TintColor="#8FA6BE" TintOpacity="0.92" FallbackColor="#8FA6BE" />
   - ColorMode=Light
   - BarCornerRadius=0
-  - BarBorderThickness=2,0,0,0
+  - BarBorderThickness=0,2,0,0
   - BarBorderBrush=<SolidColorBrush Color="#F0827D" />
   - ButtonCornerRadius=0
   - ButtonMargin=1,0,1,0
@@ -399,7 +399,7 @@ styleConstants:
   - BarBackground=<AcrylicBrush TintColor="#7DB6CE" TintOpacity="0.88" FallbackColor="#7DB6CE" />
   - ColorMode=Light
   - BarCornerRadius=0
-  - BarBorderThickness=1.5,0,0,0
+  - BarBorderThickness=0,1.5,0,0
   - BarBorderBrush=<SolidColorBrush Color="#E8F6FB" />
   - ButtonCornerRadius=6
   - ButtonMargin=2,2,2,2
@@ -439,7 +439,7 @@ styleConstants:
   - BarBackground=<AcrylicBrush TintColor="#8FD0F0" TintOpacity="0.9" FallbackColor="#8FD0F0" />
   - ColorMode=Light
   - BarCornerRadius=0
-  - BarBorderThickness=2,0,0,0
+  - BarBorderThickness=0,2,0,0
   - BarBorderBrush=<SolidColorBrush Color="#A5D18F" />
   - ButtonCornerRadius=4
   - ButtonMargin=2,2,2,2
