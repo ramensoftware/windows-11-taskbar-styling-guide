@@ -67,6 +67,7 @@ styleConstants:
   - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
   - DockOffset=max(min((DockContainerWidth-DockRepeaterWidth-16+TrayInFrameWidth)/2,DockContainerWidth-DockRepeaterWidth-24),0)
   - TrayGap=max(DockContainerWidth-DockRepeaterWidth-8-$DockOffset,0)
+  - TrayPlate=(ShowDesktopWidth==``?0:taskbarDock==`vertical`?0:ShowDesktopWidth>0)
 controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid@DockingStates
     styles:
@@ -165,11 +166,14 @@ controlStyles:
       - // Moves tall indicators down, clear of the icon.
   - target: StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid
     styles:
-      - Background:=$TrayBackground
+      - ActualWidth=>TrayWidth
+      - Background:={{$TrayPlate?`<SolidColorBrush Color="Transparent" />`:`$TrayBackground`}}
       - Margin={{taskbarDock==`vertical`?`2,4,2,4`:`$TrayMargin`}}
-      - CornerRadius=$TrayCornerRadius
-      - BorderThickness=$TrayBorderThickness
+      - Padding={{$TrayPlate?1:0}}
+      - CornerRadius={{$TrayPlate?0:`$TrayCornerRadius`}}
+      - BorderThickness={{$TrayPlate?0:`$TrayBorderThickness`}}
       - BorderBrush:=$TrayBorderBrush
+      - // Rounded corners would cut off the part of the Show Desktop button that reaches the screen edge, so its border element draws the tray's background instead, if the button is shown.
   - target: SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel@CommonStates > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel@CommonStates > Border#BackgroundElement, ComposerTaskbarUX.SystemComposerEntryButton > Grid@IconChromeStates > * > Grid#RootPanel > Border#BackgroundElement
     styles:
       - CornerRadius=$SearchCornerRadius
@@ -200,7 +204,22 @@ controlStyles:
       - Padding=0
   - target: SystemTray.Stack#ShowDesktopStack
     styles:
-      - Margin=-4
+      - Margin={{$TrayPlate?`0,-5,-9,-5`:-4}}
+      - Canvas.ZIndex={{$TrayPlate?-1:skip()}}
+  - target: SystemTray.Stack#ShowDesktopStack > Grid > SystemTray.StackListView > ItemsPresenter > StackPanel > ContentPresenter > SystemTray.IconView
+    styles:
+      - ActualWidth=>ShowDesktopWidth
+  - target: SystemTray.Stack#ShowDesktopStack > Grid > SystemTray.StackListView > ItemsPresenter > StackPanel > ContentPresenter > SystemTray.IconView > Grid#ContainerGrid > Border
+    styles:
+      - Background:={{$TrayPlate?`$TrayBackground`:skip()}}
+      - Margin={{$TrayPlate?ShowDesktopWidth-8-TrayWidth:0}},{{$TrayPlate?4:0}},{{$TrayPlate?8:0}},{{$TrayPlate?4:0}}
+      - CornerRadius={{$TrayPlate?`$TrayCornerRadius`:skip()}}
+      - BorderThickness={{$TrayPlate?`$TrayBorderThickness`:skip()}}
+      - BorderBrush:={{$TrayPlate?`$TrayBorderBrush`:skip()}}
+      - IsHitTestVisible={{$TrayPlate?`False`:skip()}}
+  - target: SystemTray.OmniButton > Grid > Border#BackgroundBorder, SystemTray.ChevronIconView > Grid#ContainerGrid > Border#BackgroundBorder, SystemTray.IconView > Grid#ContainerGrid > Border#BackgroundBorder, SystemTray.NotificationAreaIcons > ItemsPresenter > StackPanel > ContentPresenter > SystemTray.NotifyIconView > Grid#ContainerGrid > Border#BackgroundBorder
+    styles:
+      - CornerRadius={{$TrayPlate?`$TrayCornerRadius`:skip()}}
 ```
 </details>
 
