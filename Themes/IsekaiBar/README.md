@@ -54,10 +54,7 @@ styleConstants:
   - IndicatorFill=#4A3A8C
   - IndicatorActiveFill=#9ED8FF
   - IndicatorActiveWidth=28
-  - TrayBackground=<AcrylicBrush TintColor="#6F5BB5" TintOpacity="0.92" FallbackColor="#6F5BB5" />
-  - TrayMargin=0
-  - TrayCornerRadius=0
-  - TrayBorderThickness=0,1.5,0,0
+  - TrayBorderThickness=0
   - TrayBorderBrush=<SolidColorBrush Color="#9ED8FF" />
   - SearchCornerRadius=0
   - SearchBackground=#204A3A8C
@@ -113,9 +110,6 @@ controlStyles:
       - Fill@ActiveRunningIndicator=$IndicatorActiveFill
   - target: StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid
     styles:
-      - Background:=$TrayBackground
-      - Margin=$TrayMargin
-      - CornerRadius=$TrayCornerRadius
       - BorderThickness=$TrayBorderThickness
       - BorderBrush:=$TrayBorderBrush
   - target: SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel@CommonStates > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel@CommonStates > Border#BackgroundElement, ComposerTaskbarUX.SystemComposerEntryButton > Grid@IconChromeStates > * > Grid#RootPanel > Border#BackgroundElement
@@ -186,10 +180,7 @@ styleConstants:
   - IndicatorFill=#7E8C6C
   - IndicatorActiveFill=#E9DFC8
   - IndicatorActiveWidth=24
-  - TrayBackground=<AcrylicBrush TintColor="#A9B59A" TintOpacity="0.92" FallbackColor="#A9B59A" />
-  - TrayMargin=0
-  - TrayCornerRadius=0
-  - TrayBorderThickness=0,0,0,3
+  - TrayBorderThickness=0
   - TrayBorderBrush=<SolidColorBrush Color="#7E8C6C" />
   - SearchCornerRadius=0
   - SearchBackground=#207E8C6C
@@ -229,10 +220,7 @@ styleConstants:
   - IndicatorFill=#8A3A2A
   - IndicatorActiveFill=#FFB067
   - IndicatorActiveWidth=22
-  - TrayBackground=<AcrylicBrush TintColor="#B5604A" TintOpacity="0.92" FallbackColor="#B5604A" />
-  - TrayMargin=0
-  - TrayCornerRadius=0
-  - TrayBorderThickness=0,0,0,2.5
+  - TrayBorderThickness=0
   - TrayBorderBrush=<SolidColorBrush Color="#FFB067" />
   - SearchCornerRadius=2
   - SearchBackground=#208A3A2A
@@ -272,9 +260,6 @@ styleConstants:
   - IndicatorFill=#5F6877
   - IndicatorActiveFill=#F0946A
   - IndicatorActiveWidth=24
-  - TrayBackground=<AcrylicBrush TintColor="#8C95A3" TintOpacity="0.92" FallbackColor="#8C95A3" />
-  - TrayMargin=0
-  - TrayCornerRadius=0
   - TrayBorderThickness=2,0,2,0
   - TrayBorderBrush=<SolidColorBrush Color="#5F6877" />
   - SearchCornerRadius=0
@@ -315,10 +300,7 @@ styleConstants:
   - IndicatorFill=#9B5A36
   - IndicatorActiveFill=#B8BEC6
   - IndicatorActiveWidth=22
-  - TrayBackground=<AcrylicBrush TintColor="#C9835A" TintOpacity="0.92" FallbackColor="#C9835A" />
-  - TrayMargin=0
-  - TrayCornerRadius=6
-  - TrayBorderThickness=0,0,0,2.5
+  - TrayBorderThickness=0
   - TrayBorderBrush=<SolidColorBrush Color="#9B5A36" />
   - SearchCornerRadius=4
   - SearchBackground=#209B5A36
@@ -358,9 +340,6 @@ styleConstants:
   - IndicatorFill=#3FA85F
   - IndicatorActiveFill=#D7F5DE
   - IndicatorActiveWidth=24
-  - TrayBackground=<AcrylicBrush TintColor="#6FD08A" TintOpacity="0.92" FallbackColor="#6FD08A" />
-  - TrayMargin=0
-  - TrayCornerRadius=0
   - TrayBorderThickness=1,0,1,0
   - TrayBorderBrush=<SolidColorBrush Color="#3FA85F" />
   - SearchCornerRadius=0
@@ -401,10 +380,7 @@ styleConstants:
   - IndicatorFill=#667F99
   - IndicatorActiveFill=#F0827D
   - IndicatorActiveWidth=24
-  - TrayBackground=<AcrylicBrush TintColor="#8FA6BE" TintOpacity="0.92" FallbackColor="#8FA6BE" />
-  - TrayMargin=0
-  - TrayCornerRadius=0
-  - TrayBorderThickness=2,0,0,0
+  - TrayBorderThickness=0
   - TrayBorderBrush=<SolidColorBrush Color="#F0827D" />
   - SearchCornerRadius=0
   - SearchBackground=#20667F99
@@ -444,10 +420,7 @@ styleConstants:
   - IndicatorFill=#4F90B0
   - IndicatorActiveFill=#E8F6FB
   - IndicatorActiveWidth=24
-  - TrayBackground=<AcrylicBrush TintColor="#7DB6CE" TintOpacity="0.88" FallbackColor="#7DB6CE" />
-  - TrayMargin=0
-  - TrayCornerRadius=0
-  - TrayBorderThickness=1.5,0,0,0
+  - TrayBorderThickness=0
   - TrayBorderBrush=<SolidColorBrush Color="#E8F6FB" />
   - SearchCornerRadius=4
   - SearchBackground=#204F90B0
@@ -487,9 +460,6 @@ styleConstants:
   - IndicatorFill=#6BB8DE
   - IndicatorActiveFill=#A5D18F
   - IndicatorActiveWidth=18
-  - TrayBackground=<AcrylicBrush TintColor="#8FD0F0" TintOpacity="0.9" FallbackColor="#8FD0F0" />
-  - TrayMargin=0
-  - TrayCornerRadius=8
   - TrayBorderThickness=0
   - TrayBorderBrush=<SolidColorBrush Color="#A5D18F" />
   - SearchCornerRadius=4
