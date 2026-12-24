@@ -147,6 +147,7 @@ controlStyles:
       - Background@MultiWindowNormal=$ButtonBgMulti
       - Background@MultiWindowPointerOver=$ButtonBgMultiHover
       - Background@MultiWindowActive=$ButtonBgMultiActive
+      - Background@MultiWindowPressed=$ButtonBgActivePressed
   - target: Border#MultiWindowElement
     styles:
       - Visibility=Collapsed
