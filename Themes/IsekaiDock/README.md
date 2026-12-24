@@ -235,7 +235,7 @@ styleConstants:
   - IndicatorActiveFill=#FFF4CF
   - IndicatorActiveWidth=22
   - TrayBackground=<AcrylicBrush TintColor="#F6C84C" TintOpacity="0.9" FallbackColor="#F6C84C" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=12,3,12,3
   - TrayBorderThickness=1.5
   - TrayBorderBrush=<SolidColorBrush Color="#FFF4CF" />
@@ -281,7 +281,7 @@ styleConstants:
   - IndicatorActiveFill=#F2A6A0
   - IndicatorActiveWidth=18
   - TrayBackground=<AcrylicBrush TintColor="#5FB3AE" TintOpacity="0.9" FallbackColor="#5FB3AE" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=18
   - TrayBorderThickness=1.5
   - TrayBorderBrush=<SolidColorBrush Color="#2E8C88" />
@@ -327,7 +327,7 @@ styleConstants:
   - IndicatorActiveFill=#D8CCFF
   - IndicatorActiveWidth=22
   - TrayBackground=<AcrylicBrush TintColor="#7C86D6" TintOpacity="0.9" FallbackColor="#7C86D6" />
-  - TrayMargin=-2,-3,-2,-3
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=8
   - TrayBorderThickness=1
   - TrayBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#5560B8" Offset="0"/><GradientStop Color="#D8CCFF" Offset="0.5"/><GradientStop Color="#5560B8" Offset="1"/></LinearGradientBrush>
@@ -373,7 +373,7 @@ styleConstants:
   - IndicatorActiveFill=#FFC98A
   - IndicatorActiveWidth=22
   - TrayBackground=<AcrylicBrush TintColor="#5EB8D8" TintOpacity="0.88" FallbackColor="#5EB8D8" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=12
   - TrayBorderThickness=1.5
   - TrayBorderBrush=<SolidColorBrush Color="#FFC98A" />
@@ -419,7 +419,7 @@ styleConstants:
   - IndicatorActiveFill=#8FC47E
   - IndicatorActiveWidth=20
   - TrayBackground=<AcrylicBrush TintColor="#F0A66F" TintOpacity="0.9" FallbackColor="#F0A66F" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=16
   - TrayBorderThickness=0,0,0,3
   - TrayBorderBrush=<SolidColorBrush Color="#D97A34" />
@@ -465,7 +465,7 @@ styleConstants:
   - IndicatorActiveFill=#FFA46B
   - IndicatorActiveWidth=22
   - TrayBackground=<AcrylicBrush TintColor="#9AA3B5" TintOpacity="0.9" FallbackColor="#9AA3B5" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=0
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#6B7488" />
@@ -511,7 +511,7 @@ styleConstants:
   - IndicatorActiveFill=#E8D5C4
   - IndicatorActiveWidth=20
   - TrayBackground=<AcrylicBrush TintColor="#A8574A" TintOpacity="0.92" FallbackColor="#A8574A" />
-  - TrayMargin=-2,-3,-2,-3
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=4
   - TrayBorderThickness=2
   - TrayBorderBrush=<SolidColorBrush Color="#7D3A30" />
@@ -557,7 +557,7 @@ styleConstants:
   - IndicatorActiveFill=#FF8CBF
   - IndicatorActiveWidth=24
   - TrayBackground=<AcrylicBrush TintColor="#6FD3E6" TintOpacity="0.9" FallbackColor="#6FD3E6" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=12,0,12,0
   - TrayBorderThickness=1.5
   - TrayBorderBrush=<SolidColorBrush Color="#E9D84A" />
@@ -603,7 +603,7 @@ styleConstants:
   - IndicatorActiveFill=#F3E3BB
   - IndicatorActiveWidth=18
   - TrayBackground=<AcrylicBrush TintColor="#CDB8EC" TintOpacity="0.9" FallbackColor="#CDB8EC" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=6
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#F3E3BB" />
@@ -649,7 +649,7 @@ styleConstants:
   - IndicatorActiveFill=#FFD98F
   - IndicatorActiveWidth=20
   - TrayBackground=<AcrylicBrush TintColor="#E58A82" TintOpacity="0.9" FallbackColor="#E58A82" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=12,12,0,0
   - TrayBorderThickness=1.5
   - TrayBorderBrush=<SolidColorBrush Color="#C25A55" />
@@ -695,7 +695,7 @@ styleConstants:
   - IndicatorActiveFill=#FF8D95
   - IndicatorActiveWidth=22
   - TrayBackground=<AcrylicBrush TintColor="#78CF9A" TintOpacity="0.9" FallbackColor="#78CF9A" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=10
   - TrayBorderThickness=2
   - TrayBorderBrush=<SolidColorBrush Color="#48A874" />
@@ -741,7 +741,7 @@ styleConstants:
   - IndicatorActiveFill=#F4E2C0
   - IndicatorActiveWidth=20
   - TrayBackground=<AcrylicBrush TintColor="#D9A66C" TintOpacity="0.9" FallbackColor="#D9A66C" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=8
   - TrayBorderThickness=1.5
   - TrayBorderBrush=<SolidColorBrush Color="#B87D42" />
@@ -787,7 +787,7 @@ styleConstants:
   - IndicatorActiveFill=#E8C872
   - IndicatorActiveWidth=20
   - TrayBackground=<AcrylicBrush TintColor="#A65A6B" TintOpacity="0.92" FallbackColor="#A65A6B" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=14,3,14,3
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#E8C872" />
@@ -833,7 +833,7 @@ styleConstants:
   - IndicatorActiveFill=#F3E7A6
   - IndicatorActiveWidth=20
   - TrayBackground=<AcrylicBrush TintColor="#A9D688" TintOpacity="0.9" FallbackColor="#A9D688" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=22
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#79B75A" />
@@ -879,7 +879,7 @@ styleConstants:
   - IndicatorActiveFill=#E6C36A
   - IndicatorActiveWidth=18
   - TrayBackground=<AcrylicBrush TintColor="#8FA39A" TintOpacity="0.9" FallbackColor="#8FA39A" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=8
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#64796F" />
@@ -925,7 +925,7 @@ styleConstants:
   - IndicatorActiveFill=#DCE9F0
   - IndicatorActiveWidth=20
   - TrayBackground=<AcrylicBrush TintColor="#7CC7A1" TintOpacity="0.9" FallbackColor="#7CC7A1" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=16,0,16,0
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#4FA37C" />
@@ -971,7 +971,7 @@ styleConstants:
   - IndicatorActiveFill=#F0D890
   - IndicatorActiveWidth=20
   - TrayBackground=<AcrylicBrush TintColor="#9F84D6" TintOpacity="0.9" FallbackColor="#9F84D6" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=10
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#F0D890" />
@@ -1017,7 +1017,7 @@ styleConstants:
   - IndicatorActiveFill=#F0C868
   - IndicatorActiveWidth=22
   - TrayBackground=<AcrylicBrush TintColor="#C9605C" TintOpacity="0.92" FallbackColor="#C9605C" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=0,0,12,12
   - TrayBorderThickness=1.5
   - TrayBorderBrush=<SolidColorBrush Color="#F0C868" />
@@ -1063,7 +1063,7 @@ styleConstants:
   - IndicatorActiveFill=#E5E0CC
   - IndicatorActiveWidth=18
   - TrayBackground=<AcrylicBrush TintColor="#9CC48A" TintOpacity="0.9" FallbackColor="#9CC48A" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=6,6,0,0
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#6E9C5C" />
@@ -1109,7 +1109,7 @@ styleConstants:
   - IndicatorActiveFill=#F5E9A8
   - IndicatorActiveWidth=22
   - TrayBackground=<AcrylicBrush TintColor="#7F90D8" TintOpacity="0.88" FallbackColor="#7F90D8" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=18
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#F5E9A8" />
@@ -1155,7 +1155,7 @@ styleConstants:
   - IndicatorActiveFill=#7FDCD0
   - IndicatorActiveWidth=20
   - TrayBackground=<AcrylicBrush TintColor="#E39BCB" TintOpacity="0.88" FallbackColor="#E39BCB" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=16
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#7FDCD0" />
@@ -1201,7 +1201,7 @@ styleConstants:
   - IndicatorActiveFill=#52C2B9
   - IndicatorActiveWidth=22
   - TrayBackground=<AcrylicBrush TintColor="#EBC98E" TintOpacity="0.9" FallbackColor="#EBC98E" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=10
   - TrayBorderThickness=0,0,0,3
   - TrayBorderBrush=<SolidColorBrush Color="#D0A05C" />
@@ -1247,7 +1247,7 @@ styleConstants:
   - IndicatorActiveFill=#C78FB9
   - IndicatorActiveWidth=20
   - TrayBackground=<AcrylicBrush TintColor="#9DB57A" TintOpacity="0.9" FallbackColor="#9DB57A" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=10
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#7A9457" />
@@ -1293,7 +1293,7 @@ styleConstants:
   - IndicatorActiveFill=#7FE3F0
   - IndicatorActiveWidth=24
   - TrayBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#E58AD6" Offset="0"/><GradientStop Color="#B65DB0" Offset="1"/></LinearGradientBrush>
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=4
   - TrayBorderThickness=1.5
   - TrayBorderBrush=<SolidColorBrush Color="#B65DB0" />
@@ -1339,7 +1339,7 @@ styleConstants:
   - IndicatorActiveFill=#8EE6DE
   - IndicatorActiveWidth=20
   - TrayBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#F3A9D6" Offset="0"/><GradientStop Color="#C77FBF" Offset="1"/></LinearGradientBrush>
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=12
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#8EE6DE" />
@@ -1385,7 +1385,7 @@ styleConstants:
   - IndicatorActiveFill=#F3D28C
   - IndicatorActiveWidth=20
   - TrayBackground=<AcrylicBrush TintColor="#B7823F" TintOpacity="0.9" FallbackColor="#B7823F" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=10
   - TrayBorderThickness=1.5
   - TrayBorderBrush=<SolidColorBrush Color="#8A5C22" />
@@ -1431,7 +1431,7 @@ styleConstants:
   - IndicatorActiveFill=#5CD0E8
   - IndicatorActiveWidth=20
   - TrayBackground=<AcrylicBrush TintColor="#9EB8D0" TintOpacity="0.9" FallbackColor="#9EB8D0" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=18
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#5CD0E8" />
@@ -1477,7 +1477,7 @@ styleConstants:
   - IndicatorActiveFill=#4FCFC0
   - IndicatorActiveWidth=20
   - TrayBackground=<AcrylicBrush TintColor="#A8D95F" TintOpacity="0.9" FallbackColor="#A8D95F" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=16,8,18,6
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#79B033" />
@@ -1523,7 +1523,7 @@ styleConstants:
   - IndicatorActiveFill=#FFEEF4
   - IndicatorActiveWidth=18
   - TrayBackground=<AcrylicBrush TintColor="#F5B5CB" TintOpacity="0.9" FallbackColor="#F5B5CB" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=20
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#D98AA6" />
@@ -1569,7 +1569,7 @@ styleConstants:
   - IndicatorActiveFill=#FF7DA8
   - IndicatorActiveWidth=20
   - TrayBackground=<AcrylicBrush TintColor="#6E82A6" TintOpacity="0.92" FallbackColor="#6E82A6" />
-  - TrayMargin=-2,-3,-2,-3
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=6
   - TrayBorderThickness=0,0,0,1.5
   - TrayBorderBrush=<SolidColorBrush Color="#FF7DA8" />
@@ -1615,7 +1615,7 @@ styleConstants:
   - IndicatorActiveFill=#FFE066
   - IndicatorActiveWidth=22
   - TrayBackground=<AcrylicBrush TintColor="#5B6FD6" TintOpacity="0.9" FallbackColor="#5B6FD6" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=2
   - TrayBorderThickness=2.5
   - TrayBorderBrush=<SolidColorBrush Color="#FFE066" />
@@ -1661,7 +1661,7 @@ styleConstants:
   - IndicatorActiveFill=#F7D8E8
   - IndicatorActiveWidth=8
   - TrayBackground=<AcrylicBrush TintColor="#BFE6EE" TintOpacity="0.92" FallbackColor="#BFE6EE" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=20
   - TrayBorderThickness=0
   - TrayBorderBrush=<SolidColorBrush Color="Transparent" />
@@ -1753,7 +1753,7 @@ styleConstants:
   - IndicatorActiveFill=#F7C9A0
   - IndicatorActiveWidth=12
   - TrayBackground=<AcrylicBrush TintColor="#A9CFE0" TintOpacity="0.9" FallbackColor="#A9CFE0" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=8
   - TrayBorderThickness=0,0,0,2
   - TrayBorderBrush=<SolidColorBrush Color="#F7C9A0" />
@@ -1799,7 +1799,7 @@ styleConstants:
   - IndicatorActiveFill=#F7E2A0
   - IndicatorActiveWidth=8
   - TrayBackground=<AcrylicBrush TintColor="#5A8FD6" TintOpacity="0.88" FallbackColor="#5A8FD6" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=20
   - TrayBorderThickness=1
   - TrayBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#3F6DB5" Offset="0"/><GradientStop Color="#F7E2A0" Offset="1"/></LinearGradientBrush>
@@ -1845,7 +1845,7 @@ styleConstants:
   - IndicatorActiveFill=#D3DCF7
   - IndicatorActiveWidth=24
   - TrayBackground=<AcrylicBrush TintColor="#63C3B8" TintOpacity="0.88" FallbackColor="#63C3B8" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=12
   - TrayBorderThickness=1,1.5,1,1
   - TrayBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#3E9C93" Offset="0"/><GradientStop Color="#D3DCF7" Offset="0.5"/><GradientStop Color="#3E9C93" Offset="1"/></LinearGradientBrush>
@@ -1891,7 +1891,7 @@ styleConstants:
   - IndicatorActiveFill=#7DB2F2
   - IndicatorActiveWidth=20
   - TrayBackground=<AcrylicBrush TintColor="#EE7B86" TintOpacity="0.9" FallbackColor="#EE7B86" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=10
   - TrayBorderThickness=1.5
   - TrayBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#C9505E" Offset="0"/><GradientStop Color="#C9505E" Offset="0.5"/><GradientStop Color="#7DB2F2" Offset="0.501"/><GradientStop Color="#7DB2F2" Offset="1"/></LinearGradientBrush>
@@ -1937,7 +1937,7 @@ styleConstants:
   - IndicatorActiveFill=#F0B8C0
   - IndicatorActiveWidth=18
   - TrayBackground=<AcrylicBrush TintColor="#B8D8C8" TintOpacity="0.9" FallbackColor="#B8D8C8" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=20,6,20,6
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#8FB8A8" />
@@ -1983,7 +1983,7 @@ styleConstants:
   - IndicatorActiveFill=#A6CCF2
   - IndicatorActiveWidth=20
   - TrayBackground=<AcrylicBrush TintColor="#F0B6CD" TintOpacity="0.9" FallbackColor="#F0B6CD" />
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=20
   - TrayBorderThickness=1
   - TrayBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#A6CCF2" Offset="0"/><GradientStop Color="#C98BA8" Offset="0.5"/><GradientStop Color="#A6CCF2" Offset="1"/></LinearGradientBrush>
@@ -2029,7 +2029,7 @@ styleConstants:
   - IndicatorActiveFill=#F08F9E
   - IndicatorActiveWidth=22
   - TrayBackground=<LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1"><GradientStop Color="#F1B9A6" Offset="0"/><GradientStop Color="#F08F9E" Offset="0.55"/><GradientStop Color="#6F8FC7" Offset="1"/></LinearGradientBrush>
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=18,18,8,8
   - TrayBorderThickness=1
   - TrayBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#F08F9E" Offset="0"/><GradientStop Color="#F1B9A6" Offset="0.5"/><GradientStop Color="#6F8FC7" Offset="1"/></LinearGradientBrush>
@@ -2075,7 +2075,7 @@ styleConstants:
   - IndicatorActiveFill=#FFFFFF
   - IndicatorActiveWidth=22
   - TrayBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#FF8A80" Offset="0"/><GradientStop Color="#FFD36E" Offset="0.5"/><GradientStop Color="#8EC9FF" Offset="1"/></LinearGradientBrush>
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=16,3,16,3
   - TrayBorderThickness=1.5
   - TrayBorderBrush=<SolidColorBrush Color="#CCFFFFFF" />
@@ -2121,7 +2121,7 @@ styleConstants:
   - IndicatorActiveFill=#FFFFFF
   - IndicatorActiveWidth=22
   - TrayBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#6EC6FF" Offset="0"/><GradientStop Color="#9FA8FF" Offset="0.5"/><GradientStop Color="#A8F0E0" Offset="1"/></LinearGradientBrush>
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=18
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#CCFFFFFF" />
@@ -2167,7 +2167,7 @@ styleConstants:
   - IndicatorActiveFill=#FFD6EB
   - IndicatorActiveWidth=22
   - TrayBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#FFB88C" Offset="0"/><GradientStop Color="#E86FA8" Offset="0.5"/><GradientStop Color="#6C7CE0" Offset="1"/></LinearGradientBrush>
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=16,16,4,4
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#99FFFFFF" />
@@ -2213,7 +2213,7 @@ styleConstants:
   - IndicatorActiveFill=#FFFFFF
   - IndicatorActiveWidth=22
   - TrayBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#C9B3FF" Offset="0"/><GradientStop Color="#FFC2E2" Offset="0.5"/><GradientStop Color="#FFE3A3" Offset="1"/></LinearGradientBrush>
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=15
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#E8C46A" />
@@ -2259,7 +2259,7 @@ styleConstants:
   - IndicatorActiveFill=#FFFFFF
   - IndicatorActiveWidth=22
   - TrayBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#FFB36B" Offset="0"/><GradientStop Color="#FFF1D6" Offset="0.5"/><GradientStop Color="#8FD3FF" Offset="1"/></LinearGradientBrush>
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=9
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#FFFFFF" />
@@ -2305,7 +2305,7 @@ styleConstants:
   - IndicatorActiveFill=#FFD27A
   - IndicatorActiveWidth=22
   - TrayBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#FF7A8A" Offset="0"/><GradientStop Color="#FFF4F4" Offset="0.5"/><GradientStop Color="#FFD27A" Offset="1"/></LinearGradientBrush>
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=5
   - TrayBorderThickness=2
   - TrayBorderBrush=<SolidColorBrush Color="#FFD27A" />
@@ -2351,7 +2351,7 @@ styleConstants:
   - IndicatorActiveFill=#FFF27A
   - IndicatorActiveWidth=22
   - TrayBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#7DF3FF" Offset="0"/><GradientStop Color="#FF7AD9" Offset="0.5"/><GradientStop Color="#FFF27A" Offset="1"/></LinearGradientBrush>
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=18,2,18,2
   - TrayBorderThickness=1.5
   - TrayBorderBrush=<SolidColorBrush Color="#7DF3FF" />
@@ -2397,7 +2397,7 @@ styleConstants:
   - IndicatorActiveFill=#FFFFFF
   - IndicatorActiveWidth=22
   - TrayBackground=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#B8F0C8" Offset="0"/><GradientStop Color="#8CCB9B" Offset="0.5"/><GradientStop Color="#FFE9A0" Offset="1"/></LinearGradientBrush>
-  - TrayMargin=-2,-4,-2,-4
+  - TrayMargin=0,4,8,4
   - TrayCornerRadius=2,16,16,16
   - TrayBorderThickness=1
   - TrayBorderBrush=<SolidColorBrush Color="#8CCB9B" />
