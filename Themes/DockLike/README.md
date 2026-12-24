@@ -62,6 +62,8 @@ Style:
 Margin=-4,-11,-4,-9
 ```
 
+If the taskbar is at the top of the screen, use `DockTopGap=3`, `DockBottomGap=1` and `Margin=-4,-9,-4,-11` instead, so that the larger gap is at the screen edge.
+
 ### Add a border (tweak)
 
 1. Add the following control styles:
@@ -102,7 +104,7 @@ BorderThickness={{DockNativeAlignment==`Left`?1:skip()}}
 BorderBrush:=<SolidColorBrush Color="{ThemeResource SurfaceStrokeColorDefault}" />
 ```
 
-2. If you haven't applied the floating taskbar tweak, use `BorderThickness=1,1,1,0` instead of `BorderThickness=1` for the `Taskbar.TaskbarBackground > Grid` target, so that the border isn't drawn along the screen edge.
+2. If you haven't applied the floating taskbar tweak, use `BorderThickness=1,1,1,0` (or `BorderThickness=1,0,1,1` if the taskbar is at the top of the screen) instead of `BorderThickness=1` for the `Taskbar.TaskbarBackground > Grid` target, so that the border isn't drawn along the screen edge.
 
 ## Theme selection
 
@@ -140,6 +142,7 @@ controlStyles:
   - target: Taskbar.TaskbarFrame > Grid#RootGrid@DockingStates
     styles:
       - Tag=horizontal
+      - Tag@DockedTop=top
       - Tag@DockedLeft=vertical
       - Tag@DockedRight=vertical
       - Tag=>taskbarDock
@@ -195,7 +198,7 @@ controlStyles:
     styles:
       - Background:=$DockBackground
       - Margin={{$TrayInFrame?$DockOffset:-6}},{{$TrayInFrame?$DockTopGap:0}},{{$TrayInFrame?max(DockContainerWidth-$DockOffset-DockRepeaterWidth+TrayInFrameWidth-12,0):-6}},{{$TrayInFrame?$DockBottomGap:0}}
-      - CornerRadius={{DockNativeAlignment==`Left`?`0,8,0,0`:`8,8,0,0`}}
+      - CornerRadius={{taskbarDock==`top`?(DockNativeAlignment==`Left`?`0,0,8,0`:`0,0,8,8`):(DockNativeAlignment==`Left`?`0,8,0,0`:`8,8,0,0`)}}
       - BorderBrush:=<SolidColorBrush Color="{ThemeResource SurfaceStrokeColorDefault}" />
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
     styles:
