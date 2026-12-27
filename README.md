@@ -254,6 +254,7 @@ Taskbar Styler mod. The following themes are available:
 | [LumiPill](Themes/LumiPill/README.md) | [![LumiPill](Themes/LumiPill/screenshot.png)](Themes/LumiPill/screenshot.png)
 | [DarkGlassDock](Themes/DarkGlassDock/README.md) | [![DarkGlassDock](Themes/DarkGlassDock/screenshot.png)](Themes/DarkGlassDock/screenshot.png)
 | [LiquidMinimal](Themes/LiquidMinimal/README.md) | [![LiquidMinimal](Themes/LiquidMinimal/screenshot.png)](Themes/LiquidMinimal/screenshot.png)
+| [ChristmasEve](Themes/ChristmasEve/README.md) | [![ChristmasEve](Themes/ChristmasEve/screenshot.png)](Themes/ChristmasEve/screenshot.png)
 
 ### Customizing a theme
 
