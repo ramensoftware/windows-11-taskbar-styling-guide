@@ -55,6 +55,7 @@ styleConstants:
   - 'CornerRadius=20'
   - 'TrayPadding=2,4,2,4'
   - 'Height=70'
+  - // Builds where the tray is an item of the taskbar frame, with a horizontal taskbar.
   - 'TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)'
 controlStyles:
   - target: 'Taskbar.TaskbarFrame > Grid#RootGrid@DockingStates'
@@ -68,15 +69,22 @@ controlStyles:
       - 'Width={{taskbarDock==`vertical`?skip():`Auto`}}'
   - target: 'Taskbar.TaskbarFrame > Grid#RootGrid'
     styles:
-      - 'Margin=10,2,10,2'
+      - 'Margin={{$TrayInFrame?0:`10,2,10,2`}}'
       - 'BorderThickness={{$TrayInFrame?0:`$BorderThickness`}}'
-      - 'CornerRadius=$CornerRadius'
-      - 'Background:=$Background'
+      - 'CornerRadius={{$TrayInFrame?0:$CornerRadius}}'
+      - 'Background:={{$TrayInFrame?skip():`$Background`}}'
       - 'Padding=0'
       - 'BorderBrush:=$BorderBrush'
+  - target: 'Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid'
+    styles:
+      - 'Background:={{$TrayInFrame?`$Background`:skip()}}'
+      - 'CornerRadius={{$TrayInFrame?`$CornerRadius`:skip()}}'
+      - 'Margin={{$TrayInFrame?`10,2,10,2`:skip()}}'
+      - // Draws the root grid's background where TrayInFrame is set, since an auto-hidden taskbar doesn't come back on hover where the root grid has margins or rounded corners.
   - target: 'Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater'
     styles:
-      - 'Margin={{$TrayInFrame?`-10,-2,10,2`:skip()}}'
+      - 'Margin={{$TrayInFrame?`0,0,20,4`:skip()}}'
+      - // Where TrayInFrame is set, keeps the repeater at the frame's top left corner with the background's size, and the items take the offset instead.
   - target: 'Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.AugmentedEntryPointButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton'
     styles:
       - 'Margin={{$TrayInFrame?`10,2,-10,-2`:skip()}}'
@@ -280,6 +288,7 @@ controlStyles:
     styles:
       - 'ActualWidth=>TrayInFrameWidth'
       - 'Margin={{$TrayInFrame?`10,0,-20,-4`:skip()}}'
+      - // Builds where the tray is an item of the taskbar frame. Cancels the repeater's right margin, so the tray keeps its place at the screen edge, and takes the items' horizontal offset.
   - target: 'Taskbar.TaskListLabeledButtonPanel@RunningIndicatorStates > Rectangle#RunningIndicator, Taskbar.TaskListButtonPanel@RunningIndicatorStates > Rectangle#RunningIndicator'
     styles:
       - 'Fill=#FFE23B4E'
