@@ -69,7 +69,7 @@ controlStyles:
       - 'Width={{taskbarDock==`vertical`?skip():`Auto`}}'
   - target: 'Taskbar.TaskbarFrame > Grid#RootGrid'
     styles:
-      - 'Margin={{$TrayInFrame?0:`10,2,10,2`}}'
+      - 'Margin={{$TrayInFrame?0:taskbarDock==`vertical`?0:`10,2,10,2`}}'
       - 'Padding=0'
   - target: 'Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid'
     styles:
@@ -77,8 +77,8 @@ controlStyles:
       - 'BorderBrush:=$BorderBrush'
       - 'BorderThickness=$BorderThickness'
       - 'CornerRadius=$CornerRadius'
-      - 'Margin={{$TrayInFrame?`10,2,10,2`:skip()}}'
-      - // Where TrayInFrame is set, takes the root grid's margin, since an auto-hidden taskbar doesn't come back on hover where the root grid has margins.
+      - 'Margin={{$TrayInFrame?`10,2,10,2`:taskbarDock==`vertical`?2:skip()}}'
+      - // Where TrayInFrame is set, takes the root grid's margin, since an auto-hidden taskbar doesn't come back on hover where the root grid has margins. On a vertical taskbar, the items need its whole width.
       - // The border isn't on the root grid, since a border there can keep windows from being minimized by clicking their taskbar button.
   - target: 'Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater'
     styles:
@@ -108,7 +108,7 @@ controlStyles:
       - 'MaxWidth:=200'
   - target: 'StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid'
     styles:
-      - 'Margin=0,8,8,7'
+      - 'Margin={{taskbarDock==`vertical`?0:`0,8,8,7`}}'
       - 'Background:=Transparent'
       - 'BorderBrush:=Transparent'
       - 'BorderThickness=$ElementBorderThickness'
@@ -117,12 +117,12 @@ controlStyles:
     styles:
       - 'Padding=$TrayPadding'
       - 'CornerRadius=10'
-      - 'Margin=5,0,0,0'
+      - 'Margin={{taskbarDock==`vertical`?0:`5,0,0,0`}}'
   - target: 'SystemTray.NotifyIconView#NotifyItemIcon'
     styles:
       - 'Padding=$TrayPadding'
       - 'CornerRadius=10'
-      - 'Margin=5,0,0,0'
+      - 'Margin={{taskbarDock==`vertical`?0:`5,0,0,0`}}'
   - target: 'SystemTray.OmniButton'
     styles:
       - 'Padding=$TrayPadding'
