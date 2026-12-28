@@ -396,6 +396,8 @@ styleConstants:
   - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
   - // 1 with Left taskbar alignment, see the Start button width captures below.
   - LeftAligned=(LumiStartWidth==``?0:LumiStartInnerWidth==``?0:LumiStartInnerWidth<=0?0:LumiStartWidth-LumiStartInnerWidth>8)
+  - // Explorer's gap before the tray item, which the item's margin replaces, see below.
+  - TrayItemGap=($LeftAligned?12:58)
 controlStyles:
 # =====================================
 # HOW TO NAVIGATE THIS FILE           |
@@ -883,7 +885,7 @@ controlStyles:
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
       - HorizontalAlignment=Stretch
       - Margin={{$TrayInFrame?0:`$DockMargin,0,$DockMargin,0`}}
-      - // Dock Side Margins. On builds where the tray is an item of the taskbar frame, the frame, RootGrid and the item repeater stay at the screen edges, since Explorer positions the tray, its flyouts and the jump lists from item positions within the repeater as if it started there. The dock background has the side margins instead, and the first and last items are moved in by the same amount.
+      - // Dock Side Margins. On builds where the tray is an item of the taskbar frame, the frame, RootGrid and the item repeater start at the screen edge, since Explorer positions the tray, its flyouts and the jump lists from item positions within the repeater as if it started there. The dock background has the side margins instead, the repeater is as wide as the dock, and each item is moved in by the left margin.
 # Dock Top and Bottom Gap
   - target: Taskbar.TaskbarFrame > Grid#RootGrid
     styles:
@@ -897,19 +899,22 @@ controlStyles:
       - BorderThickness=$bt
       - BorderBrush=$bb
       - CornerRadius=$mcr
+# Dock Item Area (Builds Where the Tray Is Inside the Dock)
+  - target: Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater
+    styles:
+      - Margin=0,0,{{$TrayInFrame?2*($DockMargin):skip()}},0
+      - // As wide as the dock, so that Explorer centers the items and makes them fit within the dock, see Dock Side Margins.
+      - Tag=default
+      - Tag=>LumiItem
+      - // An item reads the closest capture, so it's "tray" for the tray item, see below, and "default" for the other items.
 # Widget To Program Window Buttons Gap Remove
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskListButton, Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.OverflowToggleButton
     styles:
-      - Margin={{$TrayInFrame?0:skip()}},$DockTopGap,0,$DockBottomGap
-      - // The tray item keeps Explorer's gap before it, and the tray takes the gaps instead, see below.
+      - Margin={{$TrayInFrame?$DockMargin:skip()}},$DockTopGap,{{$TrayInFrame?-($DockMargin):0}},$DockBottomGap
+      - // Moves each item by the dock margin where TrayInFrame is set. The negative right margin keeps the item's width independent of the move. The search and tray items are moved below.
   - target: Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton
     styles:
-      - Margin={{$TrayInFrame?($LeftAligned?0:$DockMargin):0}},{{$TrayInFrame?$DockTopGap:0}},$WidgetGap57,{{$TrayInFrame?$DockBottomGap:0}}
-      - // With Center alignment on builds where the tray is an item of the taskbar frame, the widgets button is the dock's first item, see Dock Side Margins.
-  - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton]
-    styles:
-      - Margin={{$TrayInFrame?($LeftAligned?$DockMargin:0):skip()}},$DockTopGap,0,$DockBottomGap
-      - // With Left alignment on builds where the tray is an item of the taskbar frame, Start is the dock's first item, see Dock Side Margins.
+      - Margin={{$TrayInFrame?$DockMargin:0}},{{$TrayInFrame?$DockTopGap:0}},{{$TrayInFrame?$WidgetGap57-($DockMargin):$WidgetGap57}},{{$TrayInFrame?$DockBottomGap:0}}
   - target: Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel
     styles:
       - Width=>LumiStartWidth
@@ -926,6 +931,14 @@ controlStyles:
     styles:
       - Margin=0,{{$TrayInFrame?$DockTopGap:0}},{{$TrayInFrame?$DockMargin:0}},{{$TrayInFrame?$DockBottomGap:0}}
       - ActualWidth=>TrayInFrameWidth
+      - Tag=tray
+      - Tag=>LumiItem
+  - target: Taskbar.TaskbarExtensionElement
+    styles:
+      - Margin={{$TrayInFrame?$DockMargin+(LumiItem==`tray`?$TrayItemGap:0):skip()}},0,{{$TrayInFrame?(LumiItem==`tray`?-2*($DockMargin):-($DockMargin)):skip()}},0
+      - // The search and tray items share this target. The tray item is moved by both dock margins, since the tray itself has the right one.
+      - HorizontalAlignment={{$TrayInFrame?(LumiItem==`tray`?`Right`:skip()):skip()}}
+      - // Keeps the tray's width when it's smaller than the margins.
 # Matches Window Preview and Taskbar Overflow Flyout Height With Flyouts
   - target: Grid#HoverFlyoutGrid
     styles:
