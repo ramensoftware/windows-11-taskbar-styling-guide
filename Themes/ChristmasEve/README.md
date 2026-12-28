@@ -8,7 +8,7 @@ A floating pine-green glass taskbar with a string of fairy lights along the top 
 
 ## Notes
 
-- Designed for dark mode, and tested on Windows 11 build 26300 at 125% scaling.
+- Designed for dark mode, and tested on Windows 11 build 26300 at 125% scaling. In light mode, the taskbar and its flyouts keep the dark theme colors.
 - Highlights that follow the Windows accent color look best with a red accent such as `#B01E36`.
 - Based on the full-length variant of [WindowGlass](../WindowGlass/README.md) by [Nathaniel4JC](https://github.com/Nathaniel4JC).
 - The tree in the screenshot is not part of the theme. It is a custom image set with the Start Button Replacer mod.
@@ -67,6 +67,8 @@ controlStyles:
   - target: 'Taskbar.TaskbarFrame'
     styles:
       - 'Width={{taskbarDock==`vertical`?skip():`Auto`}}'
+      - 'RequestedTheme=Dark'
+      - // The glass is dark in light mode too, so its icons and text use the dark theme colors.
   - target: 'Taskbar.TaskbarFrame > Grid#RootGrid'
     styles:
       - 'Margin={{$TrayInFrame?0:taskbarDock==`vertical`?0:`10,2,10,2`}}'
@@ -108,6 +110,7 @@ controlStyles:
       - 'MaxWidth:=200'
   - target: 'StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid'
     styles:
+      - 'RequestedTheme=Dark'
       - 'Margin={{taskbarDock==`vertical`?0:`0,8,8,7`}}'
       - 'Background:=Transparent'
       - 'BorderBrush:=Transparent'
@@ -172,8 +175,12 @@ controlStyles:
   - target: 'TextBlock#InnerTextBlock[Text=], TextBlock#InnerTextBlock[Text=]'
     styles:
       - 'Text='
+  - target: 'SystemTray.NotificationAreaOverflow > Grid#OverflowRootGrid, Grid#HoverFlyoutGrid, ToolTip, MenuFlyoutPresenter, WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopBarElement, Border#SnapBarBorder, Border#SnapPickerBorder'
+    styles:
+      - 'RequestedTheme=Dark'
   - target: 'Windows.UI.Xaml.Controls.Grid#ConfirmatorMainGrid'
     styles:
+      - 'RequestedTheme=Dark'
       - 'CornerRadius=22'
       - 'BorderThickness=$BorderThickness'
       - 'BorderBrush:=$BorderBrush'
