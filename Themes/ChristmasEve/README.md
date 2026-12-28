@@ -167,11 +167,6 @@ controlStyles:
       - 'BorderThickness=$BorderThickness'
       - 'BorderBrush:=$BorderBrush'
       - 'Background:=$Background'
-  - target: 'TextBlock#SearchBoxTextBlock'
-    styles:
-      - 'Text=Search'
-      - 'FontSize=10'
-      - 'FontFamily=vivo Sans EN VF'
   - target: 'SystemTray.OmniButton#NotificationCenterButton > Grid > ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter > SystemTray.IconView#SystemTrayIcon > Grid > Grid > SystemTray.TextIconContent'
     styles:
       - 'Visibility=Collapsed'
