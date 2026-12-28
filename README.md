@@ -256,6 +256,7 @@ Taskbar Styler mod. The following themes are available:
 | [LiquidMinimal](Themes/LiquidMinimal/README.md) | [![LiquidMinimal](Themes/LiquidMinimal/screenshot.png)](Themes/LiquidMinimal/screenshot.png)
 | [IsekaiDock](Themes/IsekaiDock/README.md) | [![IsekaiDock](Themes/IsekaiDock/screenshot.png)](Themes/IsekaiDock/screenshot.png)
 | [IsekaiBar](Themes/IsekaiBar/README.md) | [![IsekaiBar](Themes/IsekaiBar/screenshot.png)](Themes/IsekaiBar/screenshot.png)
+| [ChristmasEve](Themes/ChristmasEve/README.md) | [![ChristmasEve](Themes/ChristmasEve/screenshot.png)](Themes/ChristmasEve/screenshot.png)
 
 ### Customizing a theme
 
