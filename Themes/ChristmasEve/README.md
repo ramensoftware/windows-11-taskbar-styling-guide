@@ -40,7 +40,7 @@ styleConstants:
   - 'Glass=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.7" />'
   - 'Frosted=<WindhawkBlur BlurAmount="20" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.7" />'
   - 'Acrylic=<WindhawkBlur BlurAmount="30" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.8" />'
-  - 'Background=<WindhawkBlur BlurAmount="18" TintColor="#0A3527" TintOpacity="0.80"/>'
+  - 'Background=<WindhawkBlur BlurAmount="18" TintColor="#0A3527" TintOpacity="0.80" FallbackColor="#0A3527"/>'
   - 'BorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Offset="0" Color="#FFE23B4E"/><GradientStop Offset="0.5" Color="#FFF6CF73"/><GradientStop Offset="1" Color="#FF2FA567"/></LinearGradientBrush>'
   - 'BorderBrush2=<WindhawkBlur BlurAmount="10" TintColor="#909090" TintOpacity="0.2"/>'
   - 'ElementBG=<SolidColorBrush Color="{ThemeResource SystemChromeLowColor}" Opacity="0.3" />'
