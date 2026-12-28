@@ -214,7 +214,7 @@ controlStyles:
   - target: 'Windows.UI.Xaml.Controls.Border#BackgroundDimmingLayer'
     styles:
       - 'Background:=Transparent'
-  - target: 'Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.Border#BackgroundElement, Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Windows.UI.Xaml.Controls.Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Windows.UI.Xaml.Controls.Border#BackgroundElement, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Border#BackgroundElement'
+  - target: 'Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.Border#BackgroundElement, Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel > Windows.UI.Xaml.Controls.Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Windows.UI.Xaml.Controls.Border#BackgroundElement, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Border#BackgroundElement, Taskbar.TaskListButtonPanel#OverflowToggleButtonRootPanel > Grid > Border#BackgroundElement, Taskbar.TaskListButtonPanel#OverflowToggleButtonRootPanel > Border#BackgroundElement'
     styles:
       - 'CornerRadius=10'
   - target: 'Taskbar.TaskListButton#TaskListButton'
@@ -294,20 +294,20 @@ controlStyles:
       - 'ActualWidth=>TrayInFrameWidth'
       - 'Margin={{$TrayInFrame?`10,0,-20,-4`:skip()}}'
       - // Builds where the tray is an item of the taskbar frame. Cancels the repeater's right margin, so the tray keeps its place at the screen edge, and takes the items' horizontal offset.
-  - target: 'Taskbar.TaskListLabeledButtonPanel@RunningIndicatorStates > Rectangle#RunningIndicator, Taskbar.TaskListButtonPanel@RunningIndicatorStates > Rectangle#RunningIndicator'
+  - target: 'Grid#IconPanel@RunningIndicatorStates > Rectangle#RunningIndicator, Taskbar.TaskListLabeledButtonPanel@RunningIndicatorStates > Rectangle#RunningIndicator'
     styles:
-      - 'Fill=#FFE23B4E'
+      - 'Fill@InactiveRunningIndicator=#FFE23B4E'
       - 'Fill@ActiveRunningIndicator=#FFF6CF73'
-      - 'Width@ActiveRunningIndicator=20'
-      - 'Height=3'
-      - 'RadiusX=1.5'
-      - 'RadiusY=1.5'
-  - target: 'Taskbar.TaskListLabeledButtonPanel@CommonStates > Border#BackgroundElement, Taskbar.TaskListButtonPanel@CommonStates > Border#BackgroundElement'
+      - 'Width@ActiveRunningIndicator={{taskbarDock==`vertical`?skip():20}}'
+  - target: 'Grid#IconPanel@CommonStates > Border#BackgroundElement, Taskbar.TaskListLabeledButtonPanel@CommonStates > Border#BackgroundElement, Taskbar.TaskListButtonPanel@CommonStates > Grid > Border#BackgroundElement, Taskbar.TaskListButtonPanel@CommonStates > Border#BackgroundElement, SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel@CommonStates > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel@CommonStates > Border#BackgroundElement, ComposerTaskbarUX.SystemComposerEntryButton > Grid@IconChromeStates > * > Grid#RootPanel > Border#BackgroundElement'
     styles:
       - 'Background@InactivePointerOver=#40E23B4E'
       - 'Background@ActiveNormal=#38F6CF73'
       - 'Background@ActivePointerOver=#55F6CF73'
       - 'Background@InactivePressed=#60E23B4E'
       - 'Background@ActivePressed=#60F6CF73'
+      - 'Background@MultiWindowPointerOver=#40E23B4E'
+      - 'Background@MultiWindowPressed=#60E23B4E'
+      - 'Background@MultiWindowActive=#38F6CF73'
 ```
 </details>
