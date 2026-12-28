@@ -99,7 +99,7 @@ controlStyles:
       - 'Fill:=<ImageBrush Stretch="UniformToFill" AlignmentY="Top" ImageSource="https://raw.githubusercontent.com/ramensoftware/windows-11-taskbar-styling-guide/refs/heads/main/Themes/ChristmasEve/Assets/taskbar-garland.png"/>'
   - target: 'Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel'
     styles:
-      - 'Margin=0,10,0,10'
+      - 'Margin=0,4,0,4'
       - 'Background:=Transparent'
       - 'CornerRadius=0'
       - 'BorderThickness=1,0,1,0'
