@@ -36,25 +36,14 @@ The theme styles can also be imported manually. To do that, follow these steps:
 
 ```yaml
 styleConstants:
-  - 'Translucent=<WindhawkBlur BlurAmount="15" TintColor="#10808080"/>'
-  - 'Glass=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.7" />'
-  - 'Frosted=<WindhawkBlur BlurAmount="20" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.7" />'
-  - 'Acrylic=<WindhawkBlur BlurAmount="30" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.8" />'
   - 'Background=<WindhawkBlur BlurAmount="18" TintColor="#0A3527" TintOpacity="0.80" FallbackColor="#0A3527"/>'
   - 'BorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Offset="0" Color="#FFE23B4E"/><GradientStop Offset="0.5" Color="#FFF6CF73"/><GradientStop Offset="1" Color="#FF2FA567"/></LinearGradientBrush>'
-  - 'BorderBrush2=<WindhawkBlur BlurAmount="10" TintColor="#909090" TintOpacity="0.2"/>'
-  - 'ElementBG=<SolidColorBrush Color="{ThemeResource SystemChromeLowColor}" Opacity="0.3" />'
   - 'ElementBorderThickness=0.3,0.3,0.3,1'
   - 'ElementBorderBrush=<SolidColorBrush Color="#FFF6CF73" Opacity="0.55"/>'
   - 'ElementCornerRadius=12'
-  - 'ElementSysColor=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="1" />'
-  - 'ElementSysColor2=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight2}" Opacity="1" />'
-  - 'ElementSysColor3=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight3}" Opacity="1" />'
-  - 'ElementSysColor4=<SolidColorBrush Color="{ThemeResource SystemAccentColorDark1}" Opacity="1" />'
   - 'BorderThickness=1.5'
   - 'CornerRadius=20'
   - 'TrayPadding=2,4,2,4'
-  - 'Height=70'
   - // Builds where the tray is an item of the taskbar frame, with a horizontal taskbar.
   - 'TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)'
 controlStyles:
@@ -130,9 +119,6 @@ controlStyles:
     styles:
       - 'Padding=$TrayPadding'
       - 'CornerRadius=10'
-  - target: 'SystemTray.OmniButton#ControlCenterButton > StackPanel'
-    styles:
-      - 'Padding=0,-4,0,-4'
   - target: 'SystemTray.CopilotIcon'
     styles:
       - 'Padding=$TrayPadding'
@@ -163,15 +149,11 @@ controlStyles:
       - 'FontFamily=Segoe UI Variable Display'
       - 'Margin=0'
       - 'Padding=0'
-      - 'RenderTransform:=<TranslateTransform X="0" Y="0" />'
       - 'Foreground=#FFF6CF73'
       - 'FontWeight=600'
   - target: 'TextBlock#DateInnerTextBlock'
     styles:
       - 'Visibility=Collapsed'
-      - 'RenderTransform:=<TranslateTransform X="0" Y="-9" />'
-      - 'FontSize=11'
-      - 'FontFamily=vivo Sans EN VF'
   - target: 'TextBlock#InnerTextBlock[Text=], TextBlock#InnerTextBlock[Text=]'
     styles:
       - 'Text='
@@ -253,9 +235,6 @@ controlStyles:
       - 'BorderBrush:=$ElementBorderBrush'
       - 'CornerRadius=$ElementCornerRadius'
       - 'BorderThickness=$ElementBorderThickness'
-  - target: 'Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel'
-    styles:
-      - 'RenderTransform:=<TranslateTransform X="0" Y="0" />'
   - target: 'Windows.UI.Xaml.Controls.ToolTip > Windows.UI.Xaml.Controls.ContentPresenter#LayoutRoot'
     styles:
       - 'Background:=$Background'
