@@ -70,17 +70,16 @@ controlStyles:
   - target: 'Taskbar.TaskbarFrame > Grid#RootGrid'
     styles:
       - 'Margin={{$TrayInFrame?0:`10,2,10,2`}}'
-      - 'BorderThickness={{$TrayInFrame?0:`$BorderThickness`}}'
-      - 'CornerRadius={{$TrayInFrame?0:$CornerRadius}}'
-      - 'Background:={{$TrayInFrame?skip():`$Background`}}'
       - 'Padding=0'
-      - 'BorderBrush:=$BorderBrush'
   - target: 'Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid'
     styles:
-      - 'Background:={{$TrayInFrame?`$Background`:skip()}}'
-      - 'CornerRadius={{$TrayInFrame?`$CornerRadius`:skip()}}'
+      - 'Background:=$Background'
+      - 'BorderBrush:=$BorderBrush'
+      - 'BorderThickness=$BorderThickness'
+      - 'CornerRadius=$CornerRadius'
       - 'Margin={{$TrayInFrame?`10,2,10,2`:skip()}}'
-      - // Draws the root grid's background where TrayInFrame is set, since an auto-hidden taskbar doesn't come back on hover where the root grid has margins or rounded corners.
+      - // Where TrayInFrame is set, takes the root grid's margin, since an auto-hidden taskbar doesn't come back on hover where the root grid has margins.
+      - // The border isn't on the root grid, since a border there can keep windows from being minimized by clicking their taskbar button.
   - target: 'Taskbar.TaskbarFrame > Grid#RootGrid > Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater'
     styles:
       - 'Margin={{$TrayInFrame?`0,0,20,4`:skip()}}'
