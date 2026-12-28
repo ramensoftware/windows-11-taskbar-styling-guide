@@ -10,6 +10,7 @@ A floating pine-green glass taskbar with a string of fairy lights along the top 
 
 - Designed for dark mode, and tested on Windows 11 build 26300 at 125% scaling. In light mode, the taskbar and its flyouts keep the dark theme colors.
 - Highlights that follow the Windows accent color look best with a red accent such as `#B01E36`.
+- Hides the date and the notification bell, and replaces the arrow of the hidden icons button with another icon.
 - Based on the full-length variant of [WindowGlass](../WindowGlass/README.md) by [Nathaniel4JC](https://github.com/Nathaniel4JC).
 - The tree in the screenshot is not part of the theme. It is a custom image set with the Start Button Replacer mod.
 - Matching themes: [Start Menu](https://github.com/ramensoftware/windows-11-start-menu-styling-guide/blob/main/Themes/ChristmasEve/README.md), [Notification Center](https://github.com/ramensoftware/windows-11-notification-center-styling-guide/blob/main/Themes/ChristmasEve/README.md), [File Explorer](https://github.com/ramensoftware/windows-11-file-explorer-styling-guide/blob/main/Themes/ChristmasEve/README.md).
