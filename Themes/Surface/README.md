@@ -42,13 +42,16 @@ The background and border of system items such as the Start button and Task View
 
 ## Aligning the search box
 
-When the taskbar search box is opened, Windows replaces it with a text box that is drawn by the search app, at the position of an unmodified taskbar. With this theme, that's lower than the search box in the dock. The taskbar styler can't move it, but it can be aligned with the [Windows 11 Start Menu Styler](https://windhawk.net/mods/windows-11-start-menu-styler) mod, using these styles:
+This only applies when the taskbar search is set to "Search box", on Windows versions where the opened search box is drawn over the taskbar. Some newer versions open search in a separate panel above the taskbar, and don't need it.
+
+When the search box is opened, the search app draws its own text box at the position of an unmodified taskbar. With this theme, that's lower than the search box in the dock. The taskbar styler can't move it, but it can be aligned with the [Windows 11 Start Menu Styler](https://windhawk.net/mods/windows-11-start-menu-styler) mod, using these styles:
 
 ```yaml
 controlStyles:
-  - target: Cortana.UI.Views.TaskbarSearchPage > Grid#RootGrid
+  - target: Cortana.UI.Views.TaskbarSearchPage > Grid#RootGrid@SearchBoxLocationStates
     styles:
-      - RenderTransform:=<TranslateTransform Y="-15" />
+      - RenderTransform@SearchBoxOnBottomWithoutQFMargin:=<TranslateTransform Y="-15" />
+      - // Only while the search box is on the taskbar. Typing in the Start menu shows the same page, which has to stay in place there.
   - target: Border#TaskbarSearchBackground
     styles:
       - CornerRadius=12
@@ -149,8 +152,8 @@ controlStyles:
       - BorderBrush:=$SystemItemBorder
   - target: SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel@ThemeColorStates > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel@ThemeColorStates > Border#BackgroundElement
     styles:
-      - // While search is open, the search app draws its own box, so hide this one.
       - Opacity@SearchActive_Transparent=0
+      - // While search is open, the search app draws its own box in place of this one.
   - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid > Grid#PillWidthDriver > Border#PillChrome
     styles:
       - Background:=$SystemItemBackground
