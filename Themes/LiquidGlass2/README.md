@@ -3,8 +3,9 @@
 **Author**: [mohsinhasanpc](https://github.com/mohsinhasanpc)
 
 ![Screenshot](screenshot.png)
-![Screenshot](screenshothoverflyout.png)
 ![Screenshot](ScreenshotAltTabBar.png)
+![Screenshot](screenshothoverflyout.png)
+![Screenshot](screenshothoverflyoutwithmediabuttons.png)
 ![Screenshot](SnapbarFlyout.png)
 ![Screenshot](SnapLayout.png)
 ![Screenshot](ScreenshotBrightnessFlyout.png)
@@ -173,6 +174,13 @@ styleConstants:
   - PillPad=max(46,min(80,TaskHeight*0.67))
   - PillGap=max(46,min(80,TaskHeight*0.725))
   - HoverFlyRadius=max(34,min(45,HoverFlyHyt*0.22))
+  - // Dynamic hover flyout media pill metrics anchored to HoverFlyHyt
+  - ThumbBtnH=(HoverFlyHyt==``?34:max(30,min(42,HoverFlyHyt*0.16)))
+  - ThumbBtnW=(HoverFlyHyt==``?38:max(34,min(48,HoverFlyHyt*0.18)))
+  - ThumbPillR=($ThumbBtnH*0.55)
+  - ThumbCapPad=max(3,min(6,$ThumbBtnH*0.12))
+  - ThumbTopGap=max(2,min(4,$ThumbBtnH*0.08))
+  - ThumbPillRim=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#60D3D3D3" Offset="0.0" /><GradientStop Color="#60505050" Offset="0.28" /><GradientStop Color="#60202020" Offset="0.4" /><GradientStop Color="#60202020" Offset="0.6" /><GradientStop Color="#60505050" Offset="0.72" /><GradientStop Color="#60D3D3D3" Offset="1" /></LinearGradientBrush>
   - // Builds where the tray is an item of the taskbar frame, with a horizontal taskbar. The frame stays at the taskbar's left edge and the repeater at the frame's top left corner there, since Explorer places the tray, its flyouts and the jump lists as if the repeater started there.
   - TrayInFrame=(TrayInFrameWidth==``?0:taskbarDock!=`vertical`)
   - // The pills' height, which is the root grid's without the gap below it. Where TrayInFrame is set, the dock background and the repeater take the gap.
@@ -190,6 +198,10 @@ styleConstants:
   - DockItemOffset=($DockOffset+($LeftAligned?$WidgetW:0))
   - // Where TrayInFrame is set, how far the widgets button moves, which keeps it before the dock with Left alignment too.
   - WidgetsOffset=(max($DockOffset-$PillPad-$PillGap,0)-($LeftAligned?RepeaterWidth-$TrayW-$WidgetW:0))
+  - // The search box and the tray sit in the same kind of taskbar item. Each one tags itself, and its containers read the nearest tag.
+  - IsSearch=(ExtKind==`search`)
+  - SearchFill=<WindhawkBlur BlurAmount="5" TintColor="#39101010" TintSaturation="1.5"/>
+  - SearchRim=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50404040" Offset="0.1" /><GradientStop Color="#60404040" Offset="0.25" /><GradientStop Color="#70202020" Offset="0.5" /><GradientStop Color="#90404040" Offset="0.75" /><GradientStop Color="#90404040" Offset="0.9" /><GradientStop Color="#70D3D3D3" Offset="1" /></LinearGradientBrush>
   - OverflowRows=(OverflowGridHyt==``?1:OverflowRowHyt==``?1:OverflowRowHyt>0?OverflowGridHyt/OverflowRowHyt:1)
   - FlyoutRadius=(FlyoutHyt==``?35:FlyoutHyt>500?max(33,min(36,FlyoutHyt*0.058)):FlyoutHyt>300?max(36,min(39,FlyoutHyt*0.0925)):max(39,min(48,FlyoutHyt*0.31)))
 controlStyles:
@@ -206,11 +218,11 @@ controlStyles:
       - Translation={{$TrayInFrame?`0,0,56`:`0,0,0`}}
       - CornerRadius={{$TrayInFrame?($PillHeight/4)*2:skip()}}
       - // Where TrayInFrame is set, this element has the dock's bounds and casts its shadow, since it clips the grid's shadow to its bounds.
-  - target: ':root > ScrollViewer > ScrollContentPresenter > Border'
+  - target: :root > ScrollViewer > ScrollContentPresenter > Border
     styles:
       - ActualWidth=>containerGridWidth
       - ActualHeight=>TaskHeight
-  - target: ':root > ScrollViewer > ScrollContentPresenter > Border > Grid'
+  - target: :root > ScrollViewer > ScrollContentPresenter > Border > Grid
     styles:
       - ColumnDefinitions:=<ColumnDefinitionCollection><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></ColumnDefinitionCollection>
       - HorizontalAlignment=Stretch
@@ -223,6 +235,12 @@ controlStyles:
   - target: Taskbar.TaskbarExtensionElement > ContentPresenter > SystemTray.SystemTrayFrame
     styles:
       - ActualWidth=>TrayInFrameWidth
+      - Tag=tray
+      - Tag=>ExtKind
+  - target: Taskbar.TaskbarExtensionElement > ContentPresenter > ComposerTaskbarUX.SystemComposerEntryButton, Taskbar.TaskbarExtensionElement > ContentPresenter > SearchUx.SearchUI.SearchButtonControl
+    styles:
+      - Tag=search
+      - Tag=>ExtKind
   - target: Taskbar.TaskbarFrame
     styles:
       - Width={{taskbarDock==`vertical`?skip():`Auto`}}
@@ -256,9 +274,9 @@ controlStyles:
       - // Moves each item by its offset. The negative right margin keeps the item's width, and so the repeater's, independent of the offset.
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#TaskbarFrameRepeater > Taskbar.TaskbarExtensionElement
     styles:
-      - Margin={{$TrayInFrame?$DockOffset:skip()}},0,{{$TrayInFrame?-$DockOffset:skip()}},0
+      - Margin={{$TrayInFrame?($IsSearch?$DockItemOffset:$DockOffset):skip()}},0,{{$TrayInFrame?-($IsSearch?$DockItemOffset:$DockOffset):skip()}},0
       - // Also replaces the gap Explorer adds before the tray.
-      - RenderTransform:=<TransformGroup><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/></TransformGroup>
+      - RenderTransform:={{$IsSearch?skip():`<TransformGroup><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/><RotateTransform Angle="0"/></TransformGroup>`}}
   - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
     styles:
       - Shadow:=<ThemeShadow />
@@ -314,13 +332,13 @@ controlStyles:
     styles:
       - Shadow:=<ThemeShadow />
       - ActualWidth=>PresW
-      - Translation={{PresW>0?`0,0,16`:`0,0,0`}}
+      - Translation={{$IsSearch?`0,0,0`:PresW>0?`0,0,16`:`0,0,0`}}
       - // Lower than the other pills' 56, which leaves an unshadowed strip under the tray. Zero for the empty item of the hidden search button, which matches this target too and would cast a ring behind the dock.
       - CornerRadius={{(TaskHeight/4)*1.78}}
-      - Height={{taskbarDock==`vertical`?skip():$PillHeight-2.5}}
+      - Height={{taskbarDock==`vertical`?skip():$IsSearch?skip():$PillHeight-2.5}}
       - VerticalAlignment=Center
       - Background=Transparent
-      - Margin={{$TrayInFrame?$PillPad+$PillGap:skip()}},0,{{-($PillPad+$PillGap)}},-3
+      - Margin={{$TrayInFrame?($IsSearch?skip():$PillPad+$PillGap):skip()}},0,{{$IsSearch?skip():-($PillPad+$PillGap)}},-3
       - // Controls shadow behind system tray & solves it's clicking issues.
   - target: Border#MultiWindowElement
     styles:
@@ -395,7 +413,7 @@ controlStyles:
       - // Applies animation to some stuff, one I know is Win+X flyout & secondary flyout from win+x flyout
   - target: Grid#ConfirmatorMainGrid
     styles:
-      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#1C101010" TintSaturation="1.3"/>
+      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#1C101010" TintSaturation="1.5"/>
       - CornerRadius=34
       - ActualWidth=>FlyWid
       - ActualHeight=>FlyHyt
@@ -515,6 +533,39 @@ controlStyles:
       - Padding=5,2,5,7
       - Margin:=1
       - Background:=Transparent
+  - target: Taskbar.ThumbBarButton#ThumbBarButton
+    styles:
+      - Margin=-2,{{$ThumbTopGap}},-2,0
+      - MinWidth={{$ThumbBtnW}}
+      - Height={{$ThumbBtnH}}
+      - // -2 DIPs on each side cancels ThumbBarRepeater's native 4 DIP spacing across all DPI scales
+  - target: Taskbar.ThumbBarButton#ThumbBarButton > ContentPresenter#BorderElement@CommonStates
+    styles:
+      - CornerRadius=0
+      - BorderThickness=0,1,0,1
+      - Background@Normal:=<WindhawkBlur BlurAmount="12" TintColor="#40909090" TintSaturation="1.5" />
+      - Background@PointerOver:=<WindhawkBlur BlurAmount="12" TintColor="#49B0B0B0" TintSaturation="1.5" />
+      - Background@Pressed:=<WindhawkBlur BlurAmount="12" TintColor="#30505050" TintSaturation="1.5" />
+      - BorderBrush:=$ThumbPillRim
+      - // Shared unified pill glass & top/bottom rim matching Control Center MediaPillBg
+  - target: Taskbar.ThumbBarButton#ThumbBarButton > ContentPresenter#BorderElement@CommonStates > Image
+    styles:
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.3" ScaleY="1.3" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
+  - target: Taskbar.ThumbBarButton#ThumbBarButton[1] > ContentPresenter#BorderElement@CommonStates
+    styles:
+      - CornerRadius={{$ThumbPillR}},0,0,{{$ThumbPillR}}
+      - BorderThickness=1.2,1,0,1
+      - Padding={{$ThumbCapPad}},0,0,0
+      - // Left rounded cap (Previous)
+  - target: Taskbar.ThumbBarButton#ThumbBarButton[3] > ContentPresenter#BorderElement@CommonStates
+    styles:
+      - CornerRadius=0,{{$ThumbPillR}},{{$ThumbPillR}},0
+      - BorderThickness=0,1,1.2,1
+      - Padding=0,0,{{$ThumbCapPad}},0
+      - // Right rounded cap (Next)
   - target: WindowsInternal.ComposableShell.Experiences.Switcher.SwitchItemControl > Windows.UI.Xaml.Controls.Grid#Root
     styles:
       - ActualHeight=>AltCardHyt
@@ -534,7 +585,7 @@ controlStyles:
       - Transitions:=<TransitionCollection><EntranceThemeTransition FromHorizontalOffset="0" FromVerticalOffset="30" /></TransitionCollection>
   - target: WindowsInternal.ComposableShell.Experiences.Switcher.AltTab > Grid#ModalRootGrid > Border#BackgroundElement > WindowsInternal.ComposableShell.Experiences.Switcher.SwitchItemList
     styles:
-      - Background:=<WindhawkBlur BlurAmount="6" TintColor="#20000000" TintSaturation="1.3"/>
+      - Background:=<WindhawkBlur BlurAmount="6" TintColor="#20000000" TintSaturation="1.5"/>
       - CornerRadius={{ max(68, min(90, (AltTabHeight / 5) * 1.75)) }}
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#69D3D3D3" Offset="0.0" /><GradientStop Color="#5F303030" Offset="0.1" /><GradientStop Color="#70303030" Offset="0.5" /><GradientStop Color="#5F303030" Offset="0.9" /><GradientStop Color="#69D3D3D3" Offset="1" /></LinearGradientBrush>
@@ -588,9 +639,9 @@ controlStyles:
   - target: Border#VirtualDesktopSwitcherBackground
     styles:
       - Background:=Transparent
-      - CornerRadius=40
+      - CornerRadius=40.5
       - Margin=0
-      - BorderThickness=5.5
+      - BorderThickness=7
       - BorderBrush:=<WindhawkBlur BlurAmount="35" TintColor="#2D101010" TintSaturation="1.5"/>
       - // Taskview flyout background
   - target: ScrollViewer > ScrollContentPresenter > Border > WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopBarElement > Grid#GridElement > ScrollViewer#DesktopsListScrollViewer
@@ -857,36 +908,44 @@ controlStyles:
     styles:
       - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemAccentColorDark2}" Opacity="1" />
       - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemAccentColorDark2}" Opacity="0.75" />
-  - target: SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel
-    styles:
-      - Visibility=1
   - target: SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Border#BackgroundElement
     styles:
       - Visibility=1
-  - target: SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel, Taskbar.TaskbarExtensionElement > ContentPresenter > ComposerTaskbarUX.SystemComposerEntryButton
+  - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid@IconChromeStates > * > Grid#RootPanel > Border#BackgroundElement
     styles:
-      - Visibility=1
-      - // Search Icon & Label option
+      - Background:=Transparent
+      - BorderBrush:=Transparent
+      - // Search icon mode, no highlight, like the app buttons
+  - target: SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > * > Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Grid > ContentPresenter#IconElement, ComposerTaskbarUX.SystemComposerEntryButton > * > Microsoft.UI.Xaml.Controls.AnimatedIcon#SearchIcon
+    styles:
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - Padding:=-3,0,-3,0
+      - // Search glyph, in icon mode and inside the box
   - target: SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Border#BackgroundElement
     styles:
       - Visibility=1
   - target: SearchUx.SearchUI.SearchPillButton#SearchPill > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel
     styles:
-      - Background:=<WindhawkBlur BlurAmount="15" TintColor="#30505050"/>
-      - CornerRadius=20
-      - Margin=0,10,0,10
-      - BorderBrush:=<SolidColorBrush Color="#40BBBBBB"/>
-      - BorderThickness=1
+      - Background:=$SearchFill
+      - BorderBrush:=$SearchRim
+      - BorderThickness=1.2,1,1.2,1
   - target: SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Grid > Border#SearchPillBackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Border#SearchPillBackgroundElement
     styles:
       - Visibility=1
-  - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid > Grid#PillWidthDriver > Border#PillChrome
+  - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid@CommonStates > Grid#PillWidthDriver > Border#PillChrome
     styles:
-      - Background:=<WindhawkBlur BlurAmount="15" TintColor="#30505050"/>
-      - CornerRadius=20
-      - Margin=0,2,0,2
-      - BorderBrush:=<SolidColorBrush Color="#40BBBBBB"/>
-      - BorderThickness=1
+      - Background:=<WindhawkBlur BlurAmount="12" TintColor="#30505050" TintSaturation="1.5"/>
+      - Background@PointerOver:=<WindhawkBlur BlurAmount="12" TintColor="#49505050" TintSaturation="1.5"/>
+      - CornerRadius={{ max(16, min(24, TaskHeight / 4)) }}
+      - Margin=0
+      - BorderBrush:=$SearchRim
+      - BorderThickness=1.2,1,1.2,1
+      - // New search box, same glass as the tray pill
+  - target: ComposerTaskbarUX.SystemComposerEntryButton > * > TextBlock#PlaceholderTextBlock
+    styles:
+      - FontSize=13
+      - FontWeight=Medium
   - target: Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel
     styles:
       - Width=>StartWidth
