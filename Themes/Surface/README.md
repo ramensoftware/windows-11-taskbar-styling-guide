@@ -40,6 +40,20 @@ The background and border of system items such as the Start button and Task View
 * `SystemItemBorder=#33000000`     → Subtle dark border
 * `SystemItemBorder=#40FFFFFF`     → Subtle light border
 
+## Aligning the search box
+
+When the taskbar search box is opened, Windows replaces it with a text box that is drawn by the search app, at the position of an unmodified taskbar. With this theme, that's lower than the search box in the dock. The taskbar styler can't move it, but it can be aligned with the [Windows 11 Start Menu Styler](https://windhawk.net/mods/windows-11-start-menu-styler) mod, using these styles:
+
+```yaml
+controlStyles:
+  - target: Cortana.UI.Views.TaskbarSearchPage > Grid#RootGrid
+    styles:
+      - RenderTransform:=<TranslateTransform Y="-15" />
+  - target: Border#TaskbarSearchBackground
+    styles:
+      - CornerRadius=12
+```
+
 ## Theme selection
 
 The theme is integrated into the mod and can be selected directly from the mod's
@@ -133,6 +147,10 @@ controlStyles:
       - Margin=-1,5.5,2.5,4
       - BorderThickness=2,1,0.5,2
       - BorderBrush:=$SystemItemBorder
+  - target: SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel@ThemeColorStates > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel@ThemeColorStates > Border#BackgroundElement
+    styles:
+      - // While search is open, the search app draws its own box, so hide this one.
+      - Opacity@SearchActive_Transparent=0
   - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid > Grid#PillWidthDriver > Border#PillChrome
     styles:
       - Background:=$SystemItemBackground
