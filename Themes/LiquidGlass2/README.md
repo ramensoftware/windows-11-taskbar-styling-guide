@@ -731,10 +731,16 @@ controlStyles:
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50C1C1C1" Offset="0.0" /><GradientStop Color="#20696969" Offset="0.5" /><GradientStop Color="#50AFAFAF" Offset="1" /></LinearGradientBrush>
       - // Target for active "Desktop 1" "Desktop 2" background, etc
-  - target: WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopElementThemed > Grid#MainGrid > Button#VirtualDesktopElementCloseButton > ContentPresenter#ContentPresenter
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopElementThemed > Grid#MainGrid > Button#VirtualDesktopElementCloseButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - BorderThickness:=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#70404040" Offset="0.15" /><GradientStop Color="#85404040" Offset="0.28" /><GradientStop Color="#85252525" Offset="0.5" /><GradientStop Color="#85404040" Offset="0.72" /><GradientStop Color="#70404040" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
+      - CornerRadius=13
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.06" ScaleY="1.06" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.94" ScaleY="0.94" />
   - target: WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopElementThemed > Grid#MainGrid > Button#VirtualDesktopElementCloseButton
     styles:
       - RenderTransformOrigin=0.5,0.5
@@ -870,12 +876,22 @@ controlStyles:
     styles:
       - Background:=<SolidColorBrush Color="Transparent"/>
       - BorderBrush:=<SolidColorBrush Color="Transparent"/>
-  - target: Windows.UI.Xaml.Controls.Button#CloseButton
+  - target: Windows.UI.Xaml.Controls.Button#CloseButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - CornerRadius=15
       - Background:=<WindhawkBlur BlurAmount="15" TintColor="#2D101010"/>
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#60404040" Offset="0.15" /><GradientStop Color="#55404040" Offset="0.28" /><GradientStop Color="#65252525" Offset="0.5" /><GradientStop Color="#55404040" Offset="0.72" /><GradientStop Color="#60404040" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - Background@PointerOver:=<SolidColorBrush Color="#99C42B1C" />
+      - Background@Pressed:=<SolidColorBrush Color="#CCC42B1C" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.08" ScaleY="1.08" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.92" ScaleY="0.92" />
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,16
+      - // Hover/press bounce and red glass tint for taskbar preview Close button
   - target: Taskbar.TaskItemThumbnailView > Grid
     styles:
       - Background=Transparent
@@ -892,6 +908,8 @@ controlStyles:
       - Background:=<WindhawkBlur BlurAmount="12" TintColor="#40909090" TintSaturation="1.5" />
       - BorderThickness=1.2,1,1.2,1
       - BorderBrush:=$ThumbPillRim
+      - Shadow:=<ThemeShadow />
+      - Translation:=0,0,8
       - // Shared pill glass & rim behind the thumbnail toolbar's buttons, matching Control Center MediaPillBg
   - target: Border#ThumbnailVisualHostWrapper
     styles:
@@ -903,12 +921,23 @@ controlStyles:
       - Background:=<SolidColorBrush Color="Transparent"/>
       - BorderThickness=1
       - BorderBrush:=<SolidColorBrush Color="Transparent"/>
+  - target: Windows.UI.Xaml.Controls.Button#SwitchItemElementCloseButton > ContentPresenter#ContentPresenter@CommonStates
+    styles:
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - Background:=<SolidColorBrush Color="#5D101010"/>
+      - Background@PointerOver:=<SolidColorBrush Color="#A0C42B1C" />
+      - Background@Pressed:=<SolidColorBrush Color="#CCC42B1C" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="0.92" ScaleY="0.92" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="0.96" ScaleY="0.96" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.86" ScaleY="0.86" />
+      - BorderThickness=1
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#60404040" Offset="0.15" /><GradientStop Color="#55404040" Offset="0.28" /><GradientStop Color="#65252525" Offset="0.5" /><GradientStop Color="#55404040" Offset="0.72" /><GradientStop Color="#60404040" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
+      - // Hover/press bounce and red glass tint for Win+Tab window close button
   - target: Windows.UI.Xaml.Controls.Button#SwitchItemElementCloseButton
     styles:
-      - CornerRadius=16
-      - Padding=2.5
+      - CornerRadius=20
       - Margin=0,1,10,0
-      - Background:=<SolidColorBrush Color="#5D101010"/>
   - target: Windows.UI.Xaml.Controls.FlyoutPresenter
     styles:
       - CornerRadius=33
@@ -995,6 +1024,11 @@ controlStyles:
       - Margin=0
       - BorderBrush:=$SearchRim
       - BorderThickness=1.2,1,1.2,1
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.02" ScaleY="1.02" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.98" ScaleY="0.98" />
       - // New search box
   - target: ComposerTaskbarUX.SystemComposerEntryButton > * > TextBlock#PlaceholderTextBlock
     styles:
