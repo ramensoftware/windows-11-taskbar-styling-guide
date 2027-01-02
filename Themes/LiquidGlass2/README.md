@@ -714,6 +714,9 @@ controlStyles:
       - Margin=15,8,0,0
       - FontSize=14
       - //New Desktop header text in desktop bar's new desktop opener box
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopListViewItem
+    styles:
+      - CornerRadius=23
   - target: Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter#Root > Border
     styles:
       - CornerRadius=23
