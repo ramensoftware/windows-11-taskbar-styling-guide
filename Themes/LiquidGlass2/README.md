@@ -581,6 +581,10 @@ controlStyles:
   - target: Microsoft.UI.Xaml.Controls.ItemsRepeater#ThumbBarRepeater
     styles:
       - ActualWidth=>ThumbBarW
+  - target: Taskbar.TaskItemThumbnailView
+    styles:
+      - CharacterSpacing=>ThumbBarW
+      - // Always 0. A thumbnail without a toolbar gets this value instead of the toolbar width of another thumbnail.
   - target: Taskbar.ThumbBarButton#ThumbBarButton > ContentPresenter#BorderElement@CommonStates
     styles:
       - CornerRadius={{$ThumbPillR}}
